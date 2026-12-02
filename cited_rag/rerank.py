@@ -1,5 +1,6 @@
 """CPU cross-encoder with pinned weights and stable tie-breaking."""
 import numpy as np
+from dataclasses import replace
 from functools import cached_property
 
 from .config import RERANK_MODEL, RERANK_REVISION, RERANK_CANDIDATES
@@ -30,8 +31,8 @@ class CrossEncoderReranker:
         if len(scores) != len(head) or not np.isfinite(scores).all():
             raise ValueError("Invalid cross-encoder scores")
         order = np.argsort(-scores, kind="stable")
-        # Preserve raw retrieval scores for the existing evidence gate.
-        return [head[i] for i in order] + hits[len(head):]
+        # Preserve raw retrieval scores; expose cross-encoder scores for gating.
+        return [replace(head[i], cross_score=float(scores[i])) for i in order] + hits[len(head):]
 
 
 def download_models():

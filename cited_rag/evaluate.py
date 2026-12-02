@@ -1,11 +1,12 @@
-"""Evaluate labeled retrieval and the unchanged retrieval-only refusal gate."""
+"""Evaluate labeled retrieval and compare historical and calibrated gates."""
 import json
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
 
 from .answer import answer
-from .config import ROOT, DB_PATH, TOP_K, BM25_THRESHOLD, DENSE_THRESHOLD
+from .gate import features, inactive_reference, old_passes
+from .config import ROOT, DB_PATH, TOP_K, REFUSAL_GATES
 from .embeddings import E5
 from .index import connect, ensure_index
 from .rerank import CrossEncoderReranker
@@ -83,35 +84,59 @@ def evaluate(conn, cases, embedder, reranker):
                           top_k=10, embedder=embedder,
                           reranker=reranker if variant.endswith("+rerank") else None)
             # Evaluate the same TOP_K evidence gate used by the CLI, not ten hits.
-            refused = not answer(case["question"], hits[:TOP_K], retrieval_only=True).supported
+            head = hits[:TOP_K]
+            refused = not answer(case["question"], head, retrieval_only=True, conn=conn, variant=variant).supported
             rows.append({**case, "ranked": [hit.citation() for hit in hits],
-                         "refused": refused, "seconds": perf_counter() - start})
+                         "refused": refused, "old_refused": not old_passes(head),
+                         "scores": features(head), "inactive": inactive_reference(conn, case["question"]) is not None, "seconds": perf_counter() - start})
         all_rows[variant] = rows
     return all_rows
 
 
-def main():
-    start = perf_counter()
-    cases = [c for c in load_cases() if c["split"] == "test"]
+def collect(cases):
     embedder = E5()
     reranker = CrossEncoderReranker()
     ensure_index(embedder=embedder)
-    # Load both models before timing individual queries.
     embedder.model()
     reranker.model
     with connect(DB_PATH) as conn:
-        rows = evaluate(conn, cases, embedder, reranker)
+        return evaluate(conn, cases, embedder, reranker)
+
+
+def refusal_table(splits):
+    lines = ["| Split | Variant | Correct refusals before → after | False refusals before → after |",
+             "|---|---|---:|---:|"]
+    def cell(rows):
+        return f"{sum(r['old_refused'] for r in rows)}/{len(rows)} → {sum(r['refused'] for r in rows)}/{len(rows)}"
+    for split, variants in splits.items():
+        for variant, rows in variants.items():
+            negative = [r for r in rows if not r["expected"]]
+            positive = [r for r in rows if r["expected"]]
+            lines.append(f"| {split} | {variant} | {cell(negative)} | {cell(positive)} |")
+            for kind in ("out_of_scope", "repealed", "false_premise"):
+                selected = [r for r in negative if r["kind"] == kind]
+                lines.append(f"| {split} | {variant}: {kind} | {cell(selected)} | — |")
+    return "\n".join(lines)
+
+
+def main():
+    start = perf_counter()
+    all_rows = collect(load_cases())
+    splits = {split: {v: [r for r in rows if r["split"] == split]
+                      for v, rows in all_rows.items()} for split in ("test", "dev")}
+    rows = splits["test"]
     metrics = {v: summarize(r) for v, r in rows.items()}
     best = max(metrics, key=lambda v: (metrics[v]["hit_at_5"], metrics[v]["mrr_at_10"]))
     elapsed = perf_counter() - start
     results = ROOT / "results"
     results.mkdir(exist_ok=True)
-    table = tables(metrics)
+    table = tables(metrics).split("\n\n")[0] + "\n\n" + refusal_table(splits)
     (results / "ablation.md").write_text("# Test split ablation\n\n" + table +
-        f"\n\nElapsed: {elapsed:.2f} s (includes loading and index check/build).\n")
+        f"\n\nDev was used for calibration, not independent validation. Before = Stage A gate.\nElapsed: {elapsed:.2f} s (both splits, includes loading and index check/build).\n")
     (results / "ablation.json").write_text(json.dumps(
-        {"split": "test", "thresholds": {"bm25": BM25_THRESHOLD, "dense": DENSE_THRESHOLD},
-         "elapsed_seconds": elapsed, "metrics": metrics, "best": best, "cases": rows},
+        {"split": "test", "thresholds": REFUSAL_GATES,
+         "elapsed_seconds": elapsed, "metrics": metrics, "best": best, "cases": rows,
+         "dev_cases": splits["dev"], "dev_metrics": {v: summarize(r) for v, r in splits["dev"].items()}},
         ensure_ascii=False, indent=2) + "\n")
     (results / "failures.md").write_text(failures(best, rows[best]))
     print(table)

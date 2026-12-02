@@ -14,8 +14,16 @@ CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6")
 TOP_K = 5
 CANDIDATES = 30
 RRF_K = 60
-DENSE_THRESHOLD = float(os.getenv("DENSE_THRESHOLD", "0.82"))
-BM25_THRESHOLD = float(os.getenv("BM25_THRESHOLD", "2.0"))
 RERANK_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 RERANK_REVISION = "1427fd652930e4ba29e8149678df786c240d8825"
 RERANK_CANDIDATES = 20
+
+# Stage B2: fitted on dev only; see evals/calibration.md.
+REFUSAL_GATES = {
+    "bm25": {"operator": "and", "thresholds": {"bm25": 5.76717}},
+    "dense": {"operator": "and", "thresholds": {"cosine": 0.852289}},
+    # The permissive BM25 cutoff requires lexical evidence to exist, rather
+    # than imposing an additional magnitude constraint.
+    "hybrid": {"operator": "and", "thresholds": {"bm25": -1e9, "cosine": 0.850739}},
+    "hybrid+rerank": {"operator": "and", "thresholds": {"cross_score": -1.066176}},
+}

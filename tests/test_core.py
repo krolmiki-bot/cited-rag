@@ -34,7 +34,7 @@ def sample(tmp_path):
     text = """Art. 1. 1. Celem spółdzielni jest zaspokajanie potrzeb mieszkaniowych.
 2. (uchylony)
 Art. 2. § 1. Statut spółdzielni określa zasady.
-§ 2. Zebranie właścicieli lokali.
+§ 2. Termin zebrania każdego właściciela lokalu.
 Art. 3[1]. Przepisy inne.
 """
     corpus = tmp_path / "corpus"
@@ -133,3 +133,39 @@ def test_search_passes_reranker(sample):
     normal = search(conn, "statut", embedder=model)
     reranked = search(conn, "statut", embedder=model, reranker=lambda q, hits: list(reversed(hits)))
     assert [h.fragment_id for h in reranked] == [h.fragment_id for h in reversed(normal)]
+
+
+def test_inactive_reference(sample):
+    from cited_rag.gate import inactive_reference
+    conn, _, _, _ = sample
+    # Synthetic index using a recognized act name. No real models involved.
+    conn.execute("UPDATE fragments SET source='Ustawa o spółdzielniach mieszkaniowych'")
+    question = "Co mówi art. 1 ust. 2 ustawy o spółdzielniach mieszkaniowych?"
+    result = answer(question, [], retrieval_only=True, conn=conn)
+    assert not result.supported
+    assert "Przepis uchylony" in result.text
+    assert "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]" in result.text
+    assert inactive_reference(conn, "Co mówi art. 1 ustawy o spółdzielniach mieszkaniowych?") is None
+    assert inactive_reference(conn, "Co mówi art. 1 ust. 2 ustawy o własności lokali?") is None
+    conn.execute("UPDATE fragments SET repealed=1 WHERE article='3(1)'")
+    assert inactive_reference(conn, "art. 3[1] ustawy o spółdzielniach mieszkaniowych") is not None
+
+
+def test_inactive_range_and_all_units(sample):
+    from cited_rag.gate import inactive_reference
+    conn, _, _, _ = sample
+    conn.execute("UPDATE fragments SET source='Prawo spółdzielcze'")
+    conn.execute("UPDATE fragments SET repealed=1 WHERE article='2'")
+    conn.execute("UPDATE fragments SET article='10–12', repealed=1 WHERE article='3(1)'")
+    assert inactive_reference(conn, "Co mówi art. 2 Prawa spółdzielczego?") is not None
+    assert inactive_reference(conn, "Prawo spółdzielcze, artykuł 2") is not None
+    assert inactive_reference(conn, "Co mówi art. 11 Prawa spółdzielczego?").article == "10–12"
+    assert inactive_reference(conn, "Co mówi art. 13 Prawa spółdzielczego?") is None
+
+
+def test_variant_gates():
+    from cited_rag.gate import accepts
+    hit = Hit(1, "Act", "1", None, None, "text", .03, 20, .95, -5)
+    assert accepts([hit], "hybrid")
+    assert not accepts([hit], "hybrid+rerank")
+    assert not accepts([], "bm25")

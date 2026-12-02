@@ -3,8 +3,9 @@ import json
 import os
 from dataclasses import dataclass
 
-from .config import BM25_THRESHOLD, DENSE_THRESHOLD, CLAUDE_MODEL
+from .config import CLAUDE_MODEL
 from .retrieve import Hit
+from .gate import accepts, inactive_reference
 
 REFUSAL = "Brak podstawy w dostarczonych przepisach."
 DISCLAIMER = "Nie jest to porada prawna."
@@ -23,11 +24,6 @@ class Answer:
     hits: list[Hit]
 
 
-def eligible(hit):
-    return ((hit.bm25 is not None and hit.bm25 >= BM25_THRESHOLD) or
-            (hit.cosine is not None and hit.cosine >= DENSE_THRESHOLD))
-
-
 def generate(question, hits, client=None):
     if client is None:
         from anthropic import Anthropic
@@ -40,8 +36,11 @@ def generate(question, hits, client=None):
     return json.loads("".join(block.text for block in response.content if block.type == "text"))
 
 
-def answer(question, hits, retrieval_only=False, client=None):
-    if not any(eligible(hit) for hit in hits):
+def answer(question, hits, retrieval_only=False, client=None, *, variant="hybrid", conn=None):
+    inactive = inactive_reference(conn, question)
+    if inactive is not None:
+        return Answer(False, f"{REFUSAL} Przepis uchylony lub pominięty: {inactive.citation()} {inactive.text}", [inactive])
+    if not accepts(hits, variant):
         return Answer(False, REFUSAL, hits)
     if retrieval_only or (client is None and not os.getenv("ANTHROPIC_API_KEY")):
         return Answer(True, "Jest podstawa (kandydaci powyżej progu; nie jest to odpowiedź prawna).", hits)

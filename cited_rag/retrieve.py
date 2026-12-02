@@ -24,6 +24,7 @@ class Hit:
     score: float
     bm25: float | None = None
     cosine: float | None = None
+    cross_score: float | None = None
 
     def citation(self):
         parts = [self.source, f"art. {self.article}"]

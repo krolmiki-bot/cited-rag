@@ -8,7 +8,7 @@ to build the index or inspect retrieval.
 
 - Searches three bundled consolidated acts, using lexical and semantic retrieval.
 - Returns excerpts with article, paragraph or section identifiers; excludes repealed provisions.
-- Refuses when relevance scores fall below the evidence threshold.
+- Refuses on explicit inactive provisions or insufficient relevance scores.
 - Optionally sends retrieved passages to Claude for a cited Polish answer.
 
 ```mermaid
@@ -22,14 +22,18 @@ flowchart LR
     D --> F[RRF]
     E --> F
     F --> R[Optional cross-encoder rerank]
-    R --> G{Evidence threshold}
+    R --> P{Explicit inactive provision check}
+    Q --> P
+    C --> P
+    P -->|Inactive| X[Refusal with citation]
+    P -->|Otherwise| G{Mode-specific evidence gate}
     G -->|Below threshold| H[Refusal]
     G -->|Above threshold| I[Cited excerpts]
     I --> J[Optional LLM]
 ```
 
 Measured test split: **90.62% Hit@5**, **0.8516 MRR@10**,
-**12.50% correct refusals** for hybrid+rerank. Reproduce with `make eval`.
+**62.50% correct refusals** for hybrid+rerank. Reproduce with `make eval`.
 
 ## Quickstart
 
@@ -79,9 +83,23 @@ embedding model (choose an E5-compatible encoder); a changed model or corpus
 triggers reindexing. The default model revision is pinned; model weights are
 not committed. After setup, cached weights support offline operation.
 
-The refusal threshold uses raw BM25 or cosine scores, not RRF scores (which
-only reflect rank). The default Stage A thresholds (BM25 2.0, cosine 0.82)
-are unchanged; reranking preserves the raw scores. Optional generation requests atomic claims with exact
+The gate checks an explicitly named act and article (or subdivision) against
+inactive entries in the index; confirmed repealed or omitted provisions return
+a refusal with the inactive citation. It recognizes adjacent article/act references
+in the bundled acts, not arbitrary legal citations. Otherwise, each variant uses
+the maximum evidence scores among its first five candidates:
+
+| Variant | Accept only if |
+|---|---|
+| bm25 | BM25 ≥ 5.767170 |
+| dense | Cosine ≥ 0.852289 |
+| hybrid | A BM25 score exists (≥ -1e9) AND cosine ≥ 0.850739 |
+| hybrid+rerank | Cross-encoder score ≥ -1.066176 |
+
+These fixed thresholds in `cited_rag/config.py` maximize correct refusals
+on dev under a ≤10% false-refusal constraint, with ties broken as described
+in the [calibration protocol](evals/calibration.md). Reproduce selection with
+`make calibrate`; the frozen test split is not used for calibration. Optional generation requests atomic claims with exact
 citations and rejects malformed or unknown citation strings. This does not
 prove that a claim is entailed by a cited passage.
 
@@ -117,7 +135,7 @@ Measured on an Apple Silicon laptop (CPU, Python 3.11), 2026-12-02:
 | Index build, cached model | 8.39 s | `make index` |
 | Demo with warm index and model | 2.63 s | `time make demo` |
 | Demo evidence decisions | 3 candidates found, 1 refusal | `make demo` |
-| Offline unit/integration tests | 14 passed | `make test` |
+| Offline unit/integration tests | 19 passed | `make test` |
 
 Timings vary with hardware and cache state. The demo queries are illustrative,
 not an accuracy benchmark.
@@ -126,26 +144,56 @@ not an accuracy benchmark.
 
 | Variant | Hit@5 | MRR@10 | Questions (in scope / total) | s/question |
 |---|---:|---:|---:|---:|
-| bm25 | 78.12% | 0.6047 | 32 / 40 | 0.000 |
-| dense | 78.12% | 0.7540 | 32 / 40 | 0.011 |
-| hybrid | 87.50% | 0.7682 | 32 / 40 | 0.009 |
-| hybrid+rerank | 90.62% | 0.8516 | 32 / 40 | 0.298 |
+| bm25 | 78.12% | 0.6047 | 32 / 40 | 0.001 |
+| dense | 78.12% | 0.7540 | 32 / 40 | 0.007 |
+| hybrid | 87.50% | 0.7682 | 32 / 40 | 0.007 |
+| hybrid+rerank | 90.62% | 0.8516 | 32 / 40 | 1.393 |
 
-| Variant | Correct refusals (out of scope / false premise / repealed) | False refusals (in scope) |
-|---|---:|---:|
-| bm25 | 0.00% (8 cases) | 0.00% (32 cases) |
-| dense | 25.00% (8 cases) | 0.00% (32 cases) |
-| hybrid | 0.00% (8 cases) | 0.00% (32 cases) |
-| hybrid+rerank | 12.50% (8 cases) | 0.00% (32 cases) |
+| Split | Variant | Correct refusals before → after | False refusals before → after |
+|---|---|---:|---:|
+| test | bm25 | 0/8 → 5/8 | 0/32 → 2/32 |
+| test | bm25: out_of_scope | 0/2 → 2/2 | — |
+| test | bm25: repealed | 0/3 → 3/3 | — |
+| test | bm25: false_premise | 0/3 → 0/3 | — |
+| test | dense | 2/8 → 5/8 | 0/32 → 3/32 |
+| test | dense: out_of_scope | 2/2 → 2/2 | — |
+| test | dense: repealed | 0/3 → 3/3 | — |
+| test | dense: false_premise | 0/3 → 0/3 | — |
+| test | hybrid | 0/8 → 5/8 | 0/32 → 4/32 |
+| test | hybrid: out_of_scope | 0/2 → 2/2 | — |
+| test | hybrid: repealed | 0/3 → 3/3 | — |
+| test | hybrid: false_premise | 0/3 → 0/3 | — |
+| test | hybrid+rerank | 1/8 → 5/8 | 0/32 → 1/32 |
+| test | hybrid+rerank: out_of_scope | 1/2 → 2/2 | — |
+| test | hybrid+rerank: repealed | 0/3 → 3/3 | — |
+| test | hybrid+rerank: false_premise | 0/3 → 0/3 | — |
+| dev | bm25 | 1/20 → 9/20 | 0/26 → 0/26 |
+| dev | bm25: out_of_scope | 1/15 → 5/15 | — |
+| dev | bm25: repealed | 0/4 → 4/4 | — |
+| dev | bm25: false_premise | 0/1 → 0/1 | — |
+| dev | dense | 8/20 → 19/20 | 0/26 → 1/26 |
+| dev | dense: out_of_scope | 8/15 → 15/15 | — |
+| dev | dense: repealed | 0/4 → 4/4 | — |
+| dev | dense: false_premise | 0/1 → 0/1 | — |
+| dev | hybrid | 1/20 → 19/20 | 0/26 → 1/26 |
+| dev | hybrid: out_of_scope | 1/15 → 15/15 | — |
+| dev | hybrid: repealed | 0/4 → 4/4 | — |
+| dev | hybrid: false_premise | 0/1 → 0/1 | — |
+| dev | hybrid+rerank | 4/20 → 18/20 | 0/26 → 1/26 |
+| dev | hybrid+rerank: out_of_scope | 4/15 → 14/15 | — |
+| dev | hybrid+rerank: repealed | 0/4 → 4/4 | — |
+| dev | hybrid+rerank: false_premise | 0/1 → 0/1 | — |
 
-Reproduce: `make eval` (16.33 s wall time, including model loading, with a warm
-index; individual query times are rounded). Hit@5 and MRR@10 measure retrieval;
-the refusal table measures the unchanged retrieval-only gate on its first five
-fragments. All non-time metrics and rankings repeated on two runs.
+Dev was used for calibration, not independent validation. Before = Stage A gate.
+Elapsed: 129.83 s (both splits, includes loading and index check/build).
 
-On this small set, fusion improves Hit@5, reranking improves both Hit@5 and
-ranking quality at additional CPU cost, but the refusal gate remains unreliable
-(only one of eight expected refusals in the strongest retrieval variant).
+Reproduce both tables with `make eval`; Hit@5 and MRR@10 measure retrieval
+before the gate, which did not change ranking. Non-time scores, rankings and
+decisions repeated on two runs.
+
+On this small test set, hybrid+rerank improves refusal from 1/8 to 5/8
+(including every out-of-scope and inactive case), at the cost of one false
+refusal, but none of the three false-premise cases is refused.
 See [all failures](results/failures.md) and [evaluation methodology](evals/README.md).
 
 ## Limits
@@ -156,18 +204,21 @@ See [all failures](results/failures.md) and [evaluation methodology](evals/READM
   be imperfect. Check citations against the official PDF.
 - Retrieval scores are uncalibrated heuristics, not proof of legal support;
   relevant wording can score low and misleading questions can score high.
-  Retrieval-only mode cannot reliably recognize false premises.
+  Retrieval-only mode failed every false-premise test question; checking
+  refusal with a generation model is deferred to Stage C. BM25 still accepts
+  10 of 15 out-of-scope dev questions; even hybrid+rerank accepts one.
+  Hybrid without reranking falsely refuses 4/32 in-scope test cases.
 - Citation formatting validation does not establish claim-level faithfulness.
   The LLM can still misinterpret passages or fail to refuse.
-- The evaluation is small (60 model-authored questions, 40 in the test split),
+- The evaluation is small (86 model-authored questions, 40 unchanged test and 46 calibration dev),
   based on the bundled legislation rather than an independent expert benchmark.
   A valid citation can be context-dependent; unlisted valid sources can score as misses.
   Before deployment, validate labels and routing with domain experts.
 - Observed failures with hybrid+rerank: an oral resignation from membership
   retrieves exclusion provisions instead of Cooperative Law art. 22 (q26);
   a question on the minimum supervisory-board size misses art. 45 § 1 (q29);
-  a question asking for current duties under repealed Housing Act art. 17
-  is incorrectly accepted (q51). These are candidate decisions, not generated
+  a question on a building fee shortfall is falsely refused (q06);
+  a false premise about exclusive roof use is accepted (q50). These are candidate decisions, not generated
   legal answers.
 - This is an educational evidence-retrieval demo, not legal advice.
 

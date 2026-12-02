@@ -17,7 +17,8 @@ DEMO_QUESTIONS = [
 
 def run_question(conn, question, mode, embedder, retrieval_only=False, reranker=None):
     hits = search(conn, question, mode=mode, embedder=embedder, reranker=reranker)
-    result = answer(question, hits, retrieval_only=retrieval_only)
+    result = answer(question, hits, retrieval_only=retrieval_only, conn=conn,
+                    variant="hybrid+rerank" if reranker else mode)
     print(f"\nQ: {question}\n{result.text}")
     if result.supported:
         for hit in result.hits[:3]:

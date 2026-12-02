@@ -1,5 +1,6 @@
 from collections import Counter, defaultdict
 import json
+import hashlib
 import re
 
 import pytest
@@ -58,7 +59,8 @@ def test_corpus_and_cases():
     assert kinds["paraphrase"] >= (len(cases) - len(negatives)) / 2
     splits = Counter(c["split"] for c in cases)
     assert set(splits) == {"dev", "test"}
-    assert .25 <= splits["dev"] / len(cases) <= .40
+    assert splits["test"] == 40
+    assert splits["dev"] >= 45
     sources = set()
     for c in cases:
         assert set(c) == {"id", "question", "expected", "kind", "split", "note"}
@@ -81,7 +83,10 @@ def test_reranker_fake():
 
     a = Hit(1, "Act", "1", None, None, "first", 0.03, 4, .8)
     b = Hit(2, "Act", "2", None, None, "second", 0.02, 1, .7)
-    assert CrossEncoderReranker(FakeModel())("question", [a, b]) == [b, a]
+    result = CrossEncoderReranker(FakeModel())("question", [a, b])
+    assert [h.fragment_id for h in result] == [2, 1]
+    assert [h.cross_score for h in result] == [0.9, 0.1]
+    assert result[0].bm25 == b.bm25
 
 
 def test_reranker_limits_candidates_and_keeps_ties_stable():
@@ -92,7 +97,10 @@ def test_reranker_limits_candidates_and_keeps_ties_stable():
 
     hits = [Hit(i, "Act", str(i), None, None, str(i), 0)
             for i in range(RERANK_CANDIDATES + 2)]
-    assert CrossEncoderReranker(FakeModel())("question", hits) == hits
+    result = CrossEncoderReranker(FakeModel())("question", hits)
+    assert [h.fragment_id for h in result] == [h.fragment_id for h in hits]
+    assert all(h.cross_score == 0 for h in result[:RERANK_CANDIDATES])
+    assert all(h.cross_score is None for h in result[RERANK_CANDIDATES:])
 
 
 def test_failures_reports_wrong_gate_and_missing_citation():
@@ -107,3 +115,19 @@ def test_failures_reports_wrong_gate_and_missing_citation():
     assert "false-accept — wrong refusal decision" in result
     assert "Top five: other" in result
     assert "## ok" not in result
+
+def test_frozen_test_split():
+    from cited_rag.config import ROOT
+    lines = (ROOT / "evals/cases.jsonl").read_bytes().splitlines(keepends=True)
+    frozen = b"".join(line for line in lines if json.loads(line)["split"] == "test")
+    assert hashlib.sha256(frozen).hexdigest() == "ea9043a3b39d5f99cfcb2e04c7a1ecafe76d9a0d1327581a964546e07fef7d22"
+
+
+def test_calibration_respects_false_refusal_limit():
+    from cited_rag.calibrate import fit
+    from cited_rag.gate import passes
+    rows = [dict(expected=["c"], scores={"bm25": i}, inactive=False) for i in range(10)]
+    rows += [dict(expected=[], scores={"bm25": i}, inactive=False) for i in (-3, -2, 0)]
+    rule = fit(rows, "bm25")
+    assert sum(not passes(r["scores"], rule) for r in rows[:10]) == 1
+    assert all(not passes(r["scores"], rule) for r in rows[10:])
