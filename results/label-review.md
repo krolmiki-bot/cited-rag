@@ -22,3 +22,19 @@ snapshot (q76 is inside the omitted range). The 17 remaining negative
 questions are outside the subject matter of the three bundled acts.
 Absence of a supporting passage is assessed only within this corpus, not
 across Polish law. No labels, thresholds or questions were changed.
+
+## Second pass: label-checker agent in Claude Code (2026-12-02)
+
+Run as a Claude Code subagent with the instructions in
+`.claude/agents/label-checker.md`, without access to the first pass above.
+Reviewed 86 cases (58 with expected citations, 28 with empty labels);
+flagged 2. No labels were changed.
+
+| Case | Split | Expected citation | Concern |
+|---|---|---|---|
+| q78 | dev | Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 4 | The question does not say which right is built; art. 10 ust. 3 gives a different period (6 months, cooperative tenant right) than art. 18 ust. 4 (3 months). Reword the question or add the second citation. |
+| q24 | test | Prawo spółdzielcze, art. 18, § 2 | Correct but incomplete: the cited paragraph defers to art. 8[1] ust. 1 of the housing act, which answers the question more directly. A retriever returning only that provision would be scored as a miss. Currently scored as a hit. |
+
+The two passes flagged different cases (q34, q35, q46 vs. q78, q24): label
+review by a model is a screening aid, not ground truth. The test split stays
+frozen; any relabeling is an owner decision recorded with a new test hash.
