@@ -1,0 +1,29 @@
+[
+  {
+    "file": "housing.txt",
+    "title": "Ustawa o spółdzielniach mieszkaniowych",
+    "original": "DU/2001/27",
+    "consolidated": "DU/2026/889",
+    "source": "https://api.sejm.gov.pl/eli/acts/DU/2026/889/text/T/D20260889L.pdf",
+    "retrieved": "2026-12-02",
+    "sha256": "151afeffe8a5c8a50b612fb7d357d06182199930b1bd3664137f826d5b38c914"
+  },
+  {
+    "file": "cooperative.txt",
+    "title": "Prawo spółdzielcze",
+    "original": "DU/1982/210",
+    "consolidated": "DU/2026/521",
+    "source": "https://api.sejm.gov.pl/eli/acts/DU/2026/521/text/T/D20260521L.pdf",
+    "retrieved": "2026-12-02",
+    "sha256": "b4d7cfa2b71a427035879a18f35f1dddbb30eb3527a6653dd6182e6072b0b982"
+  },
+  {
+    "file": "ownership.txt",
+    "title": "Ustawa o własności lokali",
+    "original": "DU/1994/388",
+    "consolidated": "DU/2026/232",
+    "source": "https://api.sejm.gov.pl/eli/acts/DU/2026/232/text/T/D20260232L.pdf",
+    "retrieved": "2026-12-02",
+    "sha256": "077eb92846a5eaee0fc7c1a85d4f9e8c3c59cc15c3b0cb49d662c85288816529"
+  }
+]
