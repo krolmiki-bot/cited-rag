@@ -3,7 +3,6 @@ import json
 import hashlib
 import re
 
-import pytest
 
 from cited_rag.config import CORPUS, RERANK_CANDIDATES
 from cited_rag.evaluate import load_cases, hit_at_k, reciprocal_rank, summarize
@@ -38,11 +37,16 @@ def fourgrams(text):
 def test_corpus_and_cases():
     active = defaultdict(list)
     expected_counts = {"housing.txt": 86, "cooperative.txt": 249, "ownership.txt": 40}
-    for act in json.loads((CORPUS / "manifest.json").read_text()):
+    manifest = json.loads((CORPUS / "manifest.json").read_text())
+    assert set(expected_counts) <= {act["file"] for act in manifest}
+    for act in manifest:
         text = (CORPUS / act["file"]).read_text()
         fragments = parse_act(text, act["title"])
-        assert len(ART_RE.findall(text)) == expected_counts[act["file"]]
-        assert len({f.article for f in fragments}) == expected_counts[act["file"]]
+        assert fragments, act["file"]
+        assert hashlib.sha256(text.encode()).hexdigest() == act["sha256"]
+        if act["file"] in expected_counts:
+            assert len(ART_RE.findall(text)) == expected_counts[act["file"]]
+            assert len({f.article for f in fragments}) == expected_counts[act["file"]]
         for f in fragments:
             if not f.repealed:
                 hit = Hit(0, f.source, f.article, f.unit, f.paragraph, f.text, 0)
@@ -153,7 +157,8 @@ def test_inactive_corpus_footnotes():
     for entry in json.loads((CORPUS / "manifest.json").read_text()):
         fragments = parse_act((CORPUS / entry["file"]).read_text(), entry["title"])
         inactive = {(f.article, f.paragraph) for f in fragments if f.repealed}
-        assert sum(f.repealed for f in fragments) == counts[entry["file"]]
+        if entry["file"] in counts:
+            assert sum(f.repealed for f in fragments) == counts[entry["file"]]
         assert all(f.repealed for f in fragments if re.match(r"^\((?:uchylon|pominięt|utracił)", f.text, re.I))
         if entry["file"] == "housing.txt":
             assert corrected <= inactive

@@ -1,7 +1,7 @@
 PYTHON ?= python3.11
 VENV := .venv
 PY := $(VENV)/bin/python
-export HF_HOME := $(CURDIR)/.cache/huggingface
+export HF_HOME ?= $(CURDIR)/.cache/huggingface
 export HF_HUB_DISABLE_TELEMETRY := 1
 export HF_HUB_DISABLE_IMPLICIT_TOKEN := 1
 export TOKENIZERS_PARALLELISM := false

@@ -2,7 +2,7 @@
 import re
 import json
 from functools import lru_cache
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from typing import Callable
 
 import numpy as np

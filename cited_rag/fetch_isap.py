@@ -66,28 +66,62 @@ def pdf_to_text(data: bytes) -> str:
     return text[first.start():] + "\n"
 
 
+def fetch_entry(out: Path, slug: str, base: str, title: str) -> dict:
+    consolidated = latest_consolidated(base)
+    meta = json.loads(get(f"{API}/{consolidated}"))
+    filename = next(t["fileName"] for t in meta["texts"] if t["type"] == "T")
+    url = f"{API}/{consolidated}/text/T/{filename}"
+    text = pdf_to_text(get(url))
+    path = out / f"{slug}.txt"
+    path.write_text(text, encoding="utf-8")
+    print(f"{title}: {consolidated}, {len(text)} characters")
+    return dict(file=path.name, title=title, original=base,
+                consolidated=consolidated, source=url,
+                retrieved=date.today().isoformat(),
+                sha256=hashlib.sha256(text.encode()).hexdigest())
+
+
+def write_manifest(out: Path, manifest: list) -> None:
+    (out / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def fetch(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    manifest = []
-    for slug, (base, title) in ACTS.items():
-        consolidated = latest_consolidated(base)
-        meta = json.loads(get(f"{API}/{consolidated}"))
-        filename = next(t["fileName"] for t in meta["texts"] if t["type"] == "T")
-        url = f"{API}/{consolidated}/text/T/{filename}"
-        raw = get(url)
-        text = pdf_to_text(raw)
-        path = out / f"{slug}.txt"
-        path.write_text(text, encoding="utf-8")
-        manifest.append(dict(file=path.name, title=title, original=base,
-                             consolidated=consolidated, source=url,
-                             retrieved=date.today().isoformat(),
-                             sha256=hashlib.sha256(text.encode()).hexdigest()))
-        print(f"{title}: {consolidated}, {len(text)} characters")
-    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-                                       encoding="utf-8")
+    path = out / "manifest.json"
+    acts = ACTS.copy()
+    if path.exists():
+        for entry in json.loads(path.read_text()):
+            acts[Path(entry["file"]).stem] = (entry["original"], entry["title"])
+    write_manifest(out, [fetch_entry(out, slug, base, title)
+                         for slug, (base, title) in acts.items()])
+
+
+def add_act(out: Path, base: str, slug: str, title: str) -> None:
+    if not re.fullmatch(r"DU/\d{4}/[1-9]\d*", base):
+        raise ValueError("Use an original ELI address: DU/year/number")
+    if not re.fullmatch(r"[a-z][a-z0-9_-]*", slug) or not title.strip():
+        raise ValueError("Use a lowercase filename key and a nonempty title")
+    manifest = json.loads((out / "manifest.json").read_text())
+    if (out / f"{slug}.txt").exists() or any(
+        entry["file"] == f"{slug}.txt" or entry["original"] == base or entry["title"] == title
+        for entry in manifest
+    ):
+        raise ValueError("Act, key or title already exists")
+    entry = fetch_entry(out, slug, base, title)
+    write_manifest(out, [*manifest, entry])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=CORPUS)
+    parser.add_argument("--add", nargs=3, metavar=("ELI", "KEY", "TITLE"))
+    args = parser.parse_args(argv)
+    if args.add:
+        add_act(args.out, *args.add)
+    else:
+        fetch(args.out)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=CORPUS)
-    fetch(parser.parse_args().out)
+    main()

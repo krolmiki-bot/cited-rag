@@ -109,7 +109,7 @@ MIT covers the code. Refresh with `make fetch` (curl, pdftotext) and `make index
 
 Apple Silicon laptop, CPU, Python 3.11; measured 2026-12-02.
 Index: 946 fragments, 813 searchable and 133 inactive (`make index`).
-Tests: 37 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
+Tests: 39 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
 
 | Variant | Hit@5 | MRR@10 |
 |---|---:|---:|
@@ -134,6 +134,14 @@ Hybrid+rerank improved ranking, but none of the modes refused false premises.
 - Estimated answer + judge cost: **$0.74 USD** per test run (Claude Sonnet 4.6,
   scenario, not measurement); reproduce offline with `make faithfulness-estimate`.
   [Assumptions and judge validation](evals/faithfulness.md).
+
+## Working with agents
+
+- **add-act:** In Claude Code, use `/add-act DU/1964/93`; in Codex, ask to use the add-act skill with the ELI address.
+- **refresh-results:** In Claude Code, use `/refresh-results`; in Codex, ask to use the refresh-results skill.
+- **label-checker:** In Claude Code, ask for the label-checker agent; in Codex, ask to follow its instructions in `.claude/agents/label-checker.md`.
+
+See [architecture](docs/architecture.md) and [design decisions](docs/decisions.md).
 
 ## Limits
 
