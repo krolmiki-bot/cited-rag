@@ -44,4 +44,10 @@ def test_skill_references():
             assert target in targets, (skill.name, target)
         for path in re.findall(r"\x60((?:[.\w-]+/)*[\w.-]+\.(?:md|py|json|jsonl|txt))\x60", body):
             assert (ROOT / path).is_file(), (skill.name, path)
-        assert (ROOT / ".claude/skills" / skill.parent.name).resolve() == skill.parent.resolve()
+        for module in re.findall(r"\bpython -m ([\w.]+)", body):
+            assert (ROOT / (module.replace(".", "/") + ".py")).is_file(), (skill.name, module)
+        for directory in re.findall(r"`([.\w/-]+/)`", body):
+            assert (ROOT / directory).is_dir(), (skill.name, directory)
+        link = ROOT / ".claude/skills" / skill.parent.name
+        assert link.is_symlink() and not link.readlink().is_absolute()
+        assert link.resolve() == skill.parent.resolve()
