@@ -1,5 +1,7 @@
 """Build an index, ask one question, or run a no-key demo."""
 import argparse
+from time import perf_counter
+from .trace import hit_record, write_trace, show_trace
 from .answer import answer
 from .config import DB_PATH
 from .embeddings import E5
@@ -15,10 +17,38 @@ DEMO_QUESTIONS = [
 ]
 
 
-def run_question(conn, question, mode, embedder, retrieval_only=False, reranker=None):
-    hits = search(conn, question, mode=mode, embedder=embedder, reranker=reranker)
-    result = answer(question, hits, retrieval_only=retrieval_only, conn=conn,
-                    variant="hybrid+rerank" if reranker else mode)
+def run_question(conn, question, mode, embedder, retrieval_only=False, reranker=None,
+                 *, client=None, trace_dir=None):
+    start = perf_counter()
+    variant = "hybrid+rerank" if reranker else mode
+    hits = []
+    usage = []
+    timings = {}
+    result = None
+    answer_start = None
+    try:
+        hits = search(conn, question, mode=mode, embedder=embedder, reranker=reranker)
+        timings["retrieval"] = perf_counter() - start
+        answer_start = perf_counter()
+        result = answer(question, hits, retrieval_only=retrieval_only, conn=conn,
+                        variant=variant, client=client, usage_log=usage)
+        timings["answer"] = perf_counter() - answer_start
+    finally:
+        if "retrieval" not in timings:
+            timings["retrieval"] = perf_counter() - start
+        if answer_start is not None and "answer" not in timings:
+            timings["answer"] = perf_counter() - answer_start
+        timings["total"] = perf_counter() - start
+        record = {"question": question, "mode": variant,
+                  "hits": [hit_record(h, i) for i, h in enumerate(hits, 1)],
+                  "decision": ("supported" if result.supported else "refusal") if result else "error",
+                  "reason": result.reason if result else "execution_error",
+                  "decision_citations": [h.citation() for h in result.hits] if result else [],
+                  "seconds": timings, "usage": usage,
+                  "cost_usd": (sum(u["cost_usd"] for u in usage) if all(u is not None for u in usage)
+                               and result is not None else None)}
+        identifier = write_trace(record, trace_dir)
+        print(f"Trace: {identifier}")
     print(f"\nQ: {question}\n{result.text}")
     if result.supported:
         for hit in result.hits[:3]:
@@ -35,6 +65,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("index")
+    trace = sub.add_parser("trace").add_subparsers(dest="trace_command", required=True)
+    trace.add_parser("show").add_argument("id")
     for command in ("ask", "demo"):
         p = sub.add_parser(command)
         p.add_argument("--mode", choices=("bm25", "dense", "hybrid"), default="hybrid")
@@ -43,14 +75,28 @@ def main():
             p.add_argument("question")
             p.add_argument("--retrieval-only", action="store_true")
     args = parser.parse_args()
+    if args.command == "trace":
+        return 0 if show_trace(args.id) else 1
     embedder = E5()
     if args.command == "index":
         build_index(embedder=embedder)
         return
     if args.rerank and args.mode != "hybrid":
         parser.error("--rerank requires --mode hybrid")
-    reranker = CrossEncoderReranker() if args.rerank else None
-    ensure_index(embedder=embedder)
+    prepare_start = perf_counter()
+    try:
+        reranker = CrossEncoderReranker() if args.rerank else None
+        ensure_index(embedder=embedder)
+    except Exception:
+        if args.command == "ask":
+            elapsed = perf_counter() - prepare_start
+            identifier = write_trace({"question": args.question,
+                "mode": "hybrid+rerank" if args.rerank else args.mode,
+                "hits": [], "decision": "error", "reason": "index_preparation_error",
+                "decision_citations": [], "seconds": {"index_preparation": elapsed, "total": elapsed},
+                "usage": [], "cost_usd": 0})
+            print(f"Trace: {identifier}")
+        raise
     with connect(DB_PATH) as conn:
         if args.command == "demo":
             demo(conn, embedder, args.mode, reranker)
@@ -59,4 +105,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -27,3 +27,9 @@ REFUSAL_GATES = {
     "hybrid": {"operator": "and", "thresholds": {"bm25": -1e9, "cosine": 0.850739}},
     "hybrid+rerank": {"operator": "and", "thresholds": {"cross_score": -1.066176}},
 }
+
+# Standard synchronous API, uncached text tokens, USD per million.
+PRICE_CHECKED = "2026-12-02"
+PRICE_SOURCE = "https://platform.claude.com/docs/en/about-claude/pricing"
+PRICES = {"claude-sonnet-4-6": {"input": 3, "output": 15}}
+TRACE_DIR = ROOT / "traces"

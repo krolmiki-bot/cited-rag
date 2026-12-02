@@ -31,3 +31,10 @@ eval:
 .PHONY: calibrate
 calibrate:
 	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.calibrate
+
+.PHONY: faithfulness judge-check
+faithfulness:
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.faithfulness
+
+judge-check:
+	$(PY) -m cited_rag.faithfulness --judge-check

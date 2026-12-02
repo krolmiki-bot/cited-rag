@@ -85,7 +85,8 @@ def test_retrieval_refusal(sample):
     assert answer("statut", hits, retrieval_only=True).supported
 
 
-def test_demo(sample, capsys):
+def test_demo(sample, capsys, monkeypatch, tmp_path):
+    monkeypatch.setattr("cited_rag.trace.TRACE_DIR", tmp_path / "traces")
     conn, model, _, _ = sample
     results = demo(conn, model)
     assert [r.supported for r in results] == [True, True, True, False]
