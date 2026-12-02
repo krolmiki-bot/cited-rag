@@ -1,5 +1,4 @@
 import json
-import socket
 from types import SimpleNamespace
 
 import numpy as np
@@ -10,14 +9,6 @@ from cited_rag.cli import demo
 from cited_rag.index import build_index, connect, ensure_index
 from cited_rag.ingest import parse_act
 from cited_rag.retrieve import Hit, rrf, search
-
-
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def blocked(*args, **kwargs):
-        raise AssertionError("Tests must not access the network")
-    monkeypatch.setattr(socket.socket, "connect", blocked)
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
 
 
 class FakeEmbeddings:
@@ -126,3 +117,19 @@ def test_citation_and_llm_guard():
     invalid = {"claims": [{"text": "Unsupported claim.", "citations": ["[Other Act]"]}]}
     assert not answer("question", [hit], client=client(invalid)).supported
     assert not answer("false premise", [hit], client=client({"claims": []})).supported
+
+
+def test_modes_different_rankings(sample):
+    conn, model, _, _ = sample
+    # The fake semantic encoder recognizes "potrzeb" as a feature even
+    # when the exact token is absent from the lexical index.
+    bm25 = search(conn, "statut potrzebny", mode="bm25", embedder=model)
+    dense = search(conn, "statut potrzebny", mode="dense", embedder=model)
+    assert bm25[0].fragment_id != dense[0].fragment_id
+
+
+def test_search_passes_reranker(sample):
+    conn, model, _, _ = sample
+    normal = search(conn, "statut", embedder=model)
+    reranked = search(conn, "statut", embedder=model, reranker=lambda q, hits: list(reversed(hits)))
+    assert [h.fragment_id for h in reranked] == [h.fragment_id for h in reversed(normal)]

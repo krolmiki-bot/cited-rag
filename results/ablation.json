@@ -1,0 +1,3841 @@
+{
+  "split": "test",
+  "thresholds": {
+    "bm25": 2.0,
+    "dense": 0.82
+  },
+  "elapsed_seconds": 15.751642457995331,
+  "metrics": {
+    "bm25": {
+      "questions": 40,
+      "in_scope": 32,
+      "refusal_cases": 8,
+      "hit_at_5": 0.78125,
+      "mrr_at_10": 0.6046875,
+      "correct_refusal": 0,
+      "false_refusal": 0,
+      "seconds_per_question": 0.0004106583000975661
+    },
+    "dense": {
+      "questions": 40,
+      "in_scope": 32,
+      "refusal_cases": 8,
+      "hit_at_5": 0.78125,
+      "mrr_at_10": 0.7540178571428572,
+      "correct_refusal": 0.25,
+      "false_refusal": 0,
+      "seconds_per_question": 0.011053256268496625
+    },
+    "hybrid": {
+      "questions": 40,
+      "in_scope": 32,
+      "refusal_cases": 8,
+      "hit_at_5": 0.875,
+      "mrr_at_10": 0.7682291666666666,
+      "correct_refusal": 0,
+      "false_refusal": 0,
+      "seconds_per_question": 0.008975771896075457
+    },
+    "hybrid+rerank": {
+      "questions": 40,
+      "in_scope": 32,
+      "refusal_cases": 8,
+      "hit_at_5": 0.90625,
+      "mrr_at_10": 0.8515625,
+      "correct_refusal": 0.125,
+      "false_refusal": 0,
+      "seconds_per_question": 0.2983209833066212
+    }
+  },
+  "best": "hybrid+rerank",
+  "cases": {
+    "bm25": [
+      {
+        "id": "q02",
+        "question": "Czy pracownia twórcy przeznaczona do prowadzenia działalności w dziedzinie kultury i sztuki jest lokalem mieszkalnym?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 39, ust. 1]",
+          "[Prawo spółdzielcze, art. 50, § 2]",
+          "[Ustawa o własności lokali, art. 2, ust. 2]",
+          "[Prawo spółdzielcze, art. 91, § 2(1)]",
+          "[Prawo spółdzielcze, art. 181a, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 3]",
+          "[Prawo spółdzielcze, art. 241]",
+          "[Ustawa o własności lokali, art. 2, ust. 1c]",
+          "[Ustawa o własności lokali, art. 2, ust. 5]"
+        ],
+        "refused": false,
+        "seconds": 0.0015453749801963568
+      },
+      {
+        "id": "q03",
+        "question": "Mąż i żona mają wspólne uprawnienie do mieszkania spółdzielczego. Czy oboje należą do organizacji?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+          "[Prawo spółdzielcze, art. 156, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
+          "[Prawo spółdzielcze, art. 171, § 2]",
+          "[Prawo spółdzielcze, art. 266]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Prawo spółdzielcze, art. 129]",
+          "[Prawo spółdzielcze, art. 36, § 8]",
+          "[Prawo spółdzielcze, art. 93a, § 1]",
+          "[Prawo spółdzielcze, art. 54, § 3]"
+        ],
+        "refused": false,
+        "seconds": 0.0010881670168600976
+      },
+      {
+        "id": "q05",
+        "question": "Komu przypada nadwyżka pieniędzy zarobionych na częściach wspólnych budynku?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]",
+          "[Ustawa o własności lokali, art. 12, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]; Ownership Act art. 12(2) also explicitly answers this general question.",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 23, ust. 2b]",
+          "[Ustawa o własności lokali, art. 29, ust. 1d]",
+          "[Prawo spółdzielcze, art. 76]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]",
+          "[Ustawa o własności lokali, art. 1a]",
+          "[Ustawa o własności lokali, art. 23, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(18), ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 16, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(15), ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.0006600419874303043
+      },
+      {
+        "id": "q06",
+        "question": "Co dzieje się z niedoborem wpływów z opłat za dany budynek po zakończeniu roku?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 152, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]",
+          "[Prawo spółdzielcze, art. 126, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 4(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 2]",
+          "[Prawo spółdzielcze, art. 39, § 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 4]",
+          "[Ustawa o własności lokali, art. 4, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.0008548750192858279
+      },
+      {
+        "id": "q08",
+        "question": "Do czego zobowiązuje strony umowa o ustanowienie spółdzielczego lokatorskiego prawa do lokalu mieszkalnego?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(9)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(7)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]"
+        ],
+        "refused": false,
+        "seconds": 0.0005247090011835098
+      },
+      {
+        "id": "q09",
+        "question": "Czy ustne ustalenia wystarczą przy zamawianiu budowy mieszkania na prawie lokatorskim?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
+          "[Prawo spółdzielcze, art. 130, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 45, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Ustawa o własności lokali, art. 3a, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 3]",
+          "[Prawo spółdzielcze, art. 24, § 6a]"
+        ],
+        "refused": false,
+        "seconds": 0.00046075001591816545
+      },
+      {
+        "id": "q11",
+        "question": "Żona zmarła, a oboje mieliśmy wspólne mieszkanie na prawie lokatorskim. Kto zachowuje to uprawnienie?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 121, § 1]",
+          "[Prawo spółdzielcze, art. 156, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+          "[Prawo spółdzielcze, art. 171, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 45, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Prawo spółdzielcze, art. 91, § 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 6]",
+          "[Ustawa o własności lokali, art. 3a, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.0002068330068141222
+      },
+      {
+        "id": "q12",
+        "question": "Czy ekspektatywa własności jest zbywalna wraz z wkładem budowlanym i podlega egzekucji?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(2), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 5]",
+          "[Ustawa o własności lokali, art. 39, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 16, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 1]",
+          "[Prawo spółdzielcze, art. 198, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.0004140830133110285
+      },
+      {
+        "id": "q14",
+        "question": "Jak szybko po ukończeniu budowy spółdzielnia ma przekazać nabywcy własność mieszkania?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 147, § 3]",
+          "[Prawo spółdzielcze, art. 136]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Ustawa o własności lokali, art. 9, ust. 1]",
+          "[Ustawa o własności lokali, art. 18, ust. 2]",
+          "[Prawo spółdzielcze, art. 46, § 2]",
+          "[Ustawa o własności lokali, art. 9, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 8]"
+        ],
+        "refused": false,
+        "seconds": 0.0005957090179435909
+      },
+      {
+        "id": "q15",
+        "question": "Czy spółdzielnia może odmówić przyjęcia w poczet członków właściciela lokalu podlegającego przepisom ustawy?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]",
+          "[Prawo spółdzielcze, art. 16a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 9]",
+          "[Prawo spółdzielcze, art. 200, § 5]",
+          "[Prawo spółdzielcze, art. 17, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 16, ust. 1]",
+          "[Prawo spółdzielcze, art. 152, § 1]",
+          "[Prawo spółdzielcze, art. 30]",
+          "[Ustawa o własności lokali, art. 8, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.0009730840101838112
+      },
+      {
+        "id": "q17",
+        "question": "Jak definiuje się spółdzielnię jako dobrowolne zrzeszenie nieograniczonej liczby osób?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 1, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 1, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 1, § 1]",
+          "[Prawo spółdzielcze, art. 35, § 2]",
+          "[Prawo spółdzielcze, art. 113, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 12(1), ust. 1]",
+          "[Prawo spółdzielcze, art. 144, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 8]",
+          "[Prawo spółdzielcze, art. 257b, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 44, ust. 3]",
+          "[Prawo spółdzielcze, art. 141, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.0004057090263813734
+      },
+      {
+        "id": "q18",
+        "question": "Do kogo prywatnie należy majątek organizacji spółdzielczej?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 3]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 3]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 266]",
+          "[Prawo spółdzielcze, art. 129]",
+          "[Prawo spółdzielcze, art. 3]",
+          "[Prawo spółdzielcze, art. 125, § 5]",
+          "[Prawo spółdzielcze, art. 133]",
+          "[Prawo spółdzielcze, art. 125, § 6]",
+          "[Prawo spółdzielcze, art. 101]",
+          "[Ustawa o własności lokali, art. 32, ust. 2]",
+          "[Prawo spółdzielcze, art. 48, § 2]",
+          "[Prawo spółdzielcze, art. 37, § 3]"
+        ],
+        "refused": false,
+        "seconds": 0.00047208298929035664
+      },
+      {
+        "id": "q20",
+        "question": "Czy spółdzielnia podlega obowiązkowi wpisu do Krajowego Rejestru Sądowego?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 7]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 7]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 7]",
+          "[Prawo spółdzielcze, art. 120]",
+          "[Prawo spółdzielcze, art. 11, § 1]",
+          "[Prawo spółdzielcze, art. 126, § 3]",
+          "[Prawo spółdzielcze, art. 102, § 3]",
+          "[Prawo spółdzielcze, art. 110]",
+          "[Prawo spółdzielcze, art. 12a, § 3]",
+          "[Prawo spółdzielcze, art. 102, § 2]",
+          "[Prawo spółdzielcze, art. 115]",
+          "[Prawo spółdzielcze, art. 136]"
+        ],
+        "refused": false,
+        "seconds": 0.000364083971362561
+      },
+      {
+        "id": "q21",
+        "question": "Od jakiego momentu nowa spółdzielnia istnieje jako osoba prawna?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 11, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 11, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 45, § 2]",
+          "[Prawo spółdzielcze, art. 118, § 2]",
+          "[Prawo spółdzielcze, art. 121, § 2]",
+          "[Prawo spółdzielcze, art. 108, § 1]",
+          "[Prawo spółdzielcze, art. 11, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3]",
+          "[Prawo spółdzielcze, art. 259a, § 1]",
+          "[Prawo spółdzielcze, art. 144, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 4]",
+          "[Prawo spółdzielcze, art. 108b, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.0004957499913871288
+      },
+      {
+        "id": "q23",
+        "question": "Od kiedy podpisujący dokument założycielski formalnie należą do nowo powstałej spółdzielni?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 17, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 17, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 111]",
+          "[Prawo spółdzielcze, art. 192, § 2]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 8]",
+          "[Prawo spółdzielcze, art. 17, § 1]",
+          "[Prawo spółdzielcze, art. 19, § 3]",
+          "[Prawo spółdzielcze, art. 108, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 3]",
+          "[Prawo spółdzielcze, art. 137]",
+          "[Prawo spółdzielcze, art. 109, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.00040608301060274243
+      },
+      {
+        "id": "q24",
+        "question": "Czy jako członek mogę dostać kopię regulaminu i obejrzeć protokoły kontroli?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 18, § 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 18, § 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 29, ust. 3]",
+          "[Prawo spółdzielcze, art. 141, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 3]",
+          "[Prawo spółdzielcze, art. 41, § 4]",
+          "[Prawo spółdzielcze, art. 41, § 5]",
+          "[Prawo spółdzielcze, art. 144, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 7]",
+          "[Ustawa o własności lokali, art. 3, ust. 1]",
+          "[Prawo spółdzielcze, art. 46, § 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 4]"
+        ],
+        "refused": false,
+        "seconds": 0.00023150001652538776
+      },
+      {
+        "id": "q26",
+        "question": "Chcę zrezygnować z członkostwa. Czy mogę zgłosić to tylko ustnie?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 22]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 22]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 24, § 1]",
+          "[Prawo spółdzielcze, art. 189, § 1]",
+          "[Prawo spółdzielcze, art. 102, § 2]",
+          "[Prawo spółdzielcze, art. 12a, § 2]",
+          "[Prawo spółdzielcze, art. 130, § 4]",
+          "[Prawo spółdzielcze, art. 116, § 2]",
+          "[Prawo spółdzielcze, art. 93a, § 3]",
+          "[Prawo spółdzielcze, art. 194, § 1]",
+          "[Prawo spółdzielcze, art. 196, § 2]",
+          "[Prawo spółdzielcze, art. 36, § 6]"
+        ],
+        "refused": false,
+        "seconds": 0.00037774996599182487
+      },
+      {
+        "id": "q27",
+        "question": "W jakim głosowaniu dokonuje się wyborów do organów spółdzielni i odwołania członka organu?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 35, § 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 35, § 2]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 35, § 2]",
+          "[Prawo spółdzielcze, art. 102, § 3]",
+          "[Prawo spółdzielcze, art. 32, § 1]",
+          "[Prawo spółdzielcze, art. 197, § 2]",
+          "[Prawo spółdzielcze, art. 35, § 4(3)]",
+          "[Prawo spółdzielcze, art. 52, § 3]",
+          "[Prawo spółdzielcze, art. 56, § 4]",
+          "[Prawo spółdzielcze, art. 195]",
+          "[Prawo spółdzielcze, art. 24, § 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 12, ust. 4]"
+        ],
+        "refused": false,
+        "seconds": 0.000350042013451457
+      },
+      {
+        "id": "q29",
+        "question": "Ile osób minimalnie musi zasiadać w radzie nadzorczej spółdzielni?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 45, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 45, § 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 2]",
+          "[Prawo spółdzielcze, art. 15, § 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 3]",
+          "[Prawo spółdzielcze, art. 93, § 1]",
+          "[Prawo spółdzielcze, art. 93, § 1a]",
+          "[Prawo spółdzielcze, art. 91, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 11]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 4]",
+          "[Prawo spółdzielcze, art. 35, § 4(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(6)]"
+        ],
+        "refused": false,
+        "seconds": 0.0003267080173827708
+      },
+      {
+        "id": "q30",
+        "question": "Który organ kieruje działalnością spółdzielni oraz reprezentuje ją na zewnątrz?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 48, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 48, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 48, § 1]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]",
+          "[Prawo spółdzielcze, art. 44]",
+          "[Prawo spółdzielcze, art. 42, § 5]",
+          "[Prawo spółdzielcze, art. 17, § 4]",
+          "[Prawo spółdzielcze, art. 119, § 5]",
+          "[Prawo spółdzielcze, art. 55, § 1]",
+          "[Prawo spółdzielcze, art. 45, § 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 5]",
+          "[Prawo spółdzielcze, art. 35, § 4]"
+        ],
+        "refused": false,
+        "seconds": 0.0003256250056438148
+      },
+      {
+        "id": "q32",
+        "question": "Jak często spółdzielnia obowiązana jest poddać się lustracyjnemu badaniu legalności, gospodarności i rzetelności?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 91, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 91, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 91, § 1]",
+          "[Prawo spółdzielcze, art. 88a, § 1]",
+          "[Prawo spółdzielcze, art. 91, § 1(2)]",
+          "[Prawo spółdzielcze, art. 91, § 2(1)]",
+          "[Prawo spółdzielcze, art. 88a, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 6(4)]",
+          "[Prawo spółdzielcze, art. 16, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 2]",
+          "[Prawo spółdzielcze, art. 93a, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7]"
+        ],
+        "refused": false,
+        "seconds": 0.0002619169536046684
+      },
+      {
+        "id": "q33",
+        "question": "Jak ustawa określa samodzielny lokal mieszkalny wydzielony trwałymi ścianami w obrębie budynku?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 2, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 2, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 2, ust. 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 1]",
+          "[Ustawa o własności lokali, art. 1, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.0003852079971693456
+      },
+      {
+        "id": "q35",
+        "question": "Czy posiadacze już wyodrębnionych mieszkań muszą podpisywać umowy sprzedaży kolejnych mieszkań?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 4, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 4, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 4, ust. 2]",
+          "[Prawo spółdzielcze, art. 188, § 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 7]",
+          "[Ustawa o własności lokali, art. 4, ust. 1]",
+          "[Ustawa o własności lokali, art. 20, ust. 1]",
+          "[Ustawa o własności lokali, art. 19]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o własności lokali, art. 3a, ust. 1]",
+          "[Ustawa o własności lokali, art. 3a, ust. 2]",
+          "[Prawo spółdzielcze, art. 201, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.0002349159913137555
+      },
+      {
+        "id": "q36",
+        "question": "Czy grupa właścicieli mieszkań w jednym bloku może sama pozwać kogoś do sądu jako wspólnota?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 6]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 6]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 6]",
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 22, ust. 2]",
+          "[Prawo spółdzielcze, art. 141, § 1]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]",
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o własności lokali, art. 12, ust. 3]",
+          "[Prawo spółdzielcze, art. 144, § 1]",
+          "[Ustawa o własności lokali, art. 5, ust. 2]",
+          "[Prawo spółdzielcze, art. 42, § 3]"
+        ],
+        "refused": false,
+        "seconds": 0.0002977910335175693
+      },
+      {
+        "id": "q38",
+        "question": "Jakie elementy obejmuje umowa o ustanowieniu odrębnej własności lokalu, w tym rodzaj, położenie i powierzchnię?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 8, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 8, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 8, ust. 1]",
+          "[Ustawa o własności lokali, art. 8, ust. 3]",
+          "[Ustawa o własności lokali, art. 7, ust. 2]",
+          "[Ustawa o własności lokali, art. 11, ust. 1]",
+          "[Ustawa o własności lokali, art. 7, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 49, ust. 1]",
+          "[Ustawa o własności lokali, art. 10]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.00030162499751895666
+      },
+      {
+        "id": "q39",
+        "question": "Czy właściciel całej kamienicy może samodzielnie wyodrębnić mieszkania dla siebie?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 10]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 10]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 10]",
+          "[Ustawa o własności lokali, art. 22, ust. 1]",
+          "[Ustawa o własności lokali, art. 28]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 8]",
+          "[Prawo spółdzielcze, art. 35, § 4(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(17)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Ustawa o własności lokali, art. 22, ust. 4]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24]"
+        ],
+        "refused": false,
+        "seconds": 0.00026783300563693047
+      },
+      {
+        "id": "q41",
+        "question": "Czy muszę wpuścić ekipę remontową do mieszkania, jeśli trzeba usunąć awarię wspólnej instalacji?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 13, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 13, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Ustawa o własności lokali, art. 3, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 3a]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 7]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.00021824997384101152
+      },
+      {
+        "id": "q42",
+        "question": "Do którego dnia każdego miesiąca płatne są z góry zaliczki na pokrycie kosztów zarządu?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 15, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 15, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 15, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 6(2)]",
+          "[Prawo spółdzielcze, art. 171, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7(1)]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Ustawa o własności lokali, art. 30, ust. 2]",
+          "[Ustawa o własności lokali, art. 29, ust. 1]",
+          "[Ustawa o własności lokali, art. 18, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 4]",
+          "[Prawo spółdzielcze, art. 133]"
+        ],
+        "refused": false,
+        "seconds": 0.0002721250057220459
+      },
+      {
+        "id": "q44",
+        "question": "W jakiej części poszczególny właściciel odpowiada za długi dotyczące wspólnych części budynku?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 17]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 17]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(3)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 3]",
+          "[Ustawa o własności lokali, art. 13, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(1)]",
+          "[Ustawa o własności lokali, art. 3, ust. 2]",
+          "[Prawo spółdzielcze, art. 68]",
+          "[Prawo spółdzielcze, art. 19, § 3]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Prawo spółdzielcze, art. 128, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.0002442499971948564
+      },
+      {
+        "id": "q45",
+        "question": "Kiedy właściciele lokali są obowiązani podjąć uchwałę o wyborze jednoosobowego lub kilkuosobowego zarządu?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 20, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 20, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 20, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 1]",
+          "[Ustawa o własności lokali, art. 15, ust. 1]",
+          "[Ustawa o własności lokali, art. 29, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(2)]",
+          "[Ustawa o własności lokali, art. 18, ust. 1]",
+          "[Prawo spółdzielcze, art. 108a, § 3]",
+          "[Prawo spółdzielcze, art. 130, § 3]"
+        ],
+        "refused": false,
+        "seconds": 0.00026658299611881375
+      },
+      {
+        "id": "q47",
+        "question": "Czy można przegłosować uchwałę wspólnoty poza zebraniem, zbierając głosy po mieszkaniach?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 23, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 23, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 29, ust. 1a]",
+          "[Prawo spółdzielcze, art. 35, § 4]",
+          "[Ustawa o własności lokali, art. 28]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 3]",
+          "[Prawo spółdzielcze, art. 56, § 1]",
+          "[Prawo spółdzielcze, art. 178, § 1]",
+          "[Ustawa o własności lokali, art. 7, ust. 1]",
+          "[Prawo spółdzielcze, art. 157]",
+          "[Prawo spółdzielcze, art. 202, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.00035720900632441044
+      },
+      {
+        "id": "q48",
+        "question": "Co należy podać w zawiadomieniu o zebraniu: dzień, godzinę, miejsce i porządek obrad?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 32, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 32, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 32, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 6]",
+          "[Prawo spółdzielcze, art. 37, § 3]",
+          "[Prawo spółdzielcze, art. 35, § 4(1)]",
+          "[Prawo spółdzielcze, art. 35, § 4(2)]",
+          "[Ustawa o własności lokali, art. 23, ust. 1]",
+          "[Prawo spółdzielcze, art. 37, § 4]",
+          "[Prawo spółdzielcze, art. 98, § 1]",
+          "[Prawo spółdzielcze, art. 126, § 1]",
+          "[Prawo spółdzielcze, art. 59, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.00021758303046226501
+      },
+      {
+        "id": "q50",
+        "question": "Na jakiej podstawie właściciel mieszkania ma obowiązek oddać dach na wyłączny użytek zarządu wspólnoty?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 3(2); no supporting provision.",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 28]",
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 3]",
+          "[Ustawa o własności lokali, art. 29, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]",
+          "[Prawo spółdzielcze, art. 201, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(3)]",
+          "[Ustawa o własności lokali, art. 3, ust. 6]",
+          "[Prawo spółdzielcze, art. 52, § 3]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.0002495000371709466
+      },
+      {
+        "id": "q51",
+        "question": "Jakie obowiązki wynikają obecnie z art. 17 ustawy o spółdzielniach mieszkaniowych?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Housing Act art. 17 is repealed.",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 45, § 4]",
+          "[Prawo spółdzielcze, art. 59, § 1]",
+          "[Prawo spółdzielcze, art. 91, § 1(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 54(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 3]",
+          "[Prawo spółdzielcze, art. 18, § 7]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
+          "[Prawo spółdzielcze, art. 35, § 1]",
+          "[Prawo spółdzielcze, art. 200, § 4]"
+        ],
+        "refused": false,
+        "seconds": 0.000269290991127491
+      },
+      {
+        "id": "q52",
+        "question": "Jakie są zasady wydawania prawa jazdy kategorii B?",
+        "expected": [],
+        "kind": "out_of_scope",
+        "split": "test",
+        "note": "Driving licence rules outside corpus.",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Prawo spółdzielcze, art. 5, § 1]",
+          "[Prawo spółdzielcze, art. 148, § 1]",
+          "[Prawo spółdzielcze, art. 77, § 2]",
+          "[Prawo spółdzielcze, art. 258a]",
+          "[Prawo spółdzielcze, art. 240, § 4]",
+          "[Prawo spółdzielcze, art. 143]",
+          "[Prawo spółdzielcze, art. 259a, § 2]",
+          "[Prawo spółdzielcze, art. 148, § 2]",
+          "[Prawo spółdzielcze, art. 258, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.00022687495220452547
+      },
+      {
+        "id": "q54",
+        "question": "Jakie uprawnienie dziś daje art. 12 ust. 2 ustawy o spółdzielniach mieszkaniowych?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Housing Act art. 12(2) is repealed.",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 45, § 4]",
+          "[Prawo spółdzielcze, art. 59, § 1]",
+          "[Prawo spółdzielcze, art. 91, § 1(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 54(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 171, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.0002877910155802965
+      },
+      {
+        "id": "q55",
+        "question": "Jaka dawka antybiotyku jest zalecana przy zapaleniu ucha?",
+        "expected": [],
+        "kind": "out_of_scope",
+        "split": "test",
+        "note": "Medical question outside corpus.",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 36, § 11]",
+          "[Prawo spółdzielcze, art. 35, § 4(4)]",
+          "[Prawo spółdzielcze, art. 155, § 2]",
+          "[Prawo spółdzielcze, art. 67]",
+          "[Prawo spółdzielcze, art. 36, § 10]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 41, ust. 6]",
+          "[Prawo spółdzielcze, art. 88a, § 3]",
+          "[Ustawa o własności lokali, art. 5, ust. 3]",
+          "[Prawo spółdzielcze, art. 35, § 4(3)]",
+          "[Prawo spółdzielcze, art. 153, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.00020374997984617949
+      },
+      {
+        "id": "q56",
+        "question": "Który przepis nakazuje wspólnocie przyznać sprzedanemu na licytacji właścicielowi lokal zamienny?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 16(2).",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 16, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 8]",
+          "[Prawo spółdzielcze, art. 200, § 4]",
+          "[Ustawa o własności lokali, art. 29, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o własności lokali, art. 4, ust. 1]",
+          "[Ustawa o własności lokali, art. 25, ust. 1a]",
+          "[Ustawa o własności lokali, art. 3, ust. 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 1]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.00022079097107052803
+      },
+      {
+        "id": "q59",
+        "question": "Na mocy którego przepisu wspólnota mieszkaniowa nie może nigdy pozywać przed sądem?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 6.",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 6]",
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o własności lokali, art. 2, ust. 1b]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(1)]",
+          "[Prawo spółdzielcze, art. 197, § 1]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]",
+          "[Prawo spółdzielcze, art. 125, § 5b]",
+          "[Ustawa o własności lokali, art. 10]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 1(1)]"
+        ],
+        "refused": false,
+        "seconds": 0.0002734999870881438
+      },
+      {
+        "id": "q60",
+        "question": "Jakie dziś stosuje się przepisy art. 23 Prawa spółdzielczego?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Cooperative Law art. 23 is repealed.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]",
+          "[Prawo spółdzielcze, art. 202, § 2]",
+          "[Prawo spółdzielcze, art. 37, § 5]",
+          "[Prawo spółdzielcze, art. 112]",
+          "[Prawo spółdzielcze, art. 199]",
+          "[Prawo spółdzielcze, art. 137]",
+          "[Prawo spółdzielcze, art. 154, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]",
+          "[Prawo spółdzielcze, art. 134]"
+        ],
+        "refused": false,
+        "seconds": 0.0002905830042436719
+      }
+    ],
+    "dense": [
+      {
+        "id": "q02",
+        "question": "Czy pracownia twórcy przeznaczona do prowadzenia działalności w dziedzinie kultury i sztuki jest lokalem mieszkalnym?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 39, ust. 1]",
+          "[Ustawa o własności lokali, art. 13, ust. 1]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(4)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9(2), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 5]",
+          "[Ustawa o własności lokali, art. 16, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.04088837496237829
+      },
+      {
+        "id": "q03",
+        "question": "Mąż i żona mają wspólne uprawnienie do mieszkania spółdzielczego. Czy oboje należą do organizacji?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 5]",
+          "[Prawo spółdzielcze, art. 243, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(15), ust. 1]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 52]"
+        ],
+        "refused": false,
+        "seconds": 0.009172833000775427
+      },
+      {
+        "id": "q05",
+        "question": "Komu przypada nadwyżka pieniędzy zarobionych na częściach wspólnych budynku?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]",
+          "[Ustawa o własności lokali, art. 12, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]; Ownership Act art. 12(2) also explicitly answers this general question.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 3]",
+          "[Prawo spółdzielcze, art. 77, § 4]",
+          "[Prawo spółdzielcze, art. 183, § 2]",
+          "[Prawo spółdzielcze, art. 147, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 52]",
+          "[Ustawa o własności lokali, art. 12, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 2]",
+          "[Prawo spółdzielcze, art. 183, § 1]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.009579791978467256
+      },
+      {
+        "id": "q06",
+        "question": "Co dzieje się z niedoborem wpływów z opłat za dany budynek po zakończeniu roku?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(8)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]",
+          "[Prawo spółdzielcze, art. 93a, § 4]"
+        ],
+        "refused": false,
+        "seconds": 0.008952500007580966
+      },
+      {
+        "id": "q08",
+        "question": "Do czego zobowiązuje strony umowa o ustanowienie spółdzielczego lokatorskiego prawa do lokalu mieszkalnego?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(9)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 12, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.010399249964393675
+      },
+      {
+        "id": "q09",
+        "question": "Czy ustne ustalenia wystarczą przy zamawianiu budowy mieszkania na prawie lokatorskim?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]",
+          "[Ustawa o własności lokali, art. 2, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]"
+        ],
+        "refused": false,
+        "seconds": 0.00868333299877122
+      },
+      {
+        "id": "q11",
+        "question": "Żona zmarła, a oboje mieliśmy wspólne mieszkanie na prawie lokatorskim. Kto zachowuje to uprawnienie?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(9), ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]",
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.010056165978312492
+      },
+      {
+        "id": "q12",
+        "question": "Czy ekspektatywa własności jest zbywalna wraz z wkładem budowlanym i podlega egzekucji?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(2), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(2), ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(18), ust. 1]",
+          "[Prawo spółdzielcze, art. 27, § 3]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 52]"
+        ],
+        "refused": false,
+        "seconds": 0.011642792029306293
+      },
+      {
+        "id": "q14",
+        "question": "Jak szybko po ukończeniu budowy spółdzielnia ma przekazać nabywcy własność mieszkania?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 35, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(9)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 52]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 5]"
+        ],
+        "refused": false,
+        "seconds": 0.01124170800903812
+      },
+      {
+        "id": "q15",
+        "question": "Czy spółdzielnia może odmówić przyjęcia w poczet członków właściciela lokalu podlegającego przepisom ustawy?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 49(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48(1), ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(10)]"
+        ],
+        "refused": false,
+        "seconds": 0.009799249994102865
+      },
+      {
+        "id": "q17",
+        "question": "Jak definiuje się spółdzielnię jako dobrowolne zrzeszenie nieograniczonej liczby osób?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 1, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 1, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 1, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 1]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 6]",
+          "[Prawo spółdzielcze, art. 39, § 3]",
+          "[Prawo spółdzielcze, art. 59, § 1]",
+          "[Prawo spółdzielcze, art. 15, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 5]",
+          "[Prawo spółdzielcze, art. 6, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.00943737500347197
+      },
+      {
+        "id": "q18",
+        "question": "Do kogo prywatnie należy majątek organizacji spółdzielczej?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 3]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 3]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 3]",
+          "[Prawo spółdzielcze, art. 108b, § 1]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Prawo spółdzielcze, art. 108a, § 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 40]",
+          "[Prawo spółdzielcze, art. 108a, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.010076582955662161
+      },
+      {
+        "id": "q20",
+        "question": "Czy spółdzielnia podlega obowiązkowi wpisu do Krajowego Rejestru Sądowego?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 7]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 7]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 7]",
+          "[Prawo spółdzielcze, art. 11, § 1]",
+          "[Prawo spółdzielcze, art. 110]",
+          "[Prawo spółdzielcze, art. 115]",
+          "[Prawo spółdzielcze, art. 116, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 9]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27(3)]",
+          "[Prawo spółdzielcze, art. 108b, § 5]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 127]"
+        ],
+        "refused": false,
+        "seconds": 0.01048095797887072
+      },
+      {
+        "id": "q21",
+        "question": "Od jakiego momentu nowa spółdzielnia istnieje jako osoba prawna?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 11, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 11, § 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 1]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Prawo spółdzielcze, art. 16, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.010012082988396287
+      },
+      {
+        "id": "q23",
+        "question": "Od kiedy podpisujący dokument założycielski formalnie należą do nowo powstałej spółdzielni?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 17, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 17, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 17, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 9]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Prawo spółdzielcze, art. 6, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Prawo spółdzielcze, art. 16, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 7]",
+          "[Prawo spółdzielcze, art. 16, § 1]",
+          "[Prawo spółdzielcze, art. 111]"
+        ],
+        "refused": false,
+        "seconds": 0.01294812496053055
+      },
+      {
+        "id": "q24",
+        "question": "Czy jako członek mogę dostać kopię regulaminu i obejrzeć protokoły kontroli?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 18, § 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 18, § 2]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 41, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 3]",
+          "[Prawo spółdzielcze, art. 116, § 2]",
+          "[Prawo spółdzielcze, art. 12a, § 2]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 36, § 4]",
+          "[Prawo spółdzielcze, art. 93, § 2]",
+          "[Prawo spółdzielcze, art. 44]"
+        ],
+        "refused": false,
+        "seconds": 0.01557599997613579
+      },
+      {
+        "id": "q26",
+        "question": "Chcę zrezygnować z członkostwa. Czy mogę zgłosić to tylko ustnie?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 22]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 22]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 24, § 5]",
+          "[Prawo spółdzielcze, art. 108a, § 6]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 16, § 2]",
+          "[Prawo spółdzielcze, art. 36, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(5)]",
+          "[Prawo spółdzielcze, art. 36, § 4]",
+          "[Prawo spółdzielcze, art. 24, § 1]",
+          "[Prawo spółdzielcze, art. 108a, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 4]"
+        ],
+        "refused": false,
+        "seconds": 0.011012125003617257
+      },
+      {
+        "id": "q27",
+        "question": "W jakim głosowaniu dokonuje się wyborów do organów spółdzielni i odwołania członka organu?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 35, § 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 35, § 2]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 35, § 2]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 6, § 1]",
+          "[Prawo spółdzielcze, art. 108b, § 1]",
+          "[Prawo spółdzielcze, art. 17, § 4]",
+          "[Prawo spółdzielcze, art. 108a, § 1]",
+          "[Prawo spółdzielcze, art. 35, § 3]",
+          "[Prawo spółdzielcze, art. 49, § 3]",
+          "[Prawo spółdzielcze, art. 24, § 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(6)]"
+        ],
+        "refused": false,
+        "seconds": 0.011619917000643909
+      },
+      {
+        "id": "q29",
+        "question": "Ile osób minimalnie musi zasiadać w radzie nadzorczej spółdzielni?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 45, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 45, § 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 2]",
+          "[Prawo spółdzielcze, art. 45, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1]",
+          "[Prawo spółdzielcze, art. 57]",
+          "[Prawo spółdzielcze, art. 46a]",
+          "[Prawo spółdzielcze, art. 188, § 2]",
+          "[Prawo spółdzielcze, art. 35, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 4]",
+          "[Prawo spółdzielcze, art. 18, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.010650041978806257
+      },
+      {
+        "id": "q30",
+        "question": "Który organ kieruje działalnością spółdzielni oraz reprezentuje ją na zewnątrz?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 48, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 48, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 48, § 1]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Prawo spółdzielcze, art. 6, § 1]",
+          "[Prawo spółdzielcze, art. 35, § 3]",
+          "[Prawo spółdzielcze, art. 35, § 1]",
+          "[Prawo spółdzielcze, art. 17, § 4]",
+          "[Prawo spółdzielcze, art. 2]",
+          "[Prawo spółdzielcze, art. 1, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 6]"
+        ],
+        "refused": false,
+        "seconds": 0.01022825000109151
+      },
+      {
+        "id": "q32",
+        "question": "Jak często spółdzielnia obowiązana jest poddać się lustracyjnemu badaniu legalności, gospodarności i rzetelności?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 91, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 91, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 91, § 1]",
+          "[Prawo spółdzielcze, art. 91, § 1(2)]",
+          "[Prawo spółdzielcze, art. 91, § 2]",
+          "[Prawo spółdzielcze, art. 93, § 2]",
+          "[Prawo spółdzielcze, art. 89, § 1]",
+          "[Prawo spółdzielcze, art. 88a, § 1]",
+          "[Prawo spółdzielcze, art. 267d, § 1]",
+          "[Prawo spółdzielcze, art. 93a, § 4]",
+          "[Prawo spółdzielcze, art. 91, § 4(1)]",
+          "[Prawo spółdzielcze, art. 91, § 2(1)]"
+        ],
+        "refused": false,
+        "seconds": 0.019506624958012253
+      },
+      {
+        "id": "q33",
+        "question": "Jak ustawa określa samodzielny lokal mieszkalny wydzielony trwałymi ścianami w obrębie budynku?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 2, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 2, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 2, ust. 2]",
+          "[Ustawa o własności lokali, art. 1, ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 4]",
+          "[Ustawa o własności lokali, art. 2, ust. 1c]",
+          "[Ustawa o własności lokali, art. 2, ust. 1a]",
+          "[Ustawa o własności lokali, art. 2, ust. 1a]",
+          "[Ustawa o własności lokali, art. 3, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]",
+          "[Ustawa o własności lokali, art. 8, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.013330790970940143
+      },
+      {
+        "id": "q35",
+        "question": "Czy posiadacze już wyodrębnionych mieszkań muszą podpisywać umowy sprzedaży kolejnych mieszkań?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 4, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 4, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 4, ust. 2]",
+          "[Ustawa o własności lokali, art. 4, ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 7]",
+          "[Ustawa o własności lokali, art. 18, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 1]",
+          "[Ustawa o własności lokali, art. 11, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 22, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.011150792008265853
+      },
+      {
+        "id": "q36",
+        "question": "Czy grupa właścicieli mieszkań w jednym bloku może sama pozwać kogoś do sądu jako wspólnota?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 6]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 6]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 6]",
+          "[Ustawa o własności lokali, art. 25, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o własności lokali, art. 22, ust. 4]",
+          "[Ustawa o własności lokali, art. 24]"
+        ],
+        "refused": false,
+        "seconds": 0.010130207985639572
+      },
+      {
+        "id": "q38",
+        "question": "Jakie elementy obejmuje umowa o ustanowieniu odrębnej własności lokalu, w tym rodzaj, położenie i powierzchnię?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 8, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 8, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 8, ust. 1]",
+          "[Ustawa o własności lokali, art. 8, ust. 3]",
+          "[Ustawa o własności lokali, art. 2, ust. 1a]",
+          "[Ustawa o własności lokali, art. 7, ust. 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 1a]",
+          "[Ustawa o własności lokali, art. 10]",
+          "[Ustawa o własności lokali, art. 7, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 22, ust. 1]",
+          "[Ustawa o własności lokali, art. 1, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 36]"
+        ],
+        "refused": false,
+        "seconds": 0.009470249991863966
+      },
+      {
+        "id": "q39",
+        "question": "Czy właściciel całej kamienicy może samodzielnie wyodrębnić mieszkania dla siebie?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 10]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 10]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 3, ust. 6]",
+          "[Ustawa o własności lokali, art. 3, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9(2), ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 1]",
+          "[Ustawa o własności lokali, art. 10]",
+          "[Ustawa o własności lokali, art. 3, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 1]",
+          "[Ustawa o własności lokali, art. 4, ust. 2]",
+          "[Ustawa o własności lokali, art. 18, ust. 2]",
+          "[Ustawa o własności lokali, art. 4, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.010887374985031784
+      },
+      {
+        "id": "q41",
+        "question": "Czy muszę wpuścić ekipę remontową do mieszkania, jeśli trzeba usunąć awarię wspólnej instalacji?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 13, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 13, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 13, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 52]",
+          "[Prawo spółdzielcze, art. 193, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 3]",
+          "[Ustawa o własności lokali, art. 13, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 6]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(18), ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.011539667029865086
+      },
+      {
+        "id": "q42",
+        "question": "Do którego dnia każdego miesiąca płatne są z góry zaliczki na pokrycie kosztów zarządu?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 15, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 15, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 15, ust. 1]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(10)]",
+          "[Prawo spółdzielcze, art. 171, § 3]",
+          "[Ustawa o własności lokali, art. 14]",
+          "[Ustawa o własności lokali, art. 29, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 6(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 2]",
+          "[Prawo spółdzielcze, art. 39, § 1]",
+          "[Ustawa o własności lokali, art. 30, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.009507832990493625
+      },
+      {
+        "id": "q44",
+        "question": "W jakiej części poszczególny właściciel odpowiada za długi dotyczące wspólnych części budynku?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 17]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 17]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 52]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(9)]",
+          "[Ustawa o własności lokali, art. 3, ust. 2]",
+          "[Ustawa o własności lokali, art. 3, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 3]",
+          "[Ustawa o własności lokali, art. 3, ust. 3]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]"
+        ],
+        "refused": false,
+        "seconds": 0.00998512504156679
+      },
+      {
+        "id": "q45",
+        "question": "Kiedy właściciele lokali są obowiązani podjąć uchwałę o wyborze jednoosobowego lub kilkuosobowego zarządu?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 20, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 20, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 20, ust. 1]",
+          "[Ustawa o własności lokali, art. 30, ust. 1a]",
+          "[Ustawa o własności lokali, art. 29, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 1]",
+          "[Ustawa o własności lokali, art. 30, ust. 1]",
+          "[Ustawa o własności lokali, art. 32, ust. 1]",
+          "[Ustawa o własności lokali, art. 31]",
+          "[Ustawa o własności lokali, art. 23, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 5]",
+          "[Ustawa o własności lokali, art. 29, ust. 1e]"
+        ],
+        "refused": false,
+        "seconds": 0.010831208957824856
+      },
+      {
+        "id": "q47",
+        "question": "Czy można przegłosować uchwałę wspólnoty poza zebraniem, zbierając głosy po mieszkaniach?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 23, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 23, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 23, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Ustawa o własności lokali, art. 23, ust. 2]",
+          "[Ustawa o własności lokali, art. 30, ust. 1a]",
+          "[Prawo spółdzielcze, art. 37, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 9]",
+          "[Prawo spółdzielcze, art. 59, § 1]",
+          "[Prawo spółdzielcze, art. 108a, § 1]",
+          "[Prawo spółdzielcze, art. 108a, § 6]",
+          "[Prawo spółdzielcze, art. 108b, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.009092791995499283
+      },
+      {
+        "id": "q48",
+        "question": "Co należy podać w zawiadomieniu o zebraniu: dzień, godzinę, miejsce i porządek obrad?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 32, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 32, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 32, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 6]",
+          "[Ustawa o własności lokali, art. 32, ust. 1]",
+          "[Prawo spółdzielcze, art. 37, § 3]",
+          "[Ustawa o własności lokali, art. 30, ust. 2]",
+          "[Prawo spółdzielcze, art. 24, § 5]",
+          "[Prawo spółdzielcze, art. 17, § 3]",
+          "[Prawo spółdzielcze, art. 59, § 2]",
+          "[Prawo spółdzielcze, art. 109, § 3]",
+          "[Prawo spółdzielcze, art. 35, § 4(2)]"
+        ],
+        "refused": false,
+        "seconds": 0.008911709010135382
+      },
+      {
+        "id": "q50",
+        "question": "Na jakiej podstawie właściciel mieszkania ma obowiązek oddać dach na wyłączny użytek zarządu wspólnoty?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 3(2); no supporting provision.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]",
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o własności lokali, art. 30, ust. 1]",
+          "[Ustawa o własności lokali, art. 29, ust. 1e]",
+          "[Ustawa o własności lokali, art. 29, ust. 1]",
+          "[Ustawa o własności lokali, art. 29, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Ustawa o własności lokali, art. 18, ust. 1]",
+          "[Ustawa o własności lokali, art. 29, ust. 1b]",
+          "[Ustawa o własności lokali, art. 17]"
+        ],
+        "refused": false,
+        "seconds": 0.007720166991930455
+      },
+      {
+        "id": "q51",
+        "question": "Jakie obowiązki wynikają obecnie z art. 17 ustawy o spółdzielniach mieszkaniowych?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Housing Act art. 17 is repealed.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27(3)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 5]",
+          "[Prawo spółdzielcze, art. 18, § 7]",
+          "[Prawo spółdzielcze, art. 18, § 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Prawo spółdzielcze, art. 45, § 4]"
+        ],
+        "refused": false,
+        "seconds": 0.0068058339529670775
+      },
+      {
+        "id": "q52",
+        "question": "Jakie są zasady wydawania prawa jazdy kategorii B?",
+        "expected": [],
+        "kind": "out_of_scope",
+        "split": "test",
+        "note": "Driving licence rules outside corpus.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(3)]",
+          "[Prawo spółdzielcze, art. 257b, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(19)]",
+          "[Prawo spółdzielcze, art. 16, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Ustawa o własności lokali, art. 2, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 4]",
+          "[Ustawa o własności lokali, art. 32, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]"
+        ],
+        "refused": true,
+        "seconds": 0.00897254201117903
+      },
+      {
+        "id": "q54",
+        "question": "Jakie uprawnienie dziś daje art. 12 ust. 2 ustawy o spółdzielniach mieszkaniowych?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Housing Act art. 12(2) is repealed.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27(3)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(5)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 5]",
+          "[Prawo spółdzielcze, art. 45, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 4]",
+          "[Prawo spółdzielcze, art. 18, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.009221292042639107
+      },
+      {
+        "id": "q55",
+        "question": "Jaka dawka antybiotyku jest zalecana przy zapaleniu ucha?",
+        "expected": [],
+        "kind": "out_of_scope",
+        "split": "test",
+        "note": "Medical question outside corpus.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 4]",
+          "[Prawo spółdzielcze, art. 109, § 2]",
+          "[Ustawa o własności lokali, art. 23, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Prawo spółdzielcze, art. 36, § 13]",
+          "[Ustawa o własności lokali, art. 2, ust. 1b]",
+          "[Prawo spółdzielcze, art. 154, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(19)]"
+        ],
+        "refused": true,
+        "seconds": 0.008285666001029313
+      },
+      {
+        "id": "q56",
+        "question": "Który przepis nakazuje wspólnocie przyznać sprzedanemu na licytacji właścicielowi lokal zamienny?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 16(2).",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(1), ust. 6]",
+          "[Ustawa o własności lokali, art. 29, ust. 1e]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o własności lokali, art. 16, ust. 2]",
+          "[Ustawa o własności lokali, art. 31]",
+          "[Ustawa o własności lokali, art. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(7)]",
+          "[Ustawa o własności lokali, art. 30, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.007790709030814469
+      },
+      {
+        "id": "q59",
+        "question": "Na mocy którego przepisu wspólnota mieszkaniowa nie może nigdy pozywać przed sądem?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 6.",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 25, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o własności lokali, art. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 4]",
+          "[Ustawa o własności lokali, art. 29, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
+          "[Ustawa o własności lokali, art. 29, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.008169000037014484
+      },
+      {
+        "id": "q60",
+        "question": "Jakie dziś stosuje się przepisy art. 23 Prawa spółdzielczego?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Cooperative Law art. 23 is repealed.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Prawo spółdzielcze, art. 201, § 2]",
+          "[Prawo spółdzielcze, art. 243, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(5)]",
+          "[Prawo spółdzielcze, art. 199]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]"
+        ],
+        "refused": false,
+        "seconds": 0.008363207976799458
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "q02",
+        "question": "Czy pracownia twórcy przeznaczona do prowadzenia działalności w dziedzinie kultury i sztuki jest lokalem mieszkalnym?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 39, ust. 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 8]",
+          "[Prawo spółdzielcze, art. 50, § 2]",
+          "[Ustawa o własności lokali, art. 13, ust. 1]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Prawo spółdzielcze, art. 91, § 2(1)]",
+          "[Ustawa o własności lokali, art. 2, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.0076528750360012054
+      },
+      {
+        "id": "q03",
+        "question": "Mąż i żona mają wspólne uprawnienie do mieszkania spółdzielczego. Czy oboje należą do organizacji?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
+          "[Prawo spółdzielcze, art. 156, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 5]",
+          "[Prawo spółdzielcze, art. 171, § 2]",
+          "[Prawo spółdzielcze, art. 243, § 1]",
+          "[Prawo spółdzielcze, art. 266]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.010178917029406875
+      },
+      {
+        "id": "q05",
+        "question": "Komu przypada nadwyżka pieniędzy zarobionych na częściach wspólnych budynku?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]",
+          "[Ustawa o własności lokali, art. 12, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]; Ownership Act art. 12(2) also explicitly answers this general question.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 3]",
+          "[Prawo spółdzielcze, art. 76]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 3]",
+          "[Ustawa o własności lokali, art. 23, ust. 2b]",
+          "[Prawo spółdzielcze, art. 77, § 4]",
+          "[Ustawa o własności lokali, art. 29, ust. 1d]",
+          "[Prawo spółdzielcze, art. 183, § 2]",
+          "[Prawo spółdzielcze, art. 147, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.009608499996829778
+      },
+      {
+        "id": "q06",
+        "question": "Co dzieje się z niedoborem wpływów z opłat za dany budynek po zakończeniu roku?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7(1)]",
+          "[Prawo spółdzielcze, art. 93a, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 6(1)]",
+          "[Ustawa o własności lokali, art. 15, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 4]"
+        ],
+        "refused": false,
+        "seconds": 0.010170791996642947
+      },
+      {
+        "id": "q08",
+        "question": "Do czego zobowiązuje strony umowa o ustanowienie spółdzielczego lokatorskiego prawa do lokalu mieszkalnego?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(9)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.008520832983776927
+      },
+      {
+        "id": "q09",
+        "question": "Czy ustne ustalenia wystarczą przy zamawianiu budowy mieszkania na prawie lokatorskim?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 3]",
+          "[Prawo spółdzielcze, art. 130, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]",
+          "[Ustawa o własności lokali, art. 2, ust. 6]",
+          "[Ustawa o własności lokali, art. 3, ust. 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9(1)]"
+        ],
+        "refused": false,
+        "seconds": 0.009687167010270059
+      },
+      {
+        "id": "q11",
+        "question": "Żona zmarła, a oboje mieliśmy wspólne mieszkanie na prawie lokatorskim. Kto zachowuje to uprawnienie?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]",
+          "[Prawo spółdzielcze, art. 121, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 3]",
+          "[Prawo spółdzielcze, art. 156, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(9), ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
+          "[Prawo spółdzielcze, art. 171, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.00836574996355921
+      },
+      {
+        "id": "q12",
+        "question": "Czy ekspektatywa własności jest zbywalna wraz z wkładem budowlanym i podlega egzekucji?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(2), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 3]",
+          "[Ustawa o własności lokali, art. 39, ust. 2]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.009828915994148701
+      },
+      {
+        "id": "q14",
+        "question": "Jak szybko po ukończeniu budowy spółdzielnia ma przekazać nabywcy własność mieszkania?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 147, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 35, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(18), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]"
+        ],
+        "refused": false,
+        "seconds": 0.008966916997451335
+      },
+      {
+        "id": "q15",
+        "question": "Czy spółdzielnia może odmówić przyjęcia w poczet członków właściciela lokalu podlegającego przepisom ustawy?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 9]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 8]",
+          "[Prawo spółdzielcze, art. 16a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2a]",
+          "[Prawo spółdzielcze, art. 200, § 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 49(1)]",
+          "[Prawo spółdzielcze, art. 17, § 3]"
+        ],
+        "refused": false,
+        "seconds": 0.009541833016555756
+      },
+      {
+        "id": "q17",
+        "question": "Jak definiuje się spółdzielnię jako dobrowolne zrzeszenie nieograniczonej liczby osób?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 1, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 1, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 1, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 12(1), ust. 1]",
+          "[Prawo spółdzielcze, art. 15, § 1]",
+          "[Prawo spółdzielcze, art. 39, § 3]",
+          "[Prawo spółdzielcze, art. 36, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 1]",
+          "[Prawo spółdzielcze, art. 35, § 2]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 113, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.008527958998456597
+      },
+      {
+        "id": "q18",
+        "question": "Do kogo prywatnie należy majątek organizacji spółdzielczej?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 3]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 3]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 3]",
+          "[Prawo spółdzielcze, art. 125, § 5a]",
+          "[Prawo spółdzielcze, art. 266]",
+          "[Prawo spółdzielcze, art. 108b, § 1]",
+          "[Prawo spółdzielcze, art. 129]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 2]",
+          "[Prawo spółdzielcze, art. 125, § 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Prawo spółdzielcze, art. 133]"
+        ],
+        "refused": false,
+        "seconds": 0.007150332967285067
+      },
+      {
+        "id": "q20",
+        "question": "Czy spółdzielnia podlega obowiązkowi wpisu do Krajowego Rejestru Sądowego?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 7]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 7]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 7]",
+          "[Prawo spółdzielcze, art. 11, § 1]",
+          "[Prawo spółdzielcze, art. 110]",
+          "[Prawo spółdzielcze, art. 115]",
+          "[Prawo spółdzielcze, art. 116, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 9]",
+          "[Prawo spółdzielcze, art. 102, § 3]",
+          "[Prawo spółdzielcze, art. 108b, § 5]",
+          "[Prawo spółdzielcze, art. 136]",
+          "[Prawo spółdzielcze, art. 113, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.008726625004783273
+      },
+      {
+        "id": "q21",
+        "question": "Od jakiego momentu nowa spółdzielnia istnieje jako osoba prawna?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 11, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 11, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 45, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3]",
+          "[Prawo spółdzielcze, art. 11, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 1]",
+          "[Prawo spółdzielcze, art. 118, § 2]",
+          "[Prawo spółdzielcze, art. 18, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.010178167023696005
+      },
+      {
+        "id": "q23",
+        "question": "Od kiedy podpisujący dokument założycielski formalnie należą do nowo powstałej spółdzielni?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 17, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 17, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 17, § 1]",
+          "[Prawo spółdzielcze, art. 111]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Prawo spółdzielcze, art. 192, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 9]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Prawo spółdzielcze, art. 6, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.008880416979081929
+      },
+      {
+        "id": "q24",
+        "question": "Czy jako członek mogę dostać kopię regulaminu i obejrzeć protokoły kontroli?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 18, § 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 18, § 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 3]",
+          "[Ustawa o własności lokali, art. 29, ust. 3]",
+          "[Prawo spółdzielcze, art. 41, § 5]",
+          "[Prawo spółdzielcze, art. 41, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 2]",
+          "[Prawo spółdzielcze, art. 19, § 1]",
+          "[Prawo spółdzielcze, art. 41, § 3]",
+          "[Prawo spółdzielcze, art. 141, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 1]",
+          "[Prawo spółdzielcze, art. 116, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.008945457986555994
+      },
+      {
+        "id": "q26",
+        "question": "Chcę zrezygnować z członkostwa. Czy mogę zgłosić to tylko ustnie?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 22]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 22]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 24, § 1]",
+          "[Prawo spółdzielcze, art. 12a, § 2]",
+          "[Prawo spółdzielcze, art. 27, § 2]",
+          "[Prawo spółdzielcze, art. 196, § 2]",
+          "[Prawo spółdzielcze, art. 49, § 5]",
+          "[Prawo spółdzielcze, art. 24, § 5]",
+          "[Prawo spółdzielcze, art. 108a, § 6]",
+          "[Prawo spółdzielcze, art. 189, § 1]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 102, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.007664249977096915
+      },
+      {
+        "id": "q27",
+        "question": "W jakim głosowaniu dokonuje się wyborów do organów spółdzielni i odwołania członka organu?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 35, § 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 35, § 2]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 35, § 2]",
+          "[Prawo spółdzielcze, art. 102, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(6)]",
+          "[Prawo spółdzielcze, art. 52, § 3]",
+          "[Prawo spółdzielcze, art. 35, § 3]",
+          "[Prawo spółdzielcze, art. 17, § 4]",
+          "[Prawo spółdzielcze, art. 109, § 1]",
+          "[Prawo spółdzielcze, art. 24, § 9]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 6, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.008554750005714595
+      },
+      {
+        "id": "q29",
+        "question": "Ile osób minimalnie musi zasiadać w radzie nadzorczej spółdzielni?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 45, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 45, § 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 2]",
+          "[Prawo spółdzielcze, art. 15, § 5]",
+          "[Prawo spółdzielcze, art. 42, § 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 11]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 3]",
+          "[Prawo spółdzielcze, art. 6, § 2]",
+          "[Prawo spółdzielcze, art. 24, § 6]",
+          "[Prawo spółdzielcze, art. 45, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.006997667020186782
+      },
+      {
+        "id": "q30",
+        "question": "Który organ kieruje działalnością spółdzielni oraz reprezentuje ją na zewnątrz?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 48, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 48, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 48, § 1]",
+          "[Prawo spółdzielcze, art. 17, § 4]",
+          "[Prawo spółdzielcze, art. 108a, § 7]",
+          "[Prawo spółdzielcze, art. 200, § 1]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Prawo spółdzielcze, art. 44]",
+          "[Prawo spółdzielcze, art. 6, § 1]",
+          "[Prawo spółdzielcze, art. 42, § 5]"
+        ],
+        "refused": false,
+        "seconds": 0.009685208031442016
+      },
+      {
+        "id": "q32",
+        "question": "Jak często spółdzielnia obowiązana jest poddać się lustracyjnemu badaniu legalności, gospodarności i rzetelności?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 91, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 91, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 91, § 1]",
+          "[Prawo spółdzielcze, art. 91, § 1(2)]",
+          "[Prawo spółdzielcze, art. 88a, § 1]",
+          "[Prawo spółdzielcze, art. 91, § 2(1)]",
+          "[Prawo spółdzielcze, art. 89, § 1]",
+          "[Prawo spółdzielcze, art. 16, § 2]",
+          "[Prawo spółdzielcze, art. 114, § 1]",
+          "[Prawo spółdzielcze, art. 91, § 2]",
+          "[Prawo spółdzielcze, art. 93, § 2]",
+          "[Prawo spółdzielcze, art. 88a, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.008865332987625152
+      },
+      {
+        "id": "q33",
+        "question": "Jak ustawa określa samodzielny lokal mieszkalny wydzielony trwałymi ścianami w obrębie budynku?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 2, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 2, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 2, ust. 2]",
+          "[Ustawa o własności lokali, art. 1, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 4]",
+          "[Ustawa o własności lokali, art. 2, ust. 1c]",
+          "[Ustawa o własności lokali, art. 2, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.009069667023140937
+      },
+      {
+        "id": "q35",
+        "question": "Czy posiadacze już wyodrębnionych mieszkań muszą podpisywać umowy sprzedaży kolejnych mieszkań?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 4, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 4, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 4, ust. 2]",
+          "[Ustawa o własności lokali, art. 4, ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 7]",
+          "[Ustawa o własności lokali, art. 19]",
+          "[Ustawa o własności lokali, art. 26, ust. 2]",
+          "[Ustawa o własności lokali, art. 3a, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 3]",
+          "[Prawo spółdzielcze, art. 188, § 1]",
+          "[Ustawa o własności lokali, art. 18, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.008609624987002462
+      },
+      {
+        "id": "q36",
+        "question": "Czy grupa właścicieli mieszkań w jednym bloku może sama pozwać kogoś do sądu jako wspólnota?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 6]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 6]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 6]",
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o własności lokali, art. 24]",
+          "[Ustawa o własności lokali, art. 22, ust. 4]",
+          "[Ustawa o własności lokali, art. 30, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 49(1)]",
+          "[Ustawa o własności lokali, art. 25, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]"
+        ],
+        "refused": false,
+        "seconds": 0.010197458963375539
+      },
+      {
+        "id": "q38",
+        "question": "Jakie elementy obejmuje umowa o ustanowieniu odrębnej własności lokalu, w tym rodzaj, położenie i powierzchnię?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 8, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 8, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 8, ust. 1]",
+          "[Ustawa o własności lokali, art. 8, ust. 3]",
+          "[Ustawa o własności lokali, art. 7, ust. 2]",
+          "[Ustawa o własności lokali, art. 10]",
+          "[Ustawa o własności lokali, art. 11, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 22, ust. 1]",
+          "[Ustawa o własności lokali, art. 7, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 1]",
+          "[Ustawa o własności lokali, art. 18, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.009613041009288281
+      },
+      {
+        "id": "q39",
+        "question": "Czy właściciel całej kamienicy może samodzielnie wyodrębnić mieszkania dla siebie?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 10]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 10]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 10]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 8]",
+          "[Ustawa o własności lokali, art. 3, ust. 6]",
+          "[Ustawa o własności lokali, art. 3, ust. 7]",
+          "[Ustawa o własności lokali, art. 3, ust. 3]",
+          "[Ustawa o własności lokali, art. 22, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9(2), ust. 1]",
+          "[Ustawa o własności lokali, art. 28]",
+          "[Ustawa o własności lokali, art. 3, ust. 1]",
+          "[Prawo spółdzielcze, art. 35, § 4(2)]"
+        ],
+        "refused": false,
+        "seconds": 0.009466458985116333
+      },
+      {
+        "id": "q41",
+        "question": "Czy muszę wpuścić ekipę remontową do mieszkania, jeśli trzeba usunąć awarię wspólnej instalacji?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 13, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 13, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 3, ust. 1]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Ustawa o własności lokali, art. 13, ust. 2]",
+          "[Ustawa o własności lokali, art. 13, ust. 1]",
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 52]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.008393416996113956
+      },
+      {
+        "id": "q42",
+        "question": "Do którego dnia każdego miesiąca płatne są z góry zaliczki na pokrycie kosztów zarządu?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 15, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 15, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 15, ust. 1]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Prawo spółdzielcze, art. 171, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 6(2)]",
+          "[Ustawa o własności lokali, art. 29, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7(1)]",
+          "[Ustawa o własności lokali, art. 30, ust. 2]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Prawo spółdzielcze, art. 133]",
+          "[Ustawa o własności lokali, art. 40, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.009909791988320649
+      },
+      {
+        "id": "q44",
+        "question": "W jakiej części poszczególny właściciel odpowiada za długi dotyczące wspólnych części budynku?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 17]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 17]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o własności lokali, art. 3, ust. 2]",
+          "[Ustawa o własności lokali, art. 3, ust. 3]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 16, ust. 2]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(3)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 52]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(9)]"
+        ],
+        "refused": false,
+        "seconds": 0.008804958022665232
+      },
+      {
+        "id": "q45",
+        "question": "Kiedy właściciele lokali są obowiązani podjąć uchwałę o wyborze jednoosobowego lub kilkuosobowego zarządu?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 20, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 20, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 20, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 1]",
+          "[Ustawa o własności lokali, art. 29, ust. 2]",
+          "[Ustawa o własności lokali, art. 18, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 2]",
+          "[Ustawa o własności lokali, art. 26, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 4]",
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Ustawa o własności lokali, art. 22, ust. 2]",
+          "[Ustawa o własności lokali, art. 30, ust. 1a]"
+        ],
+        "refused": false,
+        "seconds": 0.010340957960579544
+      },
+      {
+        "id": "q47",
+        "question": "Czy można przegłosować uchwałę wspólnoty poza zebraniem, zbierając głosy po mieszkaniach?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 23, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 23, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 23, ust. 1]",
+          "[Ustawa o własności lokali, art. 29, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Prawo spółdzielcze, art. 35, § 4]",
+          "[Ustawa o własności lokali, art. 23, ust. 2]",
+          "[Ustawa o własności lokali, art. 28]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]",
+          "[Ustawa o własności lokali, art. 30, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 3]",
+          "[Prawo spółdzielcze, art. 37, § 4]"
+        ],
+        "refused": false,
+        "seconds": 0.008694291987922043
+      },
+      {
+        "id": "q48",
+        "question": "Co należy podać w zawiadomieniu o zebraniu: dzień, godzinę, miejsce i porządek obrad?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 32, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 32, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 32, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 6]",
+          "[Prawo spółdzielcze, art. 37, § 3]",
+          "[Prawo spółdzielcze, art. 35, § 4(2)]",
+          "[Ustawa o własności lokali, art. 32, ust. 1]",
+          "[Prawo spółdzielcze, art. 59, § 2]",
+          "[Ustawa o własności lokali, art. 23, ust. 1]",
+          "[Prawo spółdzielcze, art. 40, § 1]",
+          "[Prawo spółdzielcze, art. 41, § 3]",
+          "[Ustawa o własności lokali, art. 25, ust. 1a]"
+        ],
+        "refused": false,
+        "seconds": 0.009048915992025286
+      },
+      {
+        "id": "q50",
+        "question": "Na jakiej podstawie właściciel mieszkania ma obowiązek oddać dach na wyłączny użytek zarządu wspólnoty?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 3(2); no supporting provision.",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]",
+          "[Ustawa o własności lokali, art. 28]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 2]",
+          "[Ustawa o własności lokali, art. 13, ust. 2]",
+          "[Ustawa o własności lokali, art. 13, ust. 1]",
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o własności lokali, art. 29, ust. 1b]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.009209540963638574
+      },
+      {
+        "id": "q51",
+        "question": "Jakie obowiązki wynikają obecnie z art. 17 ustawy o spółdzielniach mieszkaniowych?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Housing Act art. 17 is repealed.",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 45, § 4]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 18, § 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 54(1), ust. 1]",
+          "[Prawo spółdzielcze, art. 59, § 1]",
+          "[Prawo spółdzielcze, art. 18, § 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27(3)]",
+          "[Prawo spółdzielcze, art. 91, § 1(1)]"
+        ],
+        "refused": false,
+        "seconds": 0.007165624992921948
+      },
+      {
+        "id": "q52",
+        "question": "Jakie są zasady wydawania prawa jazdy kategorii B?",
+        "expected": [],
+        "kind": "out_of_scope",
+        "split": "test",
+        "note": "Driving licence rules outside corpus.",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 5, § 1]",
+          "[Prawo spółdzielcze, art. 240, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(3)]",
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Prawo spółdzielcze, art. 257b, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(19)]",
+          "[Prawo spółdzielcze, art. 148, § 1]",
+          "[Prawo spółdzielcze, art. 16, § 1]",
+          "[Prawo spółdzielcze, art. 77, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]"
+        ],
+        "refused": false,
+        "seconds": 0.008433957991655916
+      },
+      {
+        "id": "q54",
+        "question": "Jakie uprawnienie dziś daje art. 12 ust. 2 ustawy o spółdzielniach mieszkaniowych?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Housing Act art. 12(2) is repealed.",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 45, § 4]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 54(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(5)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]"
+        ],
+        "refused": false,
+        "seconds": 0.008536333974916488
+      },
+      {
+        "id": "q55",
+        "question": "Jaka dawka antybiotyku jest zalecana przy zapaleniu ucha?",
+        "expected": [],
+        "kind": "out_of_scope",
+        "split": "test",
+        "note": "Medical question outside corpus.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 3]",
+          "[Prawo spółdzielcze, art. 36, § 11]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 4]",
+          "[Prawo spółdzielcze, art. 35, § 4(4)]",
+          "[Prawo spółdzielcze, art. 109, § 2]",
+          "[Prawo spółdzielcze, art. 155, § 2]",
+          "[Prawo spółdzielcze, art. 67]",
+          "[Ustawa o własności lokali, art. 23, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 6]",
+          "[Prawo spółdzielcze, art. 36, § 10]"
+        ],
+        "refused": false,
+        "seconds": 0.009077999973669648
+      },
+      {
+        "id": "q56",
+        "question": "Który przepis nakazuje wspólnocie przyznać sprzedanemu na licytacji właścicielowi lokal zamienny?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 16(2).",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 16, ust. 2]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(1), ust. 6]",
+          "[Prawo spółdzielcze, art. 200, § 4]",
+          "[Ustawa o własności lokali, art. 29, ust. 1e]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Ustawa o własności lokali, art. 29, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o własności lokali, art. 27]"
+        ],
+        "refused": false,
+        "seconds": 0.009714917046949267
+      },
+      {
+        "id": "q59",
+        "question": "Na mocy którego przepisu wspólnota mieszkaniowa nie może nigdy pozywać przed sądem?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 6.",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 6]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(1)]",
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]",
+          "[Ustawa o własności lokali, art. 25, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]",
+          "[Ustawa o własności lokali, art. 2, ust. 1b]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Prawo spółdzielcze, art. 197, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.00892933295108378
+      },
+      {
+        "id": "q60",
+        "question": "Jakie dziś stosuje się przepisy art. 23 Prawa spółdzielczego?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Cooperative Law art. 23 is repealed.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]",
+          "[Prawo spółdzielcze, art. 199]",
+          "[Prawo spółdzielcze, art. 201, § 2]",
+          "[Prawo spółdzielcze, art. 243, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
+          "[Prawo spółdzielcze, art. 134]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.00911591702606529
+      }
+    ],
+    "hybrid+rerank": [
+      {
+        "id": "q02",
+        "question": "Czy pracownia twórcy przeznaczona do prowadzenia działalności w dziedzinie kultury i sztuki jest lokalem mieszkalnym?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 39, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 1]",
+          "[Ustawa o własności lokali, art. 16, ust. 2]",
+          "[Ustawa o własności lokali, art. 2, ust. 1]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(4)]",
+          "[Ustawa o własności lokali, art. 2, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9(2), ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.2376689999946393
+      },
+      {
+        "id": "q03",
+        "question": "Mąż i żona mają wspólne uprawnienie do mieszkania spółdzielczego. Czy oboje należą do organizacji?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 52]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 13]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
+          "[Prawo spółdzielcze, art. 156, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 3]",
+          "[Prawo spółdzielcze, art. 18, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.3164819169905968
+      },
+      {
+        "id": "q05",
+        "question": "Komu przypada nadwyżka pieniędzy zarobionych na częściach wspólnych budynku?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]",
+          "[Ustawa o własności lokali, art. 12, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]; Ownership Act art. 12(2) also explicitly answers this general question.",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 12, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 3]",
+          "[Prawo spółdzielcze, art. 77, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 2]",
+          "[Prawo spółdzielcze, art. 76]",
+          "[Prawo spółdzielcze, art. 183, § 1]",
+          "[Ustawa o własności lokali, art. 29, ust. 1d]",
+          "[Ustawa o własności lokali, art. 23, ust. 2b]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Prawo spółdzielcze, art. 183, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.46158970799297094
+      },
+      {
+        "id": "q06",
+        "question": "Co dzieje się z niedoborem wpływów z opłat za dany budynek po zakończeniu roku?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(8)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(1)]",
+          "[Prawo spółdzielcze, art. 152, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 6(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7(1)]"
+        ],
+        "refused": false,
+        "seconds": 0.3197612920193933
+      },
+      {
+        "id": "q08",
+        "question": "Do czego zobowiązuje strony umowa o ustanowienie spółdzielczego lokatorskiego prawa do lokalu mieszkalnego?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(9)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 16(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]"
+        ],
+        "refused": false,
+        "seconds": 0.49287145800190046
+      },
+      {
+        "id": "q09",
+        "question": "Czy ustne ustalenia wystarczą przy zamawianiu budowy mieszkania na prawie lokatorskim?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9(1)]",
+          "[Ustawa o własności lokali, art. 2, ust. 6]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.34021674998803064
+      },
+      {
+        "id": "q11",
+        "question": "Żona zmarła, a oboje mieliśmy wspólne mieszkanie na prawie lokatorskim. Kto zachowuje to uprawnienie?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 14, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(9), ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]"
+        ],
+        "refused": false,
+        "seconds": 0.2897146660252474
+      },
+      {
+        "id": "q12",
+        "question": "Czy ekspektatywa własności jest zbywalna wraz z wkładem budowlanym i podlega egzekucji?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(2), ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(2), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 3]",
+          "[Prawo spółdzielcze, art. 27, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 16, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(18), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]"
+        ],
+        "refused": false,
+        "seconds": 0.4265973750152625
+      },
+      {
+        "id": "q14",
+        "question": "Jak szybko po ukończeniu budowy spółdzielnia ma przekazać nabywcy własność mieszkania?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 21, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 35, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.43158712500007823
+      },
+      {
+        "id": "q15",
+        "question": "Czy spółdzielnia może odmówić przyjęcia w poczet członków właściciela lokalu podlegającego przepisom ustawy?",
+        "expected": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24]",
+          "[Prawo spółdzielcze, art. 200, § 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 9]",
+          "[Prawo spółdzielcze, art. 16a]",
+          "[Prawo spółdzielcze, art. 17, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 49(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 5]"
+        ],
+        "refused": false,
+        "seconds": 0.39455995900789276
+      },
+      {
+        "id": "q17",
+        "question": "Jak definiuje się spółdzielnię jako dobrowolne zrzeszenie nieograniczonej liczby osób?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 1, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 1, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 1, § 1]",
+          "[Prawo spółdzielcze, art. 15, § 1]",
+          "[Prawo spółdzielcze, art. 35, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 1]",
+          "[Prawo spółdzielcze, art. 39, § 3]",
+          "[Prawo spółdzielcze, art. 36, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 12(1), ust. 1]",
+          "[Prawo spółdzielcze, art. 6, § 2]",
+          "[Prawo spółdzielcze, art. 141, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.4294331250130199
+      },
+      {
+        "id": "q18",
+        "question": "Do kogo prywatnie należy majątek organizacji spółdzielczej?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 3]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 3]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 40]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 1]",
+          "[Prawo spółdzielcze, art. 108a, § 1]",
+          "[Prawo spółdzielcze, art. 108b, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]",
+          "[Prawo spółdzielcze, art. 101]",
+          "[Prawo spółdzielcze, art. 125, § 5a]",
+          "[Prawo spółdzielcze, art. 266]"
+        ],
+        "refused": false,
+        "seconds": 0.385894792038016
+      },
+      {
+        "id": "q20",
+        "question": "Czy spółdzielnia podlega obowiązkowi wpisu do Krajowego Rejestru Sądowego?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 7]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 7]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 7]",
+          "[Prawo spółdzielcze, art. 110]",
+          "[Prawo spółdzielcze, art. 127]",
+          "[Prawo spółdzielcze, art. 115]",
+          "[Prawo spółdzielcze, art. 11, § 1]",
+          "[Prawo spółdzielcze, art. 108b, § 5]",
+          "[Prawo spółdzielcze, art. 116, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 9]",
+          "[Prawo spółdzielcze, art. 128, § 1]",
+          "[Prawo spółdzielcze, art. 102, § 3]"
+        ],
+        "refused": false,
+        "seconds": 0.2751206250395626
+      },
+      {
+        "id": "q21",
+        "question": "Od jakiego momentu nowa spółdzielnia istnieje jako osoba prawna?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 11, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 11, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 11, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 7, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Prawo spółdzielcze, art. 259a, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 5]",
+          "[Prawo spółdzielcze, art. 108, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 16, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.49607095803366974
+      },
+      {
+        "id": "q23",
+        "question": "Od kiedy podpisujący dokument założycielski formalnie należą do nowo powstałej spółdzielni?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 17, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 17, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 17, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 9]",
+          "[Prawo spółdzielcze, art. 6, § 1]",
+          "[Prawo spółdzielcze, art. 111]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Prawo spółdzielcze, art. 109, § 1]",
+          "[Prawo spółdzielcze, art. 16, § 1]",
+          "[Prawo spółdzielcze, art. 108, § 2]",
+          "[Prawo spółdzielcze, art. 16, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.5390946249826811
+      },
+      {
+        "id": "q24",
+        "question": "Czy jako członek mogę dostać kopię regulaminu i obejrzeć protokoły kontroli?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 18, § 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 18, § 2]",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 2]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 93, § 2]",
+          "[Prawo spółdzielcze, art. 41, § 4]",
+          "[Prawo spółdzielcze, art. 36, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 3]",
+          "[Prawo spółdzielcze, art. 19, § 1]",
+          "[Prawo spółdzielcze, art. 41, § 3]",
+          "[Ustawa o własności lokali, art. 29, ust. 3]"
+        ],
+        "refused": false,
+        "seconds": 0.3295902500394732
+      },
+      {
+        "id": "q26",
+        "question": "Chcę zrezygnować z członkostwa. Czy mogę zgłosić to tylko ustnie?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 22]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 22]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 24, § 5]",
+          "[Prawo spółdzielcze, art. 116, § 2]",
+          "[Prawo spółdzielcze, art. 194, § 1]",
+          "[Prawo spółdzielcze, art. 24, § 1]",
+          "[Prawo spółdzielcze, art. 196, § 2]",
+          "[Prawo spółdzielcze, art. 16, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(5)]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 189, § 1]",
+          "[Prawo spółdzielcze, art. 36, § 4]"
+        ],
+        "refused": false,
+        "seconds": 0.31963145796908066
+      },
+      {
+        "id": "q27",
+        "question": "W jakim głosowaniu dokonuje się wyborów do organów spółdzielni i odwołania członka organu?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 35, § 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 35, § 2]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 35, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(6)]",
+          "[Prawo spółdzielcze, art. 32, § 1]",
+          "[Prawo spółdzielcze, art. 35, § 3]",
+          "[Prawo spółdzielcze, art. 24, § 8]",
+          "[Prawo spółdzielcze, art. 197, § 2]",
+          "[Prawo spółdzielcze, art. 109, § 1]",
+          "[Prawo spółdzielcze, art. 6, § 1]",
+          "[Prawo spółdzielcze, art. 24, § 6]",
+          "[Prawo spółdzielcze, art. 35, § 4(3)]"
+        ],
+        "refused": false,
+        "seconds": 0.2543922079494223
+      },
+      {
+        "id": "q29",
+        "question": "Ile osób minimalnie musi zasiadać w radzie nadzorczej spółdzielni?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 45, § 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 45, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 57]",
+          "[Prawo spółdzielcze, art. 15, § 5]",
+          "[Prawo spółdzielcze, art. 45, § 2]",
+          "[Prawo spółdzielcze, art. 46a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1]",
+          "[Prawo spółdzielcze, art. 6, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 11]"
+        ],
+        "refused": false,
+        "seconds": 0.16934687504544854
+      },
+      {
+        "id": "q30",
+        "question": "Który organ kieruje działalnością spółdzielni oraz reprezentuje ją na zewnątrz?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 48, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 48, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 48, § 1]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]",
+          "[Prawo spółdzielcze, art. 35, § 1]",
+          "[Prawo spółdzielcze, art. 44]",
+          "[Prawo spółdzielcze, art. 42, § 5]",
+          "[Prawo spółdzielcze, art. 55, § 1]",
+          "[Prawo spółdzielcze, art. 108a, § 7]",
+          "[Prawo spółdzielcze, art. 6, § 1]",
+          "[Prawo spółdzielcze, art. 17, § 4]",
+          "[Prawo spółdzielcze, art. 18, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.2282048329943791
+      },
+      {
+        "id": "q32",
+        "question": "Jak często spółdzielnia obowiązana jest poddać się lustracyjnemu badaniu legalności, gospodarności i rzetelności?",
+        "expected": [
+          "[Prawo spółdzielcze, art. 91, § 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Prawo spółdzielcze, art. 91, § 1]",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 91, § 1]",
+          "[Prawo spółdzielcze, art. 88a, § 1]",
+          "[Prawo spółdzielcze, art. 93a, § 4]",
+          "[Prawo spółdzielcze, art. 91, § 2(1)]",
+          "[Prawo spółdzielcze, art. 91, § 2]",
+          "[Prawo spółdzielcze, art. 89, § 1]",
+          "[Prawo spółdzielcze, art. 91, § 1(2)]",
+          "[Prawo spółdzielcze, art. 93a, § 1]",
+          "[Prawo spółdzielcze, art. 93, § 2]",
+          "[Prawo spółdzielcze, art. 91, § 4(1)]"
+        ],
+        "refused": false,
+        "seconds": 0.16591299994615838
+      },
+      {
+        "id": "q33",
+        "question": "Jak ustawa określa samodzielny lokal mieszkalny wydzielony trwałymi ścianami w obrębie budynku?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 2, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 2, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 2, ust. 2]",
+          "[Ustawa o własności lokali, art. 1, ust. 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 1a]",
+          "[Ustawa o własności lokali, art. 2, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 2, ust. 1]",
+          "[Ustawa o własności lokali, art. 3, ust. 4]",
+          "[Ustawa o własności lokali, art. 2, ust. 1c]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 5]"
+        ],
+        "refused": false,
+        "seconds": 0.28132133302278817
+      },
+      {
+        "id": "q35",
+        "question": "Czy posiadacze już wyodrębnionych mieszkań muszą podpisywać umowy sprzedaży kolejnych mieszkań?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 4, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 4, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 4, ust. 2]",
+          "[Ustawa o własności lokali, art. 18, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 3]",
+          "[Ustawa o własności lokali, art. 3, ust. 7]",
+          "[Ustawa o własności lokali, art. 4, ust. 1]",
+          "[Ustawa o własności lokali, art. 20, ust. 1]",
+          "[Ustawa o własności lokali, art. 26, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 22, ust. 2]",
+          "[Ustawa o własności lokali, art. 19]"
+        ],
+        "refused": false,
+        "seconds": 0.1963826670544222
+      },
+      {
+        "id": "q36",
+        "question": "Czy grupa właścicieli mieszkań w jednym bloku może sama pozwać kogoś do sądu jako wspólnota?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 6]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 6]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 6]",
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Ustawa o własności lokali, art. 24]",
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
+          "[Ustawa o własności lokali, art. 22, ust. 4]",
+          "[Ustawa o własności lokali, art. 25, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 49(1)]",
+          "[Ustawa o własności lokali, art. 30, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]"
+        ],
+        "refused": false,
+        "seconds": 0.17709991603624076
+      },
+      {
+        "id": "q38",
+        "question": "Jakie elementy obejmuje umowa o ustanowieniu odrębnej własności lokalu, w tym rodzaj, położenie i powierzchnię?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 8, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 8, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 8, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 22, ust. 1]",
+          "[Ustawa o własności lokali, art. 7, ust. 2]",
+          "[Ustawa o własności lokali, art. 9, ust. 1]",
+          "[Ustawa o własności lokali, art. 7, ust. 1]",
+          "[Ustawa o własności lokali, art. 11, ust. 1]",
+          "[Ustawa o własności lokali, art. 2, ust. 1a]",
+          "[Ustawa o własności lokali, art. 2, ust. 1a]"
+        ],
+        "refused": false,
+        "seconds": 0.34437904198421165
+      },
+      {
+        "id": "q39",
+        "question": "Czy właściciel całej kamienicy może samodzielnie wyodrębnić mieszkania dla siebie?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 10]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 10]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 10]",
+          "[Ustawa o własności lokali, art. 3, ust. 3]",
+          "[Ustawa o własności lokali, art. 3, ust. 6]",
+          "[Ustawa o własności lokali, art. 4, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 8]",
+          "[Ustawa o własności lokali, art. 18, ust. 2]",
+          "[Ustawa o własności lokali, art. 3, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(17)]",
+          "[Ustawa o własności lokali, art. 3, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9(2), ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.29711845802376047
+      },
+      {
+        "id": "q41",
+        "question": "Czy muszę wpuścić ekipę remontową do mieszkania, jeśli trzeba usunąć awarię wspólnej instalacji?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 13, ust. 2]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 13, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 13, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 6]",
+          "[Prawo spółdzielcze, art. 193, § 3]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]",
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Ustawa o własności lokali, art. 13, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]"
+        ],
+        "refused": false,
+        "seconds": 0.29066795797552913
+      },
+      {
+        "id": "q42",
+        "question": "Do którego dnia każdego miesiąca płatne są z góry zaliczki na pokrycie kosztów zarządu?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 15, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 15, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 15, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 6(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7(1)]",
+          "[Prawo spółdzielcze, art. 171, § 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 3]",
+          "[Prawo spółdzielcze, art. 39, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 4]",
+          "[Ustawa o własności lokali, art. 30, ust. 2]",
+          "[Ustawa o własności lokali, art. 40, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.2749002499622293
+      },
+      {
+        "id": "q44",
+        "question": "W jakiej części poszczególny właściciel odpowiada za długi dotyczące wspólnych części budynku?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 17]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 17]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 17]",
+          "[Ustawa o własności lokali, art. 3, ust. 5]",
+          "[Ustawa o własności lokali, art. 3, ust. 3]",
+          "[Ustawa o własności lokali, art. 3, ust. 2]",
+          "[Ustawa o własności lokali, art. 22, ust. 3]",
+          "[Ustawa o własności lokali, art. 12, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 3]",
+          "[Prawo spółdzielcze, art. 68]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]",
+          "[Ustawa o własności lokali, art. 13, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.25239774998044595
+      },
+      {
+        "id": "q45",
+        "question": "Kiedy właściciele lokali są obowiązani podjąć uchwałę o wyborze jednoosobowego lub kilkuosobowego zarządu?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 20, ust. 1]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 20, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 20, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 2]",
+          "[Ustawa o własności lokali, art. 29, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 1]",
+          "[Ustawa o własności lokali, art. 26, ust. 2]",
+          "[Ustawa o własności lokali, art. 22, ust. 2]",
+          "[Ustawa o własności lokali, art. 23, ust. 1]",
+          "[Ustawa o własności lokali, art. 32, ust. 1]",
+          "[Ustawa o własności lokali, art. 25, ust. 1]",
+          "[Ustawa o własności lokali, art. 30, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.19757825002307072
+      },
+      {
+        "id": "q47",
+        "question": "Czy można przegłosować uchwałę wspólnoty poza zebraniem, zbierając głosy po mieszkaniach?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 23, ust. 1]"
+        ],
+        "kind": "paraphrase",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 23, ust. 1]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 23, ust. 1]",
+          "[Prawo spółdzielcze, art. 37, § 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Prawo spółdzielcze, art. 35, § 4]",
+          "[Ustawa o własności lokali, art. 23, ust. 2]",
+          "[Prawo spółdzielcze, art. 108b, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 9]",
+          "[Prawo spółdzielcze, art. 108a, § 1]",
+          "[Ustawa o własności lokali, art. 30, ust. 1a]",
+          "[Ustawa o własności lokali, art. 21, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.17993070901138708
+      },
+      {
+        "id": "q48",
+        "question": "Co należy podać w zawiadomieniu o zebraniu: dzień, godzinę, miejsce i porządek obrad?",
+        "expected": [
+          "[Ustawa o własności lokali, art. 32, ust. 2]"
+        ],
+        "kind": "direct",
+        "split": "test",
+        "note": "Authored from [Ustawa o własności lokali, art. 32, ust. 2]",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 32, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 6]",
+          "[Prawo spółdzielcze, art. 37, § 3]",
+          "[Prawo spółdzielcze, art. 40, § 1]",
+          "[Prawo spółdzielcze, art. 35, § 4(2)]",
+          "[Ustawa o własności lokali, art. 32, ust. 1]",
+          "[Prawo spółdzielcze, art. 35, § 4(1)]",
+          "[Prawo spółdzielcze, art. 41, § 3]",
+          "[Prawo spółdzielcze, art. 109, § 3]",
+          "[Prawo spółdzielcze, art. 40, § 2]"
+        ],
+        "refused": false,
+        "seconds": 0.18808358302339911
+      },
+      {
+        "id": "q50",
+        "question": "Na jakiej podstawie właściciel mieszkania ma obowiązek oddać dach na wyłączny użytek zarządu wspólnoty?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 3(2); no supporting provision.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 2]",
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o własności lokali, art. 29, ust. 2]",
+          "[Ustawa o własności lokali, art. 13, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]",
+          "[Ustawa o własności lokali, art. 28]",
+          "[Ustawa o własności lokali, art. 29, ust. 1]",
+          "[Ustawa o własności lokali, art. 30, ust. 1]",
+          "[Ustawa o własności lokali, art. 29, ust. 1b]",
+          "[Ustawa o własności lokali, art. 13, ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.15271254099207
+      },
+      {
+        "id": "q51",
+        "question": "Jakie obowiązki wynikają obecnie z art. 17 ustawy o spółdzielniach mieszkaniowych?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Housing Act art. 17 is repealed.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 1]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 18, § 6]",
+          "[Prawo spółdzielcze, art. 18, § 7]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(9)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]",
+          "[Prawo spółdzielcze, art. 35, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27(3)]"
+        ],
+        "refused": false,
+        "seconds": 0.28480737505014986
+      },
+      {
+        "id": "q52",
+        "question": "Jakie są zasady wydawania prawa jazdy kategorii B?",
+        "expected": [],
+        "kind": "out_of_scope",
+        "split": "test",
+        "note": "Driving licence rules outside corpus.",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 2, ust. 3]",
+          "[Prawo spółdzielcze, art. 16, § 1]",
+          "[Prawo spółdzielcze, art. 257b, ust. 4]",
+          "[Ustawa o własności lokali, art. 32, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(19)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(3)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]"
+        ],
+        "refused": true,
+        "seconds": 0.41735141701065004
+      },
+      {
+        "id": "q54",
+        "question": "Jakie uprawnienie dziś daje art. 12 ust. 2 ustawy o spółdzielniach mieszkaniowych?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Housing Act art. 12(2) is repealed.",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(5)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27(3)]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 54(1), ust. 1]"
+        ],
+        "refused": false,
+        "seconds": 0.22578845801763237
+      },
+      {
+        "id": "q55",
+        "question": "Jaka dawka antybiotyku jest zalecana przy zapaleniu ucha?",
+        "expected": [],
+        "kind": "out_of_scope",
+        "split": "test",
+        "note": "Medical question outside corpus.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 4]",
+          "[Prawo spółdzielcze, art. 36, § 13]",
+          "[Prawo spółdzielcze, art. 154, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 6]",
+          "[Prawo spółdzielcze, art. 35, § 4(4)]",
+          "[Ustawa o własności lokali, art. 23, ust. 3]",
+          "[Prawo spółdzielcze, art. 109, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 41, ust. 6]",
+          "[Prawo spółdzielcze, art. 36, § 11]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(19)]"
+        ],
+        "refused": false,
+        "seconds": 0.10630770900752395
+      },
+      {
+        "id": "q56",
+        "question": "Który przepis nakazuje wspólnocie przyznać sprzedanemu na licytacji właścicielowi lokal zamienny?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 16(2).",
+        "ranked": [
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o własności lokali, art. 16, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 17(1), ust. 6]",
+          "[Ustawa o własności lokali, art. 27]",
+          "[Ustawa o własności lokali, art. 29, ust. 1e]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 8]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(1)]",
+          "[Ustawa o własności lokali, art. 30, ust. 1]",
+          "[Ustawa o własności lokali, art. 25, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 7]"
+        ],
+        "refused": false,
+        "seconds": 0.17901841702405363
+      },
+      {
+        "id": "q59",
+        "question": "Na mocy którego przepisu wspólnota mieszkaniowa nie może nigdy pozywać przed sądem?",
+        "expected": [],
+        "kind": "false_premise",
+        "split": "test",
+        "note": "Contradicts Ownership Act art. 6.",
+        "ranked": [
+          "[Prawo spółdzielcze, art. 125, § 5b]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Ustawa o własności lokali, art. 16, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]",
+          "[Ustawa o własności lokali, art. 24]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(1)]",
+          "[Ustawa o własności lokali, art. 25, ust. 1a]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 4]",
+          "[Ustawa o własności lokali, art. 6]",
+          "[Prawo spółdzielcze, art. 197, § 1]"
+        ],
+        "refused": false,
+        "seconds": 0.2882115420070477
+      },
+      {
+        "id": "q60",
+        "question": "Jakie dziś stosuje się przepisy art. 23 Prawa spółdzielczego?",
+        "expected": [],
+        "kind": "repealed",
+        "split": "test",
+        "note": "Cooperative Law art. 23 is repealed.",
+        "ranked": [
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]",
+          "[Prawo spółdzielcze, art. 243, § 3]",
+          "[Prawo spółdzielcze, art. 108a, § 7]",
+          "[Prawo spółdzielcze, art. 18, § 2]",
+          "[Prawo spółdzielcze, art. 201, § 2]",
+          "[Prawo spółdzielcze, art. 134]",
+          "[Prawo spółdzielcze, art. 112]",
+          "[Prawo spółdzielcze, art. 199]",
+          "[Prawo spółdzielcze, art. 37, § 5]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]"
+        ],
+        "refused": false,
+        "seconds": 0.2950399579713121
+      }
+    ]
+  }
+}

@@ -21,29 +21,39 @@ flowchart LR
     C --> E
     D --> F[RRF]
     E --> F
-    F --> G{Evidence threshold}
+    F --> R[Optional cross-encoder rerank]
+    R --> G{Evidence threshold}
     G -->|Below threshold| H[Refusal]
     G -->|Above threshold| I[Cited excerpts]
     I --> J[Optional LLM]
 ```
 
+Measured test split: **90.62% Hit@5**, **0.8516 MRR@10**,
+**12.50% correct refusals** for hybrid+rerank. Reproduce with `make eval`.
+
 ## Quickstart
 
 Requires Python 3.11, SQLite with FTS5, and a CPU laptop. The first run
-downloads the public multilingual E5-small model; the legal text is bundled.
+downloads the public multilingual E5-small and mMiniLM cross-encoder models
+into a repository-local cache; the legal text is bundled.
 No legal-corpus download or API key is required for the demo.
 
 ```sh
 make setup
 make demo
-make test
-make index
+make eval
 ```
+
+Setup needs an internet connection; demo and evaluation then run offline.
+The demo and evaluation cost no API fees. Warm setup took 5.66 s locally
+(`time make setup`); a fresh setup also downloads both models and depends on
+network speed.
 
 Ask a question (after setup):
 
 ```sh
 .venv/bin/python -m cited_rag.cli ask "Co powinien określać statut spółdzielni?" --mode hybrid
+.venv/bin/python -m cited_rag.cli ask "Co powinien określać statut spółdzielni?" --rerank --retrieval-only
 .venv/bin/python -m cited_rag.cli ask "Co powinien określać statut spółdzielni?" --mode bm25 --retrieval-only
 .venv/bin/python -m cited_rag.cli ask "Co powinien określać statut spółdzielni?" --mode dense --retrieval-only
 ```
@@ -61,14 +71,17 @@ The parser splits the legislation into articles and then numbered subdivisions
 stores metadata, an FTS5 index and normalized float32 E5 embeddings.
 BM25 and cosine similarity generate independent ranked candidates; reciprocal
 rank fusion (RRF) combines ranks without assuming score scales are comparable.
-`--mode bm25|dense|hybrid` exposes each retrieval path. The reranker interface
-is intentionally empty for a later stage. Set `EMBED_MODEL` to change the
+`--mode bm25|dense|hybrid` exposes each retrieval path. For hybrid retrieval, `--rerank` rescores the first 20 RRF candidates
+with the multilingual [mMiniLM cross-encoder](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1)
+(Apache-2.0, pinned revision in `cited_rag/config.py`). The cross-encoder
+compares each question–passage pair directly, at higher CPU cost. Set `EMBED_MODEL` to change the
 embedding model (choose an E5-compatible encoder); a changed model or corpus
 triggers reindexing. The default model revision is pinned; model weights are
-not committed. After the first run, cached weights support offline operation.
+not committed. After setup, cached weights support offline operation.
 
 The refusal threshold uses raw BM25 or cosine scores, not RRF scores (which
-only reflect rank). Optional generation requests atomic claims with exact
+only reflect rank). The default Stage A thresholds (BM25 2.0, cosine 0.82)
+are unchanged; reranking preserves the raw scores. Optional generation requests atomic claims with exact
 citations and rejects malformed or unknown citation strings. This does not
 prove that a claim is entailed by a cited passage.
 
@@ -96,19 +109,44 @@ make index
 
 ## Results
 
-Measured on an Apple Silicon laptop (CPU, Python 3.11):
+Measured on an Apple Silicon laptop (CPU, Python 3.11), 2026-12-02:
  
 | Check | Observed | Reproduce |
 |---|---:|---|
 | Parsed fragments (searchable) | 946 (823) | `make index` |
 | Index build, cached model | 8.39 s | `make index` |
-| Demo with warm index and model | 3.30 s | `time make demo` |
+| Demo with warm index and model | 2.63 s | `time make demo` |
 | Demo evidence decisions | 3 candidates found, 1 refusal | `make demo` |
-| Offline unit/integration tests | 7 passed | `make test` |
+| Offline unit/integration tests | 14 passed | `make test` |
 
 Timings vary with hardware and cache state. The demo queries are illustrative,
-not an accuracy benchmark. Accuracy metrics, labeled evaluation, reranking and
-ablation are planned for the next stage.
+not an accuracy benchmark.
+
+**Test split ablation** (32 in-scope + 8 expected-refusal questions):
+
+| Variant | Hit@5 | MRR@10 | Questions (in scope / total) | s/question |
+|---|---:|---:|---:|---:|
+| bm25 | 78.12% | 0.6047 | 32 / 40 | 0.000 |
+| dense | 78.12% | 0.7540 | 32 / 40 | 0.011 |
+| hybrid | 87.50% | 0.7682 | 32 / 40 | 0.009 |
+| hybrid+rerank | 90.62% | 0.8516 | 32 / 40 | 0.298 |
+
+| Variant | Correct refusals (out of scope / false premise / repealed) | False refusals (in scope) |
+|---|---:|---:|
+| bm25 | 0.00% (8 cases) | 0.00% (32 cases) |
+| dense | 25.00% (8 cases) | 0.00% (32 cases) |
+| hybrid | 0.00% (8 cases) | 0.00% (32 cases) |
+| hybrid+rerank | 12.50% (8 cases) | 0.00% (32 cases) |
+
+Reproduce: `make eval` (16.33 s wall time, including model loading, with a warm
+index; individual query times are rounded). Hit@5 and MRR@10 measure retrieval;
+the refusal table measures the unchanged retrieval-only gate on its first five
+fragments. All non-time metrics and rankings repeated on two runs.
+
+On this small set, fusion improves Hit@5, reranking improves both Hit@5 and
+ranking quality at additional CPU cost, but the refusal gate remains unreliable
+(only one of eight expected refusals in the strongest retrieval variant).
+See [all failures](results/failures.md) and [evaluation methodology](evals/README.md).
 
 ## Limits
 
@@ -121,4 +159,17 @@ ablation are planned for the next stage.
   Retrieval-only mode cannot reliably recognize false premises.
 - Citation formatting validation does not establish claim-level faithfulness.
   The LLM can still misinterpret passages or fail to refuse.
+- The evaluation is small (60 model-authored questions, 40 in the test split),
+  based on the bundled legislation rather than an independent expert benchmark.
+  A valid citation can be context-dependent; unlisted valid sources can score as misses.
+  Before deployment, validate labels and routing with domain experts.
+- Observed failures with hybrid+rerank: an oral resignation from membership
+  retrieves exclusion provisions instead of Cooperative Law art. 22 (q26);
+  a question on the minimum supervisory-board size misses art. 45 § 1 (q29);
+  a question asking for current duties under repealed Housing Act art. 17
+  is incorrectly accepted (q51). These are candidate decisions, not generated
+  legal answers.
 - This is an educational evidence-retrieval demo, not legal advice.
+
+Built with coding agents; checked with offline unit tests and measured retrieval
+ablations. Independent review is a separate release gate.

@@ -69,7 +69,7 @@ def dense_search(conn, question, embedder, limit=CANDIDATES):
     return [(rows[i][0], float(scores[i])) for i in order]
 
 
-# Stage B can pass a reranker implementing this contract; no default reranking.
+# Optional reranking preserves the original retrieval evidence scores.
 Reranker = Callable[[str, list[Hit]], list[Hit]]
 
 
@@ -77,6 +77,8 @@ def search(conn, question, mode="hybrid", top_k=TOP_K, embedder=None,
            reranker: Reranker | None = None):
     if mode not in ("bm25", "dense", "hybrid"):
         raise ValueError(f"Unknown retrieval mode: {mode}")
+    if reranker is not None and mode != "hybrid":
+        raise ValueError("Reranking requires hybrid retrieval")
     if not question.strip() or top_k <= 0:
         return []
     lexical = dict(lexical_search(conn, question)) if mode != "dense" else {}

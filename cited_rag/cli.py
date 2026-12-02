@@ -5,6 +5,7 @@ from .config import DB_PATH
 from .embeddings import E5
 from .index import build_index, connect, ensure_index
 from .retrieve import search
+from .rerank import CrossEncoderReranker
 
 DEMO_QUESTIONS = [
     "Celem spółdzielni mieszkaniowej jest zaspokajanie jakich potrzeb?",
@@ -14,8 +15,8 @@ DEMO_QUESTIONS = [
 ]
 
 
-def run_question(conn, question, mode, embedder, retrieval_only=False):
-    hits = search(conn, question, mode=mode, embedder=embedder)
+def run_question(conn, question, mode, embedder, retrieval_only=False, reranker=None):
+    hits = search(conn, question, mode=mode, embedder=embedder, reranker=reranker)
     result = answer(question, hits, retrieval_only=retrieval_only)
     print(f"\nQ: {question}\n{result.text}")
     if result.supported:
@@ -25,8 +26,8 @@ def run_question(conn, question, mode, embedder, retrieval_only=False):
     return result
 
 
-def demo(conn, embedder, mode="hybrid"):
-    return [run_question(conn, q, mode, embedder, retrieval_only=True) for q in DEMO_QUESTIONS]
+def demo(conn, embedder, mode="hybrid", reranker=None):
+    return [run_question(conn, q, mode, embedder, retrieval_only=True, reranker=reranker) for q in DEMO_QUESTIONS]
 
 
 def main():
@@ -36,6 +37,7 @@ def main():
     for command in ("ask", "demo"):
         p = sub.add_parser(command)
         p.add_argument("--mode", choices=("bm25", "dense", "hybrid"), default="hybrid")
+        p.add_argument("--rerank", action="store_true", help="Rerank hybrid candidates on CPU")
         if command == "ask":
             p.add_argument("question")
             p.add_argument("--retrieval-only", action="store_true")
@@ -44,12 +46,15 @@ def main():
     if args.command == "index":
         build_index(embedder=embedder)
         return
+    if args.rerank and args.mode != "hybrid":
+        parser.error("--rerank requires --mode hybrid")
+    reranker = CrossEncoderReranker() if args.rerank else None
     ensure_index(embedder=embedder)
     with connect(DB_PATH) as conn:
         if args.command == "demo":
-            demo(conn, embedder, args.mode)
+            demo(conn, embedder, args.mode, reranker)
         else:
-            run_question(conn, args.question, args.mode, embedder, args.retrieval_only)
+            run_question(conn, args.question, args.mode, embedder, args.retrieval_only, reranker)
 
 
 if __name__ == "__main__":
