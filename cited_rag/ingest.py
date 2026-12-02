@@ -9,7 +9,11 @@ ART_RE = re.compile(rf"(?m)^\s*Art\.\s*({NUM}(?:[–-]{NUM})?)\s*\.")
 UNIT_RE = re.compile(rf"(?m)^[ \t]*(?:(§)\s*)?({NUM})\.(?=\s|\d+\))")
 # Footnote markers attached to article or subdivision headings.
 FOOTNOTE = re.compile(r"^\s*\d+\)\s*")
-INACTIVE = re.compile(r"^\s*\((?:uchylon\w*|pominięt\w*|utracił[ao]? moc)\)[.;]?\s*$", re.I)
+# A trailing footnote number is not operative text. The bundled PDF also
+# has one repeated marker followed by the footnote body (art. 48 ust. 3).
+INACTIVE = re.compile(
+    r"^\s*\((?:uchylon\w*|pominięt\w*|utracił[ao]? moc)\)[.;]?"
+    r"(?:\s*(?P<note>\d+)\)(?:\s+(?P=note)\)\s+.*)?)?[.;]?\s*$", re.I)
 
 
 @dataclass(frozen=True)

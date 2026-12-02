@@ -137,3 +137,30 @@ def test_judge_labels_match_corpus():
             excerpts.add((citation, f.text))
     assert all((e["citation"], e["text"]) in excerpts
                for case in faithfulness.load_judge_cases() for e in case["excerpts"])
+
+
+def test_cost_estimate_offline(monkeypatch):
+    from cited_rag import estimate
+    hit = Hit(1, "Act", "1", None, None, "Evidence.", .1, 5, .95, 1)
+    monkeypatch.setattr(estimate, "search", lambda *a, **kw: [hit] if a[1] == "yes" else [])
+    cases = [{"question": "yes", "split": "test"}, {"question": "no", "split": "test"},
+             {"question": "yes", "split": "dev"}]
+    report = estimate.estimate(None, cases, None, None)
+    assert report["generation_calls"] == 1
+    assert report["judge_calls"] == 3
+    assert report["total_calls"] == 4
+    assert report["input_tokens"] > 0 and report["output_tokens"] > 0
+    assert report["cost_usd"] == pytest.approx((report["input_tokens"] * 3 + report["output_tokens"] * 15) / 1e6)
+
+
+def test_official_links_in_trace_and_output(monkeypatch, tmp_path, capsys):
+    title = "Ustawa o spółdzielniach mieszkaniowych"
+    hit = Hit(1, title, "1", "ust.", "1", "Evidence.", .1, 5, .95)
+    monkeypatch.setattr(cli, "search", lambda *a, **kw: [hit])
+    client = fake_client({"claims": [{"text": "Claim.", "citations": [hit.citation()]}]})
+    cli.run_question(None, "question", "hybrid", None, client=client, trace_dir=tmp_path)
+    row = json.loads((tmp_path / "queries.jsonl").read_text())
+    assert row["hits"][0]["source_url"] == hit.source_url()
+    assert row["decision_citations"][0]["source_url"] == hit.source_url()
+    assert hit.source_url().startswith("https://api.sejm.gov.pl/")
+    assert hit.source_url() in capsys.readouterr().out

@@ -1,16 +1,24 @@
 """Lexical BM25, dense cosine, and reciprocal rank fusion."""
 import re
+import json
+from functools import lru_cache
 from dataclasses import dataclass, replace
 from typing import Callable
 
 import numpy as np
 
-from .config import CANDIDATES, RRF_K, TOP_K
+from .config import CANDIDATES, RRF_K, TOP_K, CORPUS
 from .embeddings import E5
 
 # Filter common words; otherwise a single function word would count as evidence.
 STOP = set("a aby albo ale by czy do dla i ich jak jaka jakie jaki jakich jaką jakiego jakim jest jeszcze kto która który które których którego kiedy lub ma na nie o od po pod przez się tak to tego ten w we z za ze że oraz co ile gdzie".split())
 TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
+
+
+@lru_cache(maxsize=1)
+def act_urls():
+    return {entry["title"]: entry["source"] for entry in
+            json.loads((CORPUS / "manifest.json").read_text())}
 
 
 @dataclass(frozen=True)
@@ -25,6 +33,9 @@ class Hit:
     bm25: float | None = None
     cosine: float | None = None
     cross_score: float | None = None
+
+    def source_url(self):
+        return act_urls().get(self.source)
 
     def citation(self):
         parts = [self.source, f"art. {self.article}"]

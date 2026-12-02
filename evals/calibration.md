@@ -1,4 +1,4 @@
-# Stage B2 calibration protocol
+# Refusal calibration protocol
 
 Before running calibration: use only dev cases. Fit a separate gate for each
 retrieval variant by maximizing the count of correct refusals subject to a

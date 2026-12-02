@@ -57,9 +57,5 @@ def passes(scores, rule):
     return all(checks) if rule["operator"] == "and" else any(checks)
 
 
-def old_passes(hits):
-    return passes(features(hits), {"operator": "or", "thresholds": {"bm25": 2.0, "cosine": .82}})
-
-
 def accepts(hits, variant):
     return passes(features(hits), REFUSAL_GATES[variant])

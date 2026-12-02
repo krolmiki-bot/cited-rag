@@ -25,10 +25,13 @@ class Answer:
     reason: str = "unknown"
 
 
+def answer_payload(question, hits):
+    return {"question": question, "excerpts": [
+        {"citation": h.citation(), "text": h.text} for h in hits]}
+
+
 def generate(question, hits, client=None, usage_log=None):
-    return request_json(SYSTEM_PROMPT, {"question": question, "excerpts": [
-        {"citation": h.citation(), "text": h.text} for h in hits]},
-        client, usage_log=usage_log)
+    return request_json(SYSTEM_PROMPT, answer_payload(question, hits), client, usage_log=usage_log)
 
 
 def answer(question, hits, retrieval_only=False, client=None, *, variant="hybrid", conn=None, usage_log=None):

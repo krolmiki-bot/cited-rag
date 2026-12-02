@@ -7,7 +7,7 @@ from .config import TRACE_DIR
 
 
 def hit_record(hit, rank):
-    return {"rank": rank, "citation": hit.citation(), "fragment_id": hit.fragment_id,
+    return {"rank": rank, "citation": hit.citation(), "fragment_id": hit.fragment_id, "source_url": hit.source_url(),
             "score": hit.score, "bm25": hit.bm25, "cosine": hit.cosine,
             "cross_score": hit.cross_score}
 

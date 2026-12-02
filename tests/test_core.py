@@ -18,7 +18,7 @@ class FakeEmbeddings:
     def feature(text):
         text = text.lower()
         features = np.array([any(t in text for t in words) for words in (
-            ("celem", "potrzeb"), ("statut",), ("zebran",), ("temperatura", "słońca")
+            ("celem", "potrzeb", "istnieje"), ("statut",), ("zebran",), ("temperatura", "słońca")
         )], dtype=np.float32)
         return features / max(1, np.linalg.norm(features))
 
@@ -31,7 +31,7 @@ class FakeEmbeddings:
 
 @pytest.fixture
 def sample(tmp_path):
-    text = """Art. 1. 1. Celem spółdzielni jest zaspokajanie potrzeb mieszkaniowych.
+    text = """Art. 1. 1. Celem spółdzielni jest zaspokajanie potrzeb mieszkaniowych. Spółdzielnia mieszkaniowa istnieje w tym celu.
 2. (uchylony)
 Art. 2. § 1. Statut spółdzielni określa zasady.
 § 2. Termin zebrania każdego właściciela lokalu.
@@ -170,3 +170,30 @@ def test_variant_gates():
     assert accepts([hit], "hybrid")
     assert not accepts([hit], "hybrid+rerank")
     assert not accepts([], "bm25")
+
+
+def test_footnote_inactive_index_and_stale_cache(sample):
+    conn, model, db, corpus = sample
+    conn.execute("UPDATE metadata SET value='3' WHERE key='schema'")
+    conn.commit()
+    ensure_index(db, corpus, model)
+    with connect(db) as rebuilt:
+        assert rebuilt.execute("SELECT value FROM metadata WHERE key='schema'").fetchone()[0] == "4"
+    (corpus / "sample.txt").write_text(
+        "Art. 1. 1. Celem spółdzielni jest zaspokajanie potrzeb.\n2. (utracił moc)8)\n")
+    ensure_index(db, corpus, model)
+    with connect(db) as fresh:
+        row = fresh.execute("SELECT id, repealed, embedding FROM fragments WHERE paragraph='2'").fetchone()
+        assert row["repealed"] == 1 and row["embedding"] is None
+        assert fresh.execute("SELECT count(*) FROM lexical WHERE rowid=?", (row["id"],)).fetchone()[0] == 0
+        assert all(h.paragraph != "2" for h in search(fresh, "utracił moc", embedder=model))
+
+
+def test_benchmark_summary(capsys):
+    from cited_rag.cli import print_benchmark
+    from cited_rag.config import ROOT
+    report = json.loads((ROOT / "results/ablation.json").read_text())
+    print_benchmark("hybrid+rerank")
+    metrics = report["metrics"]["hybrid+rerank"]
+    expected = round(metrics["hit_at_5"] * metrics["in_scope"])
+    assert f"Hit@5 {expected}/{metrics['in_scope']}" in capsys.readouterr().out

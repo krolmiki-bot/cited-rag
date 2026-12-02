@@ -5,7 +5,7 @@ from statistics import mean
 from time import perf_counter
 
 from .answer import answer
-from .gate import features, inactive_reference, old_passes
+from .gate import features, inactive_reference
 from .config import ROOT, DB_PATH, TOP_K, REFUSAL_GATES
 from .embeddings import E5
 from .index import connect, ensure_index
@@ -49,11 +49,6 @@ def tables(metrics):
     for name, m in metrics.items():
         lines.append(f"| {name} | {m['hit_at_5']:.2%} | {m['mrr_at_10']:.4f} | "
                      f"{m['in_scope']} / {m['questions']} | {m['seconds_per_question']:.3f} |")
-    lines += ["", "| Variant | Correct refusals (out of scope / false premise / repealed) | False refusals (in scope) |",
-              "|---|---:|---:|"]
-    for name, m in metrics.items():
-        lines.append(f"| {name} | {m['correct_refusal']:.2%} ({m['refusal_cases']} cases) | "
-                     f"{m['false_refusal']:.2%} ({m['in_scope']} cases) |")
     return "\n".join(lines)
 
 
@@ -87,7 +82,7 @@ def evaluate(conn, cases, embedder, reranker):
             head = hits[:TOP_K]
             refused = not answer(case["question"], head, retrieval_only=True, conn=conn, variant=variant).supported
             rows.append({**case, "ranked": [hit.citation() for hit in hits],
-                         "refused": refused, "old_refused": not old_passes(head),
+                         "refused": refused,
                          "scores": features(head), "inactive": inactive_reference(conn, case["question"]) is not None, "seconds": perf_counter() - start})
         all_rows[variant] = rows
     return all_rows
@@ -104,10 +99,10 @@ def collect(cases):
 
 
 def refusal_table(splits):
-    lines = ["| Split | Variant | Correct refusals before → after | False refusals before → after |",
+    lines = ["| Split | Variant | Correct refusals | False refusals |",
              "|---|---|---:|---:|"]
     def cell(rows):
-        return f"{sum(r['old_refused'] for r in rows)}/{len(rows)} → {sum(r['refused'] for r in rows)}/{len(rows)}"
+        return f"{sum(r['refused'] for r in rows)}/{len(rows)}"
     for split, variants in splits.items():
         for variant, rows in variants.items():
             negative = [r for r in rows if not r["expected"]]
@@ -130,9 +125,9 @@ def main():
     elapsed = perf_counter() - start
     results = ROOT / "results"
     results.mkdir(exist_ok=True)
-    table = tables(metrics).split("\n\n")[0] + "\n\n" + refusal_table(splits)
+    table = tables(metrics) + "\n\n" + refusal_table(splits)
     (results / "ablation.md").write_text("# Test split ablation\n\n" + table +
-        f"\n\nDev was used for calibration, not independent validation. Before = Stage A gate.\nElapsed: {elapsed:.2f} s (both splits, includes loading and index check/build).\n")
+        f"\n\nDev was used for calibration, not independent validation.\nElapsed: {elapsed:.2f} s (both splits, includes loading and index check/build).\n")
     (results / "ablation.json").write_text(json.dumps(
         {"split": "test", "thresholds": REFUSAL_GATES,
          "elapsed_seconds": elapsed, "metrics": metrics, "best": best, "cases": rows,

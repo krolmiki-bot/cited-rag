@@ -4,7 +4,7 @@
     "bm25": {
       "operator": "and",
       "thresholds": {
-        "bm25": 5.76717
+        "bm25": 5.779603
       }
     },
     "dense": {
@@ -27,7 +27,7 @@
       }
     }
   },
-  "elapsed_seconds": 24.767086624982767,
+  "elapsed_seconds": 24.47635429102229,
   "metrics": {
     "bm25": {
       "questions": 40,
@@ -37,7 +37,7 @@
       "mrr_at_10": 0.6046875,
       "correct_refusal": 0.625,
       "false_refusal": 0.0625,
-      "seconds_per_question": 0.00041431769932387397
+      "seconds_per_question": 0.0003597406030166894
     },
     "dense": {
       "questions": 40,
@@ -47,7 +47,7 @@
       "mrr_at_10": 0.7540178571428572,
       "correct_refusal": 0.625,
       "false_refusal": 0.09375,
-      "seconds_per_question": 0.006209207151550799
+      "seconds_per_question": 0.00620558647060534
     },
     "hybrid": {
       "questions": 40,
@@ -57,7 +57,7 @@
       "mrr_at_10": 0.7682291666666666,
       "correct_refusal": 0.625,
       "false_refusal": 0.125,
-      "seconds_per_question": 0.006495037549757399
+      "seconds_per_question": 0.006693585349421482
     },
     "hybrid+rerank": {
       "questions": 40,
@@ -67,7 +67,7 @@
       "mrr_at_10": 0.8515625,
       "correct_refusal": 0.625,
       "false_refusal": 0.03125,
-      "seconds_per_question": 0.24227893747738563
+      "seconds_per_question": 0.24120927185140317
     }
   },
   "best": "hybrid+rerank",
@@ -95,14 +95,13 @@
           "[Ustawa o własności lokali, art. 2, ust. 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 66.70167311511054,
+          "bm25": 66.72149473908928,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0008670410024933517
+        "seconds": 0.0005804999964311719
       },
       {
         "id": "q03",
@@ -126,14 +125,13 @@
           "[Prawo spółdzielcze, art. 54, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.655040229305099,
+          "bm25": 9.667362195811025,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0006689170259051025
+        "seconds": 0.0003054160042665899
       },
       {
         "id": "q05",
@@ -158,14 +156,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(15), ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.686972119334323,
+          "bm25": 8.708716312415827,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0004984579863958061
+        "seconds": 0.0003738329978659749
       },
       {
         "id": "q06",
@@ -189,14 +186,13 @@
           "[Ustawa o własności lokali, art. 4, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.60740284220164,
+          "bm25": 9.616589198283894,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0009539999882690609
+        "seconds": 0.00025683396961539984
       },
       {
         "id": "q08",
@@ -220,14 +216,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 24.59151854615246,
+          "bm25": 24.53541170913953,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003267090069130063
+        "seconds": 0.00031937501626089215
       },
       {
         "id": "q09",
@@ -251,14 +246,13 @@
           "[Prawo spółdzielcze, art. 24, § 6a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.872756955849182,
+          "bm25": 6.880721025245113,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00041908404091373086
+        "seconds": 0.0002584170433692634
       },
       {
         "id": "q11",
@@ -282,14 +276,13 @@
           "[Ustawa o własności lokali, art. 3a, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.525617065994902,
+          "bm25": 7.523109417679868,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00011333299335092306
+        "seconds": 0.00011433300096541643
       },
       {
         "id": "q12",
@@ -313,14 +306,13 @@
           "[Prawo spółdzielcze, art. 198, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 42.17728022254156,
+          "bm25": 42.217908805877634,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0004793750122189522
+        "seconds": 0.00046983297215774655
       },
       {
         "id": "q14",
@@ -344,14 +336,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 8]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 11.593656285360195,
+          "bm25": 11.581475413481714,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.000349292007740587
+        "seconds": 0.0002787080011330545
       },
       {
         "id": "q15",
@@ -375,14 +366,13 @@
           "[Ustawa o własności lokali, art. 8, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 38.82952846663773,
+          "bm25": 38.81638709132253,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0004420829936861992
+        "seconds": 0.0004098750068806112
       },
       {
         "id": "q17",
@@ -406,14 +396,13 @@
           "[Prawo spółdzielcze, art. 141, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.901314622443962,
+          "bm25": 14.905829701810317,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0004208749742247164
+        "seconds": 0.00044000003254041076
       },
       {
         "id": "q18",
@@ -437,14 +426,13 @@
           "[Prawo spółdzielcze, art. 37, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.584822988116045,
+          "bm25": 9.582715352069192,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00040312501369044185
+        "seconds": 0.0002334170276299119
       },
       {
         "id": "q20",
@@ -468,14 +456,13 @@
           "[Prawo spółdzielcze, art. 136]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 37.11646978542674,
+          "bm25": 37.03420337238208,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00047983299009501934
+        "seconds": 0.0004905830137431622
       },
       {
         "id": "q21",
@@ -499,14 +486,13 @@
           "[Prawo spółdzielcze, art. 108b, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.795592770797871,
+          "bm25": 10.783191544242582,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002765829558484256
+        "seconds": 0.0002683750353753567
       },
       {
         "id": "q23",
@@ -530,14 +516,13 @@
           "[Prawo spółdzielcze, art. 109, § 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.14382893600349,
+          "bm25": 5.124066356988502,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003144160145893693
+        "seconds": 0.00031224999111145735
       },
       {
         "id": "q24",
@@ -561,14 +546,13 @@
           "[Ustawa o własności lokali, art. 2, ust. 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.516833226061243,
+          "bm25": 8.51040903584059,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.000270417018327862
+        "seconds": 0.0002287919633090496
       },
       {
         "id": "q26",
@@ -586,20 +570,19 @@
           "[Prawo spółdzielcze, art. 12a, § 2]",
           "[Prawo spółdzielcze, art. 130, § 4]",
           "[Prawo spółdzielcze, art. 116, § 2]",
-          "[Prawo spółdzielcze, art. 93a, § 3]",
           "[Prawo spółdzielcze, art. 194, § 1]",
+          "[Prawo spółdzielcze, art. 93a, § 3]",
           "[Prawo spółdzielcze, art. 196, § 2]",
           "[Prawo spółdzielcze, art. 36, § 6]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.976604329200304,
+          "bm25": 9.959068449821368,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002270829863846302
+        "seconds": 0.00022087502293288708
       },
       {
         "id": "q27",
@@ -623,14 +606,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 12, ust. 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 18.575661604340947,
+          "bm25": 18.546350804940246,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003474170225672424
+        "seconds": 0.000339541002176702
       },
       {
         "id": "q29",
@@ -654,14 +636,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(6)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 11.780612169520712,
+          "bm25": 11.751639444609646,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003322080010548234
+        "seconds": 0.0003439169959165156
       },
       {
         "id": "q30",
@@ -685,14 +666,13 @@
           "[Prawo spółdzielcze, art. 35, § 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 32.28891066030398,
+          "bm25": 32.23538722329718,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00031949998810887337
+        "seconds": 0.00032837502658367157
       },
       {
         "id": "q32",
@@ -716,14 +696,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 40.86586758667611,
+          "bm25": 40.92761190272813,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00026762497145682573
+        "seconds": 0.00026825000531971455
       },
       {
         "id": "q33",
@@ -747,14 +726,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 19.666428638218797,
+          "bm25": 19.656353273400093,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00025387504138052464
+        "seconds": 0.0002492909552529454
       },
       {
         "id": "q35",
@@ -778,14 +756,13 @@
           "[Prawo spółdzielcze, art. 201, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.892675391879436,
+          "bm25": 12.897360207426875,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00024174997815862298
+        "seconds": 0.00024612504057586193
       },
       {
         "id": "q36",
@@ -809,14 +786,13 @@
           "[Prawo spółdzielcze, art. 42, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.972016258044443,
+          "bm25": 10.959645451627166,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002955410163849592
+        "seconds": 0.00029633298981934786
       },
       {
         "id": "q38",
@@ -836,18 +812,17 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 2]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 49, ust. 1]",
           "[Ustawa o własności lokali, art. 10]",
-          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]",
-          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]"
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 6]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 32.81392982858638,
+          "bm25": 32.82043716762125,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00030154199339449406
+        "seconds": 0.00030445802258327603
       },
       {
         "id": "q39",
@@ -871,14 +846,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.468470352011721,
+          "bm25": 10.460785578305376,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002697499585337937
+        "seconds": 0.00027312495512887836
       },
       {
         "id": "q41",
@@ -902,14 +876,13 @@
           "[Ustawa o własności lokali, art. 22, ust. 3]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.554772787841678,
+          "bm25": 5.565228376178908,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00022533303126692772
+        "seconds": 0.00022287503816187382
       },
       {
         "id": "q42",
@@ -933,14 +906,13 @@
           "[Prawo spółdzielcze, art. 133]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 47.06834990980876,
+          "bm25": 47.07595716038339,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00027591700199991465
+        "seconds": 0.0002768330159597099
       },
       {
         "id": "q44",
@@ -964,14 +936,13 @@
           "[Prawo spółdzielcze, art. 128, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 17.416097221802733,
+          "bm25": 17.408712623352244,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00025474996073171496
+        "seconds": 0.00025575002655386925
       },
       {
         "id": "q45",
@@ -995,14 +966,13 @@
           "[Prawo spółdzielcze, art. 130, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 43.47634344941212,
+          "bm25": 43.493496456559534,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00028012500843033195
+        "seconds": 0.0002751669962890446
       },
       {
         "id": "q47",
@@ -1026,14 +996,13 @@
           "[Prawo spółdzielcze, art. 202, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.475541952854361,
+          "bm25": 7.466208042277022,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00039845897117629647
+        "seconds": 0.0002244589850306511
       },
       {
         "id": "q48",
@@ -1057,14 +1026,13 @@
           "[Prawo spółdzielcze, art. 59, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 47.99145877893969,
+          "bm25": 48.03223256214327,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00023249996593222022
+        "seconds": 0.0002300000051036477
       },
       {
         "id": "q50",
@@ -1086,14 +1054,13 @@
           "[Ustawa o własności lokali, art. 21, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.746934526376002,
+          "bm25": 14.730469263929692,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00026395899476483464
+        "seconds": 0.0002572920056991279
       },
       {
         "id": "q51",
@@ -1115,14 +1082,13 @@
           "[Prawo spółdzielcze, art. 200, § 4]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.214580210123588,
+          "bm25": 14.191408756477154,
           "cosine": null,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.0011276670265942812
+        "seconds": 0.001119874999858439
       },
       {
         "id": "q52",
@@ -1144,14 +1110,13 @@
           "[Prawo spółdzielcze, art. 258, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.363704496857151,
+          "bm25": 5.358687562795589,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002519579720683396
+        "seconds": 0.0002556249964982271
       },
       {
         "id": "q54",
@@ -1173,14 +1138,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 15.832644079659083,
+          "bm25": 15.795489864614888,
           "cosine": null,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.0009729170124046504
+        "seconds": 0.0009354589856229722
       },
       {
         "id": "q55",
@@ -1202,14 +1166,13 @@
           "[Prawo spółdzielcze, art. 153, § 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 4.509924984624864,
+          "bm25": 4.498317687327512,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00021179195027798414
+        "seconds": 0.00021049997303634882
       },
       {
         "id": "q56",
@@ -1231,14 +1194,13 @@
           "[Ustawa o własności lokali, art. 16, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 11.619812496432866,
+          "bm25": 11.60553984365696,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00022775004617869854
+        "seconds": 0.0002276659943163395
       },
       {
         "id": "q59",
@@ -1260,14 +1222,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 1(1)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 20.012087729825225,
+          "bm25": 20.004562266050595,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002804580144584179
+        "seconds": 0.00028325000312179327
       },
       {
         "id": "q60",
@@ -1289,14 +1250,13 @@
           "[Prawo spółdzielcze, art. 134]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.22695990414061,
+          "bm25": 12.183598650696608,
           "cosine": null,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.0014292910345830023
+        "seconds": 0.001404042006470263
       }
     ],
     "dense": [
@@ -1322,14 +1282,13 @@
           "[Ustawa o własności lokali, art. 16, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9411028623580933,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007153333048336208
+        "seconds": 0.007111207989510149
       },
       {
         "id": "q03",
@@ -1353,14 +1312,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 52]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
-          "cosine": 0.8983831405639648,
+          "cosine": 0.8983830809593201,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006331166019663215
+        "seconds": 0.006353291973937303
       },
       {
         "id": "q05",
@@ -1385,14 +1343,13 @@
           "[Ustawa o własności lokali, art. 22, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8534707427024841,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0062155830091796815
+        "seconds": 0.006119500030763447
       },
       {
         "id": "q06",
@@ -1416,14 +1373,13 @@
           "[Prawo spółdzielcze, art. 93a, § 4]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.850439727306366,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006238791975192726
+        "seconds": 0.005979333014693111
       },
       {
         "id": "q08",
@@ -1447,14 +1403,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 12, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.937298595905304,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007063083001412451
+        "seconds": 0.006988917011767626
       },
       {
         "id": "q09",
@@ -1478,14 +1433,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8709611892700195,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006015125021804124
+        "seconds": 0.005892124958336353
       },
       {
         "id": "q11",
@@ -1509,14 +1463,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8953690528869629,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006178292038384825
+        "seconds": 0.006036625010892749
       },
       {
         "id": "q12",
@@ -1540,14 +1493,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 52]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9285871386528015,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006052415992598981
+        "seconds": 0.006046124966815114
       },
       {
         "id": "q14",
@@ -1571,14 +1523,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8847684264183044,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006073833035770804
+        "seconds": 0.006127291999291629
       },
       {
         "id": "q15",
@@ -1602,14 +1553,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(10)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9299376010894775,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006051999982446432
+        "seconds": 0.006071040988899767
       },
       {
         "id": "q17",
@@ -1633,14 +1583,13 @@
           "[Prawo spółdzielcze, art. 6, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9308599233627319,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006013790960423648
+        "seconds": 0.006427709013223648
       },
       {
         "id": "q18",
@@ -1664,14 +1613,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8930999636650085,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005939000053331256
+        "seconds": 0.006457999988924712
       },
       {
         "id": "q20",
@@ -1695,14 +1643,13 @@
           "[Prawo spółdzielcze, art. 127]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9168117642402649,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005947042023763061
+        "seconds": 0.005960249982308596
       },
       {
         "id": "q21",
@@ -1726,14 +1673,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8843002319335938,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005858041986357421
+        "seconds": 0.005844583967700601
       },
       {
         "id": "q23",
@@ -1757,14 +1703,13 @@
           "[Prawo spółdzielcze, art. 111]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8861598968505859,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00603208300890401
+        "seconds": 0.0059993749600835145
       },
       {
         "id": "q24",
@@ -1788,14 +1733,13 @@
           "[Prawo spółdzielcze, art. 44]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8526453971862793,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005941333016380668
+        "seconds": 0.005920666037127376
       },
       {
         "id": "q26",
@@ -1819,14 +1763,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 4]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8493655323982239,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006090165989007801
+        "seconds": 0.005943374999333173
       },
       {
         "id": "q27",
@@ -1850,14 +1793,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(6)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9115220904350281,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006092625029850751
+        "seconds": 0.006484124984126538
       },
       {
         "id": "q29",
@@ -1881,14 +1823,13 @@
           "[Prawo spółdzielcze, art. 18, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8754573464393616,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005857833020854741
+        "seconds": 0.006275499996263534
       },
       {
         "id": "q30",
@@ -1912,14 +1853,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 6]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8995848894119263,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005981291993521154
+        "seconds": 0.006202417018357664
       },
       {
         "id": "q32",
@@ -1943,14 +1883,13 @@
           "[Prawo spółdzielcze, art. 91, § 2(1)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9279748201370239,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00693229102762416
+        "seconds": 0.007015332987066358
       },
       {
         "id": "q33",
@@ -1974,14 +1913,13 @@
           "[Ustawa o własności lokali, art. 8, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9133850932121277,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00596966699231416
+        "seconds": 0.005988249962683767
       },
       {
         "id": "q35",
@@ -2005,14 +1943,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 22, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8734321594238281,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005870833003427833
+        "seconds": 0.006164125050418079
       },
       {
         "id": "q36",
@@ -2036,14 +1973,13 @@
           "[Ustawa o własności lokali, art. 24]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8785171508789062,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00611754204146564
+        "seconds": 0.00600104097975418
       },
       {
         "id": "q38",
@@ -2067,14 +2003,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 36]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.947501003742218,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006992582988459617
+        "seconds": 0.006862832990009338
       },
       {
         "id": "q39",
@@ -2098,14 +2033,13 @@
           "[Ustawa o własności lokali, art. 4, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8616980910301208,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00653170800069347
+        "seconds": 0.005907209008000791
       },
       {
         "id": "q41",
@@ -2129,14 +2063,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(18), ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8465989828109741,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0064012500224635005
+        "seconds": 0.005976458021905273
       },
       {
         "id": "q42",
@@ -2160,14 +2093,13 @@
           "[Ustawa o własności lokali, art. 30, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9054890871047974,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006092374969739467
+        "seconds": 0.005993917002342641
       },
       {
         "id": "q44",
@@ -2191,14 +2123,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.863418698310852,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005868832988198847
+        "seconds": 0.005821708997245878
       },
       {
         "id": "q45",
@@ -2222,14 +2153,13 @@
           "[Ustawa o własności lokali, art. 29, ust. 1e]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9199178814888,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006846292002592236
+        "seconds": 0.006860749970655888
       },
       {
         "id": "q47",
@@ -2253,14 +2183,13 @@
           "[Prawo spółdzielcze, art. 108b, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8779276609420776,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006009041971992701
+        "seconds": 0.005926750018261373
       },
       {
         "id": "q48",
@@ -2284,14 +2213,13 @@
           "[Prawo spółdzielcze, art. 35, § 4(2)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9209688901901245,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0060269589885137975
+        "seconds": 0.00599895796040073
       },
       {
         "id": "q50",
@@ -2313,14 +2241,13 @@
           "[Ustawa o własności lokali, art. 17]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8738261461257935,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005947540979832411
+        "seconds": 0.0059317079721949995
       },
       {
         "id": "q51",
@@ -2342,14 +2269,13 @@
           "[Prawo spółdzielcze, art. 45, § 4]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8981794714927673,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.006611999997403473
+        "seconds": 0.006696750002447516
       },
       {
         "id": "q52",
@@ -2371,14 +2297,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.8172667026519775,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005700667039491236
+        "seconds": 0.0056255419622175395
       },
       {
         "id": "q54",
@@ -2400,14 +2325,13 @@
           "[Prawo spółdzielcze, art. 18, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8889257907867432,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.006727082945872098
+        "seconds": 0.006554458988830447
       },
       {
         "id": "q55",
@@ -2429,14 +2353,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(19)]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.8018847703933716,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0058408749755471945
+        "seconds": 0.005766208050772548
       },
       {
         "id": "q56",
@@ -2458,14 +2381,13 @@
           "[Ustawa o własności lokali, art. 30, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8843043446540833,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006060707964934409
+        "seconds": 0.006167209008708596
       },
       {
         "id": "q59",
@@ -2487,14 +2409,13 @@
           "[Ustawa o własności lokali, art. 29, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8684999942779541,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005852165981195867
+        "seconds": 0.005878666008356959
       },
       {
         "id": "q60",
@@ -2516,14 +2437,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8834054470062256,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.00684104097308591
+        "seconds": 0.006844124989584088
       }
     ],
     "hybrid": [
@@ -2549,14 +2469,13 @@
           "[Ustawa o własności lokali, art. 2, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 66.70167311511054,
+          "bm25": 66.72149473908928,
           "cosine": 0.9411028623580933,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0062716249958612025
+        "seconds": 0.006103457999415696
       },
       {
         "id": "q03",
@@ -2580,14 +2499,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.655040229305099,
-          "cosine": 0.8983831405639648,
+          "bm25": 9.667362195811025,
+          "cosine": 0.8983830809593201,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006240374990738928
+        "seconds": 0.006097458011936396
       },
       {
         "id": "q05",
@@ -2612,14 +2530,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.686972119334323,
+          "bm25": 8.708716312415827,
           "cosine": 0.8534707427024841,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006123416998889297
+        "seconds": 0.006286791991442442
       },
       {
         "id": "q06",
@@ -2643,14 +2560,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 4]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.179592123273903,
+          "bm25": 7.165398288863529,
           "cosine": 0.8363676071166992,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006086207984481007
+        "seconds": 0.006094000011216849
       },
       {
         "id": "q08",
@@ -2674,14 +2590,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 24.59151854615246,
+          "bm25": 24.53541170913953,
           "cosine": 0.937298595905304,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006991792004555464
+        "seconds": 0.006987833010498434
       },
       {
         "id": "q09",
@@ -2705,14 +2620,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9(1)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.872756955849182,
+          "bm25": 6.880721025245113,
           "cosine": 0.8709611892700195,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005979084002319723
+        "seconds": 0.006179458985570818
       },
       {
         "id": "q11",
@@ -2736,14 +2650,13 @@
           "[Prawo spółdzielcze, art. 171, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.525617065994902,
+          "bm25": 7.523109417679868,
           "cosine": 0.8953690528869629,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006153083988465369
+        "seconds": 0.006033291982021183
       },
       {
         "id": "q12",
@@ -2767,14 +2680,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 19, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 42.17728022254156,
+          "bm25": 42.217908805877634,
           "cosine": 0.9285871386528015,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006135832984000444
+        "seconds": 0.006246833014301956
       },
       {
         "id": "q14",
@@ -2798,14 +2710,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 11.593656285360195,
+          "bm25": 11.581475413481714,
           "cosine": 0.8774062395095825,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0061955839628353715
+        "seconds": 0.006188875006046146
       },
       {
         "id": "q15",
@@ -2829,14 +2740,13 @@
           "[Prawo spółdzielcze, art. 17, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 38.82952846663773,
+          "bm25": 38.81638709132253,
           "cosine": 0.9299376010894775,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006300375040154904
+        "seconds": 0.006277457985561341
       },
       {
         "id": "q17",
@@ -2860,14 +2770,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.901314622443962,
+          "bm25": 14.905829701810317,
           "cosine": 0.9308599233627319,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006192666012793779
+        "seconds": 0.006127249973360449
       },
       {
         "id": "q18",
@@ -2891,14 +2800,13 @@
           "[Prawo spółdzielcze, art. 133]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.584822988116045,
+          "bm25": 9.582715352069192,
           "cosine": 0.8930999636650085,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0058937499998137355
+        "seconds": 0.00586366601055488
       },
       {
         "id": "q20",
@@ -2922,14 +2830,13 @@
           "[Prawo spółdzielcze, art. 113, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 37.11646978542674,
+          "bm25": 37.03420337238208,
           "cosine": 0.9168117642402649,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0059423329657875
+        "seconds": 0.006014999991748482
       },
       {
         "id": "q21",
@@ -2953,14 +2860,13 @@
           "[Prawo spółdzielcze, art. 18, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.795592770797871,
+          "bm25": 10.783191544242582,
           "cosine": 0.8730010390281677,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005936166970059276
+        "seconds": 0.00597616599407047
       },
       {
         "id": "q23",
@@ -2984,14 +2890,13 @@
           "[Prawo spółdzielcze, art. 6, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.14382893600349,
+          "bm25": 5.124066356988502,
           "cosine": 0.8861598968505859,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00632891699206084
+        "seconds": 0.006557292013894767
       },
       {
         "id": "q24",
@@ -3015,14 +2920,13 @@
           "[Prawo spółdzielcze, art. 116, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.516833226061243,
+          "bm25": 8.51040903584059,
           "cosine": 0.8494923710823059,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005995417013764381
+        "seconds": 0.006303833972197026
       },
       {
         "id": "q26",
@@ -3046,14 +2950,13 @@
           "[Prawo spółdzielcze, art. 102, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.976604329200304,
+          "bm25": 9.959068449821368,
           "cosine": 0.8366503715515137,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006140500016044825
+        "seconds": 0.0063122090068645775
       },
       {
         "id": "q27",
@@ -3077,14 +2980,13 @@
           "[Prawo spółdzielcze, art. 6, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 18.575661604340947,
+          "bm25": 18.546350804940246,
           "cosine": 0.9115220904350281,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006349749979563057
+        "seconds": 0.006429374974686652
       },
       {
         "id": "q29",
@@ -3108,14 +3010,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 11.780612169520712,
+          "bm25": 11.751639444609646,
           "cosine": 0.8754573464393616,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006103541003540158
+        "seconds": 0.006879499997012317
       },
       {
         "id": "q30",
@@ -3139,14 +3040,13 @@
           "[Prawo spółdzielcze, art. 42, § 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 32.28891066030398,
+          "bm25": 32.23538722329718,
           "cosine": 0.8995848894119263,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0061638340121135116
+        "seconds": 0.006909458024892956
       },
       {
         "id": "q32",
@@ -3170,14 +3070,13 @@
           "[Prawo spółdzielcze, art. 88a, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 40.86586758667611,
+          "bm25": 40.92761190272813,
           "cosine": 0.9279748201370239,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007105291995685548
+        "seconds": 0.007181041990406811
       },
       {
         "id": "q33",
@@ -3201,14 +3100,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 19.666428638218797,
+          "bm25": 19.656353273400093,
           "cosine": 0.9133850932121277,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0060866670100949705
+        "seconds": 0.006136292009614408
       },
       {
         "id": "q35",
@@ -3232,14 +3130,13 @@
           "[Ustawa o własności lokali, art. 18, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.892675391879436,
+          "bm25": 12.897360207426875,
           "cosine": 0.8734321594238281,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006015041028149426
+        "seconds": 0.006167832994833589
       },
       {
         "id": "q36",
@@ -3263,14 +3160,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.972016258044443,
+          "bm25": 10.959645451627166,
           "cosine": 0.8785171508789062,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006179457996040583
+        "seconds": 0.0063867500284686685
       },
       {
         "id": "q38",
@@ -3294,14 +3190,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 32.81392982858638,
+          "bm25": 32.82043716762125,
           "cosine": 0.947501003742218,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007054999994579703
+        "seconds": 0.007021832978352904
       },
       {
         "id": "q39",
@@ -3325,14 +3220,13 @@
           "[Prawo spółdzielcze, art. 35, § 4(2)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.468470352011721,
+          "bm25": 10.460785578305376,
           "cosine": 0.8616980910301208,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0060519580147229135
+        "seconds": 0.006088833033572882
       },
       {
         "id": "q41",
@@ -3356,14 +3250,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 5, ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 4.4481707248549665,
+          "bm25": 4.440823572163441,
           "cosine": 0.8465989828109741,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006059332983568311
+        "seconds": 0.006811374973040074
       },
       {
         "id": "q42",
@@ -3387,14 +3280,13 @@
           "[Ustawa o własności lokali, art. 40, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 47.06834990980876,
+          "bm25": 47.07595716038339,
           "cosine": 0.9054890871047974,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006155917013529688
+        "seconds": 0.006354208046104759
       },
       {
         "id": "q44",
@@ -3418,14 +3310,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(9)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 17.416097221802733,
+          "bm25": 17.408712623352244,
           "cosine": 0.8606232404708862,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006023209018167108
+        "seconds": 0.006088374997489154
       },
       {
         "id": "q45",
@@ -3449,14 +3340,13 @@
           "[Ustawa o własności lokali, art. 30, ust. 1a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 43.47634344941212,
+          "bm25": 43.493496456559534,
           "cosine": 0.9199178814888,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007211708987597376
+        "seconds": 0.007628124963957816
       },
       {
         "id": "q47",
@@ -3480,14 +3370,13 @@
           "[Prawo spółdzielcze, art. 37, § 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.475541952854361,
+          "bm25": 7.466208042277022,
           "cosine": 0.8779276609420776,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006274792016483843
+        "seconds": 0.0062864579958841205
       },
       {
         "id": "q48",
@@ -3511,14 +3400,13 @@
           "[Ustawa o własności lokali, art. 25, ust. 1a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 47.99145877893969,
+          "bm25": 48.03223256214327,
           "cosine": 0.9209688901901245,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006309624994173646
+        "seconds": 0.00620800000615418
       },
       {
         "id": "q50",
@@ -3540,14 +3428,13 @@
           "[Ustawa o własności lokali, art. 21, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.746934526376002,
+          "bm25": 14.730469263929692,
           "cosine": 0.8738261461257935,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006276125030126423
+        "seconds": 0.006993041024543345
       },
       {
         "id": "q51",
@@ -3569,14 +3456,13 @@
           "[Prawo spółdzielcze, art. 91, § 1(1)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.214580210123588,
+          "bm25": 14.191408756477154,
           "cosine": 0.8850631713867188,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.00692033302038908
+        "seconds": 0.007668957987334579
       },
       {
         "id": "q52",
@@ -3598,14 +3484,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(2)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.363704496857151,
+          "bm25": 5.358687562795589,
           "cosine": 0.8172667026519775,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0057568749762140214
+        "seconds": 0.005983000039122999
       },
       {
         "id": "q54",
@@ -3627,14 +3512,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 15.832644079659083,
-          "cosine": 0.881582498550415,
+          "bm25": 15.795489864614888,
+          "cosine": 0.8815824389457703,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.006972290982957929
+        "seconds": 0.011083874967880547
       },
       {
         "id": "q55",
@@ -3656,14 +3540,13 @@
           "[Prawo spółdzielcze, art. 36, § 10]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 4.509924984624864,
+          "bm25": 4.498317687327512,
           "cosine": 0.8018847703933716,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006182208016980439
+        "seconds": 0.01113924995297566
       },
       {
         "id": "q56",
@@ -3685,14 +3568,13 @@
           "[Ustawa o własności lokali, art. 27]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 11.619812496432866,
+          "bm25": 11.60553984365696,
           "cosine": 0.8843043446540833,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.014099124993663281
+        "seconds": 0.006938792008440942
       },
       {
         "id": "q59",
@@ -3714,14 +3596,13 @@
           "[Prawo spółdzielcze, art. 197, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 20.012087729825225,
+          "bm25": 20.004562266050595,
           "cosine": 0.8665231466293335,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006277417007368058
+        "seconds": 0.006431791000068188
       },
       {
         "id": "q60",
@@ -3743,14 +3624,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 3]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.22695990414061,
-          "cosine": 0.874161958694458,
+          "bm25": 12.183598650696608,
+          "cosine": 0.8741618394851685,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.0072648749919608235
+        "seconds": 0.007276375021319836
       }
     ],
     "hybrid+rerank": [
@@ -3776,14 +3656,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9(2), ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 66.70167311511054,
+          "bm25": 66.72149473908928,
           "cosine": 0.9411028623580933,
           "cross_score": 10.7236967086792
         },
         "inactive": false,
-        "seconds": 0.15717874997062609
+        "seconds": 0.1522766660200432
       },
       {
         "id": "q03",
@@ -3807,14 +3686,13 @@
           "[Prawo spółdzielcze, art. 18, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.655040229305099,
-          "cosine": 0.8983831405639648,
+          "bm25": 9.667362195811025,
+          "cosine": 0.8983830809593201,
           "cross_score": 3.2135589122772217
         },
         "inactive": false,
-        "seconds": 0.22013266698922962
+        "seconds": 0.2137956660008058
       },
       {
         "id": "q05",
@@ -3839,14 +3717,13 @@
           "[Prawo spółdzielcze, art. 183, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.975697241796297,
+          "bm25": 6.987201410205559,
           "cosine": 0.8534707427024841,
           "cross_score": 2.8399460315704346
         },
         "inactive": false,
-        "seconds": 0.3207755829789676
+        "seconds": 0.3149678750196472
       },
       {
         "id": "q06",
@@ -3870,14 +3747,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7(1)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.60740284220164,
+          "bm25": 9.616589198283894,
           "cosine": 0.850439727306366,
           "cross_score": -3.0774707794189453
         },
         "inactive": false,
-        "seconds": 0.222920875006821
+        "seconds": 0.2132908750209026
       },
       {
         "id": "q08",
@@ -3901,14 +3777,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 21.161482549339812,
+          "bm25": 21.168449108253977,
           "cosine": 0.937298595905304,
           "cross_score": 10.822918891906738
         },
         "inactive": false,
-        "seconds": 0.33507154101971537
+        "seconds": 0.337418915994931
       },
       {
         "id": "q09",
@@ -3932,14 +3807,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.9103652150375545,
+          "bm25": 5.929271383964237,
           "cosine": 0.8709611892700195,
           "cross_score": 0.35674548149108887
         },
         "inactive": false,
-        "seconds": 0.24037495796801522
+        "seconds": 0.24230250000255182
       },
       {
         "id": "q11",
@@ -3963,14 +3837,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8953690528869629,
           "cross_score": 0.26093921065330505
         },
         "inactive": false,
-        "seconds": 0.20277270901715383
+        "seconds": 0.2048646669718437
       },
       {
         "id": "q12",
@@ -3994,14 +3867,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 42.17728022254156,
+          "bm25": 42.217908805877634,
           "cosine": 0.9285871386528015,
           "cross_score": 10.720711708068848
         },
         "inactive": false,
-        "seconds": 0.3143550419481471
+        "seconds": 0.2953773749759421
       },
       {
         "id": "q14",
@@ -4025,14 +3897,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.914896818953545,
+          "bm25": 7.922994170692821,
           "cosine": 0.8847684264183044,
           "cross_score": 3.182891368865967
         },
         "inactive": false,
-        "seconds": 0.30820166697958484
+        "seconds": 0.3206561250262894
       },
       {
         "id": "q15",
@@ -4056,14 +3927,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 38.82952846663773,
+          "bm25": 38.81638709132253,
           "cosine": 0.9299376010894775,
           "cross_score": 10.853680610656738
         },
         "inactive": false,
-        "seconds": 0.2922444590367377
+        "seconds": 0.2942977079655975
       },
       {
         "id": "q17",
@@ -4087,14 +3957,13 @@
           "[Prawo spółdzielcze, art. 141, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.901314622443962,
+          "bm25": 14.905829701810317,
           "cosine": 0.9308599233627319,
           "cross_score": 9.512933731079102
         },
         "inactive": false,
-        "seconds": 0.30557287501869723
+        "seconds": 0.31016724999062717
       },
       {
         "id": "q18",
@@ -4118,14 +3987,13 @@
           "[Prawo spółdzielcze, art. 266]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.2240872862095955,
+          "bm25": 7.214426080247585,
           "cosine": 0.8930999636650085,
           "cross_score": 4.400000095367432
         },
         "inactive": false,
-        "seconds": 0.2810539160273038
+        "seconds": 0.2984975000144914
       },
       {
         "id": "q20",
@@ -4149,14 +4017,13 @@
           "[Prawo spółdzielcze, art. 102, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 37.11646978542674,
+          "bm25": 37.03420337238208,
           "cosine": 0.9168117642402649,
           "cross_score": 10.11677074432373
         },
         "inactive": false,
-        "seconds": 0.18414729100186378
+        "seconds": 0.17966137500479817
       },
       {
         "id": "q21",
@@ -4180,14 +4047,13 @@
           "[Prawo spółdzielcze, art. 16, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.904771179429639,
+          "bm25": 7.8820609811346145,
           "cosine": 0.882474958896637,
           "cross_score": 1.3386260271072388
         },
         "inactive": false,
-        "seconds": 0.3156975000165403
+        "seconds": 0.31545191700570285
       },
       {
         "id": "q23",
@@ -4211,14 +4077,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.14382893600349,
+          "bm25": 5.124066356988502,
           "cosine": 0.8861598968505859,
           "cross_score": 1.3839802742004395
         },
         "inactive": false,
-        "seconds": 0.40027799998642877
+        "seconds": 0.37821824999991804
       },
       {
         "id": "q24",
@@ -4242,14 +4107,13 @@
           "[Ustawa o własności lokali, art. 29, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.792176116430762,
+          "bm25": 6.795505116053029,
           "cosine": 0.8494923710823059,
           "cross_score": 1.9350428581237793
         },
         "inactive": false,
-        "seconds": 0.23866908298805356
+        "seconds": 0.22124483401421458
       },
       {
         "id": "q26",
@@ -4273,14 +4137,13 @@
           "[Prawo spółdzielcze, art. 36, § 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.976604329200304,
+          "bm25": 9.959068449821368,
           "cosine": 0.8493655323982239,
           "cross_score": -0.17001460492610931
         },
         "inactive": false,
-        "seconds": 0.26019691705005243
+        "seconds": 0.2516914159641601
       },
       {
         "id": "q27",
@@ -4304,14 +4167,13 @@
           "[Prawo spółdzielcze, art. 35, § 4(3)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 18.575661604340947,
+          "bm25": 18.546350804940246,
           "cosine": 0.9115220904350281,
           "cross_score": 8.387340545654297
         },
         "inactive": false,
-        "seconds": 0.22840762505074963
+        "seconds": 0.22921866702381521
       },
       {
         "id": "q29",
@@ -4335,14 +4197,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 11]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 11.780612169520712,
+          "bm25": 11.751639444609646,
           "cosine": 0.8754573464393616,
           "cross_score": 0.5431963801383972
         },
         "inactive": false,
-        "seconds": 0.14991616702172905
+        "seconds": 0.14535825001075864
       },
       {
         "id": "q30",
@@ -4366,14 +4227,13 @@
           "[Prawo spółdzielcze, art. 18, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 32.28891066030398,
+          "bm25": 32.23538722329718,
           "cosine": 0.8995848894119263,
           "cross_score": 9.396418571472168
         },
         "inactive": false,
-        "seconds": 0.21352195797953755
+        "seconds": 0.2113307500258088
       },
       {
         "id": "q32",
@@ -4397,14 +4257,13 @@
           "[Prawo spółdzielcze, art. 91, § 4(1)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 40.86586758667611,
+          "bm25": 40.92761190272813,
           "cosine": 0.9279748201370239,
           "cross_score": 10.738779067993164
         },
         "inactive": false,
-        "seconds": 0.17020787502406165
+        "seconds": 0.1650412500021048
       },
       {
         "id": "q33",
@@ -4428,14 +4287,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 17.640349636710013,
+          "bm25": 17.68624416249175,
           "cosine": 0.9133850932121277,
           "cross_score": 10.493422508239746
         },
         "inactive": false,
-        "seconds": 0.26462787500349805
+        "seconds": 0.25819141702959314
       },
       {
         "id": "q35",
@@ -4459,14 +4317,13 @@
           "[Ustawa o własności lokali, art. 19]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.892675391879436,
+          "bm25": 12.897360207426875,
           "cosine": 0.8734321594238281,
           "cross_score": 6.341082572937012
         },
         "inactive": false,
-        "seconds": 0.2017055000178516
+        "seconds": 0.19790554197970778
       },
       {
         "id": "q36",
@@ -4490,14 +4347,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.972016258044443,
+          "bm25": 10.959645451627166,
           "cosine": 0.8785171508789062,
           "cross_score": 0.29239392280578613
         },
         "inactive": false,
-        "seconds": 0.16596924996702
+        "seconds": 0.16523120901547372
       },
       {
         "id": "q38",
@@ -4516,19 +4372,18 @@
           "[Ustawa o własności lokali, art. 7, ust. 2]",
           "[Ustawa o własności lokali, art. 9, ust. 1]",
           "[Ustawa o własności lokali, art. 7, ust. 1]",
+          "[Ustawa o własności lokali, art. 1, ust. 1]",
           "[Ustawa o własności lokali, art. 11, ust. 1]",
-          "[Ustawa o własności lokali, art. 2, ust. 1a]",
           "[Ustawa o własności lokali, art. 2, ust. 1a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 32.81392982858638,
+          "bm25": 32.82043716762125,
           "cosine": 0.947501003742218,
           "cross_score": 9.969000816345215
         },
         "inactive": false,
-        "seconds": 0.31721908296458423
+        "seconds": 0.31768562499200925
       },
       {
         "id": "q39",
@@ -4552,14 +4407,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9(2), ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.468470352011721,
+          "bm25": 10.460785578305376,
           "cosine": 0.8616980910301208,
           "cross_score": 2.0698325634002686
         },
         "inactive": false,
-        "seconds": 0.15604575001634657
+        "seconds": 0.15378054097527638
       },
       {
         "id": "q41",
@@ -4583,14 +4437,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 4.171435597031957,
+          "bm25": 4.162581763333101,
           "cosine": 0.8465989828109741,
           "cross_score": 2.7414028644561768
         },
         "inactive": false,
-        "seconds": 0.26191899995319545
+        "seconds": 0.2719395829481073
       },
       {
         "id": "q42",
@@ -4606,22 +4459,21 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 6(2)]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 4, ust. 7(1)]",
           "[Prawo spółdzielcze, art. 171, § 3]",
-          "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 3]",
           "[Prawo spółdzielcze, art. 39, § 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 2]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 4]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(1)]",
           "[Ustawa o własności lokali, art. 30, ust. 2]",
           "[Ustawa o własności lokali, art. 40, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 47.06834990980876,
+          "bm25": 47.07595716038339,
           "cosine": 0.9054890871047974,
           "cross_score": 10.082413673400879
         },
         "inactive": false,
-        "seconds": 0.257745833019726
+        "seconds": 0.25837008300004527
       },
       {
         "id": "q44",
@@ -4645,14 +4497,13 @@
           "[Ustawa o własności lokali, art. 13, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 17.416097221802733,
+          "bm25": 17.408712623352244,
           "cosine": 0.8606232404708862,
           "cross_score": 6.039950847625732
         },
         "inactive": false,
-        "seconds": 0.27656616701278836
+        "seconds": 0.23386974999448285
       },
       {
         "id": "q45",
@@ -4676,14 +4527,13 @@
           "[Ustawa o własności lokali, art. 30, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 43.47634344941212,
+          "bm25": 43.493496456559534,
           "cosine": 0.9199178814888,
           "cross_score": 9.960945129394531
         },
         "inactive": false,
-        "seconds": 0.1825347500271164
+        "seconds": 0.19364116695942357
       },
       {
         "id": "q47",
@@ -4707,14 +4557,13 @@
           "[Ustawa o własności lokali, art. 21, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.24459695089451,
+          "bm25": 7.254647508362477,
           "cosine": 0.8779276609420776,
           "cross_score": 0.8631235957145691
         },
         "inactive": false,
-        "seconds": 0.17342487501446158
+        "seconds": 0.1794416659977287
       },
       {
         "id": "q48",
@@ -4738,14 +4587,13 @@
           "[Prawo spółdzielcze, art. 40, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 47.99145877893969,
+          "bm25": 48.03223256214327,
           "cosine": 0.9209688901901245,
           "cross_score": 6.371212482452393
         },
         "inactive": false,
-        "seconds": 0.18318233400350437
+        "seconds": 0.17859608301660046
       },
       {
         "id": "q50",
@@ -4767,14 +4615,13 @@
           "[Ustawa o własności lokali, art. 13, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.7803519448222,
+          "bm25": 8.782027643178097,
           "cosine": 0.8738261461257935,
           "cross_score": -0.09223149716854095
         },
         "inactive": false,
-        "seconds": 0.146244540985208
+        "seconds": 0.1571020419942215
       },
       {
         "id": "q51",
@@ -4796,14 +4643,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27(3)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.255306444522561,
+          "bm25": 7.249663505100437,
           "cosine": 0.8981794714927673,
           "cross_score": 1.0888686180114746
         },
         "inactive": true,
-        "seconds": 0.28012358298292384
+        "seconds": 0.2743638749816455
       },
       {
         "id": "q52",
@@ -4825,14 +4671,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.8153609037399292,
           "cross_score": -2.7660086154937744
         },
         "inactive": false,
-        "seconds": 0.39451212499989197
+        "seconds": 0.3907165830023587
       },
       {
         "id": "q54",
@@ -4854,14 +4699,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 54(1), ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.222889221910604,
+          "bm25": 7.23514139421305,
           "cosine": 0.8889257907867432,
           "cross_score": -0.2484217882156372
         },
         "inactive": true,
-        "seconds": 0.2145775419776328
+        "seconds": 0.2264321250258945
       },
       {
         "id": "q55",
@@ -4883,14 +4727,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(19)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 4.470864294873228,
+          "bm25": 4.459684330575898,
           "cosine": 0.7982439994812012,
           "cross_score": -3.6583683490753174
         },
         "inactive": false,
-        "seconds": 0.10262595798121765
+        "seconds": 0.10246579203521833
       },
       {
         "id": "q56",
@@ -4912,14 +4755,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 7]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 11.619812496432866,
+          "bm25": 11.60553984365696,
           "cosine": 0.8843043446540833,
           "cross_score": 1.9558162689208984
         },
         "inactive": false,
-        "seconds": 0.17556979204528034
+        "seconds": 0.17324625002220273
       },
       {
         "id": "q59",
@@ -4941,14 +4783,13 @@
           "[Prawo spółdzielcze, art. 197, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.92921417215509,
+          "bm25": 7.939220158666162,
           "cosine": 0.8671521544456482,
           "cross_score": 0.4633658826351166
         },
         "inactive": false,
-        "seconds": 0.2878015000023879
+        "seconds": 0.26937779202125967
       },
       {
         "id": "q60",
@@ -4970,14 +4811,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.432161742090766,
-          "cosine": 0.874161958694458,
+          "bm25": 7.39456690414191,
+          "cosine": 0.8741618394851685,
           "cross_score": -1.4571774005889893
         },
         "inactive": true,
-        "seconds": 0.28706458304077387
+        "seconds": 0.3508839170099236
       }
     ]
   },
@@ -5000,14 +4840,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.7671705346606466,
+          "bm25": 5.779603056385161,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007825124950613827
+        "seconds": 0.0030671670101583004
       },
       {
         "id": "q04",
@@ -5031,14 +4870,13 @@
           "[Ustawa o własności lokali, art. 12, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 16.750765838767087,
+          "bm25": 16.732805000644476,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0005800829967483878
+        "seconds": 0.0006860420107841492
       },
       {
         "id": "q07",
@@ -5062,14 +4900,13 @@
           "[Prawo spółdzielcze, art. 259, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.671224060957947,
+          "bm25": 6.688114300965106,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0005349169950932264
+        "seconds": 0.00024391699116677046
       },
       {
         "id": "q10",
@@ -5093,14 +4930,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(4)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.379596235882481,
+          "bm25": 6.381996441964672,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00036279199412092566
+        "seconds": 0.00042695802403613925
       },
       {
         "id": "q13",
@@ -5124,14 +4960,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 32.49679767151507,
+          "bm25": 32.488229545668986,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.000515791994985193
+        "seconds": 0.0002971249632537365
       },
       {
         "id": "q16",
@@ -5155,14 +4990,13 @@
           "[Ustawa o własności lokali, art. 7, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.915950993427527,
+          "bm25": 8.908742854225924,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0006638329941779375
+        "seconds": 0.00034633296309038997
       },
       {
         "id": "q19",
@@ -5186,14 +5020,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 54, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.11586946958092,
+          "bm25": 8.108411680907546,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0004306670161895454
+        "seconds": 0.00027174997376278043
       },
       {
         "id": "q22",
@@ -5217,14 +5050,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 20.073663009337057,
+          "bm25": 20.15656304447526,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002815829939208925
+        "seconds": 0.00027641700580716133
       },
       {
         "id": "q25",
@@ -5248,14 +5080,13 @@
           "[Prawo spółdzielcze, art. 125, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.232801431935735,
+          "bm25": 10.175646980291644,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003315830253995955
+        "seconds": 0.0003272919566370547
       },
       {
         "id": "q28",
@@ -5279,14 +5110,13 @@
           "[Prawo spółdzielcze, art. 155, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.065342037362972,
+          "bm25": 6.055357447721765,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003262500395067036
+        "seconds": 0.00032408302649855614
       },
       {
         "id": "q31",
@@ -5310,14 +5140,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(6)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 18.795004763615644,
+          "bm25": 18.77433238613307,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00038554100319743156
+        "seconds": 0.0003876659902743995
       },
       {
         "id": "q34",
@@ -5341,14 +5170,13 @@
           "[Ustawa o własności lokali, art. 3a, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 13.169838098936046,
+          "bm25": 13.153942514477167,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.000257750041782856
+        "seconds": 0.0002520830021239817
       },
       {
         "id": "q37",
@@ -5372,14 +5200,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2(1)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 19.76134495497061,
+          "bm25": 19.73611484847342,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00030508299823850393
+        "seconds": 0.0003044159966520965
       },
       {
         "id": "q40",
@@ -5403,14 +5230,13 @@
           "[Ustawa o własności lokali, art. 13, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.78518429916997,
+          "bm25": 9.771061110192214,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002910830080509186
+        "seconds": 0.00029095803620293736
       },
       {
         "id": "q43",
@@ -5429,19 +5255,18 @@
           "[Ustawa o własności lokali, art. 21, ust. 1]",
           "[Ustawa o własności lokali, art. 17]",
           "[Prawo spółdzielcze, art. 93a, § 4]",
-          "[Prawo spółdzielcze, art. 91, § 2]",
           "[Prawo spółdzielcze, art. 108b, § 4]",
+          "[Prawo spółdzielcze, art. 91, § 2]",
           "[Prawo spółdzielcze, art. 22]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.081044195456544,
+          "bm25": 9.07743593545674,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002786670229397714
+        "seconds": 0.00027541699819266796
       },
       {
         "id": "q46",
@@ -5465,14 +5290,13 @@
           "[Prawo spółdzielcze, art. 56, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.378467070986826,
+          "bm25": 10.380565389341129,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00026704196352511644
+        "seconds": 0.00026474997866898775
       },
       {
         "id": "q49",
@@ -5494,14 +5318,13 @@
           "[Prawo spółdzielcze, art. 191]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 15.699570373119862,
+          "bm25": 15.712106044713556,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00023258401779457927
+        "seconds": 0.00022654200438410044
       },
       {
         "id": "q53",
@@ -5523,14 +5346,13 @@
           "[Ustawa o własności lokali, art. 22, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.158598611747355,
+          "bm25": 12.145148721137042,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003946659853681922
+        "seconds": 0.00035983300767838955
       },
       {
         "id": "q57",
@@ -5552,14 +5374,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.318429004973291,
+          "bm25": 14.288065206445273,
           "cosine": null,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.0006098340381868184
+        "seconds": 0.0006085830391384661
       },
       {
         "id": "q58",
@@ -5581,14 +5402,13 @@
           "[Prawo spółdzielcze, art. 200, § 5]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.1035069134173145,
+          "bm25": 5.106441015769156,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00011320796329528093
+        "seconds": 0.00011300004553049803
       },
       {
         "id": "q61",
@@ -5602,14 +5422,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 4.674360288150975,
+          "bm25": 4.689865139304898,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 5.3791969548910856e-05
+        "seconds": 5.266699008643627e-05
       },
       {
         "id": "q62",
@@ -5631,14 +5450,13 @@
           "[Prawo spółdzielcze, art. 46a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 16.25962025129152,
+          "bm25": 16.27526215972864,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00022441602777689695
+        "seconds": 0.0002246660296805203
       },
       {
         "id": "q63",
@@ -5660,14 +5478,13 @@
           "[Prawo spółdzielcze, art. 37, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.277422629373175,
+          "bm25": 9.276526956275083,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002627500216476619
+        "seconds": 0.00026279198937118053
       },
       {
         "id": "q64",
@@ -5689,14 +5506,13 @@
           "[Prawo spółdzielcze, art. 6, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 2.002622503023433,
+          "bm25": 1.9778453723404863,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00024387496523559093
+        "seconds": 0.0002406249986961484
       },
       {
         "id": "q65",
@@ -5716,14 +5532,13 @@
           "[Prawo spółdzielcze, art. 257b, ust. 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.01708396959402,
+          "bm25": 7.022913964217941,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 8.179200813174248e-05
+        "seconds": 7.858301978558302e-05
       },
       {
         "id": "q66",
@@ -5745,14 +5560,13 @@
           "[Prawo spółdzielcze, art. 122]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.643527436587084,
+          "bm25": 7.639969748962087,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00011083396384492517
+        "seconds": 0.00010608398588374257
       },
       {
         "id": "q67",
@@ -5774,14 +5588,13 @@
           "[Ustawa o własności lokali, art. 29, ust. 1d]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.025121875524897,
+          "bm25": 7.029956289197653,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00025629199808463454
+        "seconds": 0.000254457991104573
       },
       {
         "id": "q68",
@@ -5796,14 +5609,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(1)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.8072527853150016,
+          "bm25": 6.8195962615470505,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 5.099998088553548e-05
+        "seconds": 4.9708993174135685e-05
       },
       {
         "id": "q69",
@@ -5825,14 +5637,13 @@
           "[Prawo spółdzielcze, art. 24, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.180891723191635,
+          "bm25": 5.198509419070521,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00021033402299508452
+        "seconds": 0.00019908399553969502
       },
       {
         "id": "q70",
@@ -5854,14 +5665,13 @@
           "[Prawo spółdzielcze, art. 266a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.565300355329422,
+          "bm25": 8.566184054698047,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0001609589671716094
+        "seconds": 0.0001597090158611536
       },
       {
         "id": "q71",
@@ -5883,14 +5693,13 @@
           "[Prawo spółdzielcze, art. 20, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.637125618339803,
+          "bm25": 7.644803298112786,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00010408402886241674
+        "seconds": 0.00010658398969098926
       },
       {
         "id": "q72",
@@ -5912,14 +5721,13 @@
           "[Prawo spółdzielcze, art. 192, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.92330389900433,
+          "bm25": 6.929743362502027,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00019320897990837693
+        "seconds": 0.00019175000488758087
       },
       {
         "id": "q73",
@@ -5930,14 +5738,13 @@
         "note": "Botany outside the bundled acts.",
         "ranked": [],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 2.8291018679738045e-05
+        "seconds": 2.583296736702323e-05
       },
       {
         "id": "q74",
@@ -5959,14 +5766,13 @@
           "[Ustawa o własności lokali, art. 2, ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.214580210123588,
+          "bm25": 14.191408756477154,
           "cosine": null,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.0009291250025853515
+        "seconds": 0.0008799160132184625
       },
       {
         "id": "q75",
@@ -5988,14 +5794,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(13)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.763657515245749,
+          "bm25": 8.753508409272596,
           "cosine": null,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.0012659169733524323
+        "seconds": 0.0012532079708762467
       },
       {
         "id": "q76",
@@ -6017,14 +5822,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 23, ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.214580210123588,
+          "bm25": 14.191408756477154,
           "cosine": null,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.0009160839836113155
+        "seconds": 0.0008987499750219285
       },
       {
         "id": "q77",
@@ -6040,22 +5844,21 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 5]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 3]",
           "[Prawo spółdzielcze, art. 15, § 5]",
-          "[Prawo spółdzielcze, art. 90, § 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 2]",
-          "[Prawo spółdzielcze, art. 26, § 2]",
+          "[Prawo spółdzielcze, art. 90, § 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 11]",
+          "[Prawo spółdzielcze, art. 26, § 2]",
           "[Prawo spółdzielcze, art. 1, § 1]",
-          "[Prawo spółdzielcze, art. 100]"
+          "[Prawo spółdzielcze, art. 76]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 13.575375450652873,
+          "bm25": 13.568936798209263,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00030041602440178394
+        "seconds": 0.0002954580122604966
       },
       {
         "id": "q78",
@@ -6079,14 +5882,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 18, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 25.264601178931237,
+          "bm25": 25.235199747180122,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002929579932242632
+        "seconds": 0.0002894159988500178
       },
       {
         "id": "q79",
@@ -6110,14 +5912,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 12, ust. 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 13.419725821479679,
+          "bm25": 13.405019203197213,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003088749945163727
+        "seconds": 0.0003035829868167639
       },
       {
         "id": "q80",
@@ -6133,22 +5934,21 @@
           "[Prawo spółdzielcze, art. 258, § 2]",
           "[Prawo spółdzielcze, art. 54, § 1]",
           "[Ustawa o własności lokali, art. 27]",
-          "[Prawo spółdzielcze, art. 77, § 2]",
           "[Prawo spółdzielcze, art. 37, § 1]",
+          "[Prawo spółdzielcze, art. 77, § 2]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 4]",
           "[Prawo spółdzielcze, art. 25, § 2]",
           "[Ustawa o własności lokali, art. 39, ust. 2]",
           "[Prawo spółdzielcze, art. 24, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.872000085986436,
+          "bm25": 14.88933743071569,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003286250284872949
+        "seconds": 0.00029841699870303273
       },
       {
         "id": "q81",
@@ -6172,14 +5972,13 @@
           "[Prawo spółdzielcze, art. 24, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 18.958584113060336,
+          "bm25": 18.948794926419517,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0003387079923413694
+        "seconds": 0.0003260420053265989
       },
       {
         "id": "q82",
@@ -6203,14 +6002,13 @@
           "[Ustawa o własności lokali, art. 29, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.270484818778112,
+          "bm25": 12.26191137832313,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002712090499699116
+        "seconds": 0.0002501249546185136
       },
       {
         "id": "q83",
@@ -6234,14 +6032,13 @@
           "[Ustawa o własności lokali, art. 24]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.063662338324406,
+          "bm25": 9.056376157897098,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0002959580160677433
+        "seconds": 0.00028833403484895825
       },
       {
         "id": "q84",
@@ -6265,14 +6062,13 @@
           "[Prawo spółdzielcze, art. 24, § 6]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.657909208405004,
+          "bm25": 12.6695908789851,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00024045800091698766
+        "seconds": 0.00022995896870270371
       },
       {
         "id": "q85",
@@ -6296,14 +6092,13 @@
           "[Prawo spółdzielcze, art. 108, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.726133085671492,
+          "bm25": 10.714849932649287,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00024908396881073713
+        "seconds": 0.0002467909944243729
       },
       {
         "id": "q86",
@@ -6327,14 +6122,13 @@
           "[Ustawa o własności lokali, art. 25, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.25406476186609,
+          "bm25": 9.252845028458587,
           "cosine": null,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00029554200591519475
+        "seconds": 0.00029016699409112334
       }
     ],
     "dense": [
@@ -6360,14 +6154,13 @@
           "[Ustawa o własności lokali, art. 21, ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8465129733085632,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.03173741704085842
+        "seconds": 0.033703874971251935
       },
       {
         "id": "q04",
@@ -6391,14 +6184,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 52]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9303430318832397,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00670329196145758
+        "seconds": 0.006427125015761703
       },
       {
         "id": "q07",
@@ -6422,14 +6214,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27(3)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8839882612228394,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006176166993100196
+        "seconds": 0.006147583015263081
       },
       {
         "id": "q10",
@@ -6453,14 +6244,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.853071928024292,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006207040976732969
+        "seconds": 0.006063958047889173
       },
       {
         "id": "q13",
@@ -6484,14 +6274,13 @@
           "[Ustawa o własności lokali, art. 9, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9154308438301086,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005959792004432529
+        "seconds": 0.006047041970305145
       },
       {
         "id": "q16",
@@ -6515,14 +6304,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
-          "cosine": 0.8764361143112183,
+          "cosine": 0.8764359951019287,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007158874999731779
+        "seconds": 0.00771083397557959
       },
       {
         "id": "q19",
@@ -6546,14 +6334,13 @@
           "[Prawo spółdzielcze, art. 46a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8879674077033997,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00696629099547863
+        "seconds": 0.0075613330118358135
       },
       {
         "id": "q22",
@@ -6577,14 +6364,13 @@
           "[Prawo spółdzielcze, art. 36, § 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8945415616035461,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006047416012734175
+        "seconds": 0.006011541991028935
       },
       {
         "id": "q25",
@@ -6608,14 +6394,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(18), ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8753625750541687,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006068459013476968
+        "seconds": 0.005904665973503143
       },
       {
         "id": "q28",
@@ -6639,14 +6424,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8522899746894836,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005863290978595614
+        "seconds": 0.006306750001385808
       },
       {
         "id": "q31",
@@ -6670,14 +6454,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8879704475402832,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0068865419598296285
+        "seconds": 0.007051833963487297
       },
       {
         "id": "q34",
@@ -6701,14 +6484,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8588465452194214,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00581637496361509
+        "seconds": 0.006068708025850356
       },
       {
         "id": "q37",
@@ -6732,14 +6514,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 36]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9269205331802368,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006048791983630508
+        "seconds": 0.005951792001724243
       },
       {
         "id": "q40",
@@ -6763,14 +6544,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 3(3)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8684433102607727,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006932541960850358
+        "seconds": 0.005822499981150031
       },
       {
         "id": "q43",
@@ -6794,14 +6574,13 @@
           "[Ustawa o własności lokali, art. 26, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8789061903953552,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006152249989099801
+        "seconds": 0.006046042020898312
       },
       {
         "id": "q46",
@@ -6825,14 +6604,13 @@
           "[Prawo spółdzielcze, art. 18, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9101908206939697,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005970457976218313
+        "seconds": 0.005814042000565678
       },
       {
         "id": "q49",
@@ -6854,14 +6632,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 12, ust. 1(3)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.833303689956665,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005692625010851771
+        "seconds": 0.005702457972802222
       },
       {
         "id": "q53",
@@ -6883,14 +6660,13 @@
           "[Prawo spółdzielcze, art. 46a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9092966318130493,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006135334027931094
+        "seconds": 0.006091040966566652
       },
       {
         "id": "q57",
@@ -6912,14 +6688,13 @@
           "[Ustawa o własności lokali, art. 13, ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8755698204040527,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.006276625033933669
+        "seconds": 0.006091832998208702
       },
       {
         "id": "q58",
@@ -6941,14 +6716,13 @@
           "[Prawo spółdzielcze, art. 200, § 2]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.7770342230796814,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005694958032108843
+        "seconds": 0.0057091249618679285
       },
       {
         "id": "q61",
@@ -6970,14 +6744,13 @@
           "[Prawo spółdzielcze, art. 126, § 1]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.8091565370559692,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00555074994917959
+        "seconds": 0.005616292008198798
       },
       {
         "id": "q62",
@@ -6999,14 +6772,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 4]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8488722443580627,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005893541965633631
+        "seconds": 0.005896999966353178
       },
       {
         "id": "q63",
@@ -7028,14 +6800,13 @@
           "[Prawo spółdzielcze, art. 186, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8510571718215942,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005785082990769297
+        "seconds": 0.005639208015054464
       },
       {
         "id": "q64",
@@ -7057,14 +6828,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 8]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8354158401489258,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005764333996921778
+        "seconds": 0.005813875002786517
       },
       {
         "id": "q65",
@@ -7086,14 +6856,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(1), ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8238300681114197,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005635167006403208
+        "seconds": 0.005648332997225225
       },
       {
         "id": "q66",
@@ -7115,14 +6884,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 48(1), ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8259735107421875,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005843334016390145
+        "seconds": 0.005846667045261711
       },
       {
         "id": "q67",
@@ -7144,14 +6912,13 @@
           "[Prawo spółdzielcze, art. 35, § 4(2)]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.8178320527076721,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005591749970335513
+        "seconds": 0.005659166956320405
       },
       {
         "id": "q68",
@@ -7173,14 +6940,13 @@
           "[Prawo spółdzielcze, art. 77, § 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.850549578666687,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005673791980370879
+        "seconds": 0.0057384580140933394
       },
       {
         "id": "q69",
@@ -7202,14 +6968,13 @@
           "[Prawo spółdzielcze, art. 24, § 5]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.816070020198822,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005893583002034575
+        "seconds": 0.00585116702131927
       },
       {
         "id": "q70",
@@ -7231,14 +6996,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(19)]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.8164472579956055,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005738958017900586
+        "seconds": 0.005682292045094073
       },
       {
         "id": "q71",
@@ -7256,18 +7020,17 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 4]",
           "[Ustawa o własności lokali, art. 1a]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 4]",
-          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 3]",
-          "[Ustawa o spółdzielniach mieszkaniowych, art. 13]"
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 13]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 41, ust. 7]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.8145943284034729,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005643874988891184
+        "seconds": 0.0057243750197812915
       },
       {
         "id": "q72",
@@ -7289,14 +7052,13 @@
           "[Prawo spółdzielcze, art. 108b, § 2]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.7837796211242676,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0055662079830653965
+        "seconds": 0.0056914170272648335
       },
       {
         "id": "q73",
@@ -7318,14 +7080,13 @@
           "[Prawo spółdzielcze, art. 93a, § 5]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.7779476642608643,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005496583005879074
+        "seconds": 0.005584208003710955
       },
       {
         "id": "q74",
@@ -7347,14 +7108,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2a]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8838841319084167,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.006460750009864569
+        "seconds": 0.00647454202407971
       },
       {
         "id": "q75",
@@ -7376,14 +7136,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 7]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8794665336608887,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.0068912910064682364
+        "seconds": 0.007027500018011779
       },
       {
         "id": "q76",
@@ -7405,14 +7164,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 27(3)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8887054920196533,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.006506292033009231
+        "seconds": 0.006629791983868927
       },
       {
         "id": "q77",
@@ -7436,14 +7194,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 55]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8982566595077515,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0056870830012485385
+        "seconds": 0.005819582962431014
       },
       {
         "id": "q78",
@@ -7467,14 +7224,13 @@
           "[Prawo spółdzielcze, art. 93a, § 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9054802656173706,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00583429099060595
+        "seconds": 0.0060023750411346555
       },
       {
         "id": "q79",
@@ -7498,14 +7254,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 7(1)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8824605941772461,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005972416955046356
+        "seconds": 0.006073541007936001
       },
       {
         "id": "q80",
@@ -7529,14 +7284,13 @@
           "[Prawo spółdzielcze, art. 54, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.893302321434021,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005604167003184557
+        "seconds": 0.005653291998896748
       },
       {
         "id": "q81",
@@ -7560,14 +7314,13 @@
           "[Prawo spółdzielcze, art. 193, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.9086944460868835,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006013458012603223
+        "seconds": 0.006066708010621369
       },
       {
         "id": "q82",
@@ -7591,14 +7344,13 @@
           "[Prawo spółdzielcze, art. 42, § 9]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
-          "cosine": 0.9107056856155396,
+          "cosine": 0.9107056260108948,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00589020800543949
+        "seconds": 0.005840416997671127
       },
       {
         "id": "q83",
@@ -7622,14 +7374,13 @@
           "[Ustawa o własności lokali, art. 29, ust. 1e]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8613740801811218,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0056831249967217445
+        "seconds": 0.005723042006138712
       },
       {
         "id": "q84",
@@ -7653,14 +7404,13 @@
           "[Ustawa o własności lokali, art. 32, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.895561933517456,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005865457991603762
+        "seconds": 0.0059332079836167395
       },
       {
         "id": "q85",
@@ -7684,14 +7434,13 @@
           "[Prawo spółdzielcze, art. 42, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8680566549301147,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0058832079521380365
+        "seconds": 0.0059455420123413205
       },
       {
         "id": "q86",
@@ -7715,14 +7464,13 @@
           "[Prawo spółdzielcze, art. 59, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
-          "cosine": 0.8962301015853882,
+          "cosine": 0.896230161190033,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0058989160461351275
+        "seconds": 0.00587674998678267
       }
     ],
     "hybrid": [
@@ -7748,14 +7496,13 @@
           "[Ustawa o własności lokali, art. 32, ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.7671705346606466,
+          "bm25": 5.779603056385161,
           "cosine": 0.8465129733085632,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005902874981984496
+        "seconds": 0.0058687920100055635
       },
       {
         "id": "q04",
@@ -7779,14 +7526,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 16, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 16.750765838767087,
+          "bm25": 16.732805000644476,
           "cosine": 0.9303430318832397,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006338083010632545
+        "seconds": 0.00635749998036772
       },
       {
         "id": "q07",
@@ -7810,14 +7556,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 12, ust. 1(3)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.671224060957947,
+          "bm25": 6.688114300965106,
           "cosine": 0.8839882612228394,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00618012499762699
+        "seconds": 0.006220709008630365
       },
       {
         "id": "q10",
@@ -7835,20 +7580,19 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 5]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 4]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 12, ust. 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 16(1), ust. 2]",
-          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
-          "[Prawo spółdzielcze, art. 37, § 3]"
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.379596235882481,
+          "bm25": 6.381996441964672,
           "cosine": 0.853071928024292,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006289708020631224
+        "seconds": 0.006234416970983148
       },
       {
         "id": "q13",
@@ -7872,14 +7616,13 @@
           "[Prawo spółdzielcze, art. 188, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 32.49679767151507,
+          "bm25": 32.488229545668986,
           "cosine": 0.9154308438301086,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006116375036071986
+        "seconds": 0.006065250025130808
       },
       {
         "id": "q16",
@@ -7903,14 +7646,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(12), ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.114117497268946,
+          "bm25": 6.110396122269912,
           "cosine": 0.8749560117721558,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00735041598090902
+        "seconds": 0.007165541988797486
       },
       {
         "id": "q19",
@@ -7934,14 +7676,13 @@
           "[Ustawa o własności lokali, art. 2, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.666003173971658,
+          "bm25": 7.676158109595347,
           "cosine": 0.8766674399375916,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007173374993726611
+        "seconds": 0.0070534999831579626
       },
       {
         "id": "q22",
@@ -7965,14 +7706,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 1(5)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 20.073663009337057,
+          "bm25": 20.15656304447526,
           "cosine": 0.8945415616035461,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006118333956692368
+        "seconds": 0.006082625011913478
       },
       {
         "id": "q25",
@@ -7996,14 +7736,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(3)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.232801431935735,
+          "bm25": 10.175646980291644,
           "cosine": 0.8753625750541687,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00617958401562646
+        "seconds": 0.006480207957793027
       },
       {
         "id": "q28",
@@ -8027,14 +7766,13 @@
           "[Prawo spółdzielcze, art. 108, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.065342037362972,
+          "bm25": 6.055357447721765,
           "cosine": 0.8522899746894836,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00611583300633356
+        "seconds": 0.006782957992982119
       },
       {
         "id": "q31",
@@ -8058,14 +7796,13 @@
           "[Prawo spółdzielcze, art. 147, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 18.795004763615644,
+          "bm25": 18.77433238613307,
           "cosine": 0.8879704475402832,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007153583981562406
+        "seconds": 0.007344125013332814
       },
       {
         "id": "q34",
@@ -8089,14 +7826,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 16, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 13.169838098936046,
+          "bm25": 13.153942514477167,
           "cosine": 0.8588465452194214,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.00599604204762727
+        "seconds": 0.006021041015628725
       },
       {
         "id": "q37",
@@ -8120,14 +7856,13 @@
           "[Ustawa o własności lokali, art. 9, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 19.76134495497061,
+          "bm25": 19.73611484847342,
           "cosine": 0.9269205331802368,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006232457992155105
+        "seconds": 0.006215000001247972
       },
       {
         "id": "q40",
@@ -8151,14 +7886,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.78518429916997,
+          "bm25": 9.771061110192214,
           "cosine": 0.8684433102607727,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005917000002227724
+        "seconds": 0.006772416003514081
       },
       {
         "id": "q43",
@@ -8182,14 +7916,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(15), ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.098154959511257,
+          "bm25": 8.097465846908078,
           "cosine": 0.8789061903953552,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006343292014207691
+        "seconds": 0.006296499981544912
       },
       {
         "id": "q46",
@@ -8213,14 +7946,13 @@
           "[Ustawa o własności lokali, art. 21, ust. 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.378467070986826,
+          "bm25": 10.380565389341129,
           "cosine": 0.8737814426422119,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006277707987464964
+        "seconds": 0.006772249995265156
       },
       {
         "id": "q49",
@@ -8242,14 +7974,13 @@
           "[Prawo spółdzielcze, art. 201, § 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 15.699570373119862,
+          "bm25": 15.712106044713556,
           "cosine": 0.8327178955078125,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005902374978177249
+        "seconds": 0.0058377080131322145
       },
       {
         "id": "q53",
@@ -8271,14 +8002,13 @@
           "[Prawo spółdzielcze, art. 49, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.158598611747355,
+          "bm25": 12.145148721137042,
           "cosine": 0.9092966318130493,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006430624984204769
+        "seconds": 0.006395582982804626
       },
       {
         "id": "q57",
@@ -8300,14 +8030,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.318429004973291,
+          "bm25": 14.288065206445273,
           "cosine": 0.8701758980751038,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.006973500014282763
+        "seconds": 0.006705499952659011
       },
       {
         "id": "q58",
@@ -8329,14 +8058,13 @@
           "[Prawo spółdzielcze, art. 129]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.1035069134173145,
+          "bm25": 5.106441015769156,
           "cosine": 0.7770342230796814,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0058886659680865705
+        "seconds": 0.005990667035803199
       },
       {
         "id": "q61",
@@ -8358,14 +8086,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(7)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 4.674360288150975,
+          "bm25": 4.689865139304898,
           "cosine": 0.8091565370559692,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005612000008113682
+        "seconds": 0.0057163749588653445
       },
       {
         "id": "q62",
@@ -8381,20 +8108,19 @@
           "[Prawo spółdzielcze, art. 189, § 3]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 2]",
           "[Prawo spółdzielcze, art. 199]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 3]",
           "[Prawo spółdzielcze, art. 36, § 6]",
           "[Prawo spółdzielcze, art. 188, § 2]",
-          "[Prawo spółdzielcze, art. 266a]",
-          "[Prawo spółdzielcze, art. 36, § 5]"
+          "[Prawo spółdzielcze, art. 266a]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 16.25962025129152,
+          "bm25": 16.27526215972864,
           "cosine": 0.8488722443580627,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006158959004096687
+        "seconds": 0.006118834018707275
       },
       {
         "id": "q63",
@@ -8416,14 +8142,13 @@
           "[Prawo spółdzielcze, art. 189, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.277422629373175,
+          "bm25": 9.276526956275083,
           "cosine": 0.8488664627075195,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006355707999318838
+        "seconds": 0.005894624977372587
       },
       {
         "id": "q64",
@@ -8445,14 +8170,13 @@
           "[Prawo spółdzielcze, art. 91, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 2.002622503023433,
+          "bm25": 1.9778453723404863,
           "cosine": 0.8354158401489258,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.014343624992761761
+        "seconds": 0.006038750056177378
       },
       {
         "id": "q65",
@@ -8474,14 +8198,13 @@
           "[Ustawa o własności lokali, art. 2, ust. 3]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.01708396959402,
+          "bm25": 7.022913964217941,
           "cosine": 0.8238300681114197,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.007408332952763885
+        "seconds": 0.005727707990445197
       },
       {
         "id": "q66",
@@ -8503,14 +8226,13 @@
           "[Prawo spółdzielcze, art. 257b, ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.819838327780529,
+          "bm25": 5.829055388961841,
           "cosine": 0.8259735107421875,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006268583005294204
+        "seconds": 0.005951041996013373
       },
       {
         "id": "q67",
@@ -8532,14 +8254,13 @@
           "[Prawo spółdzielcze, art. 40, § 3]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.025121875524897,
+          "bm25": 7.029956289197653,
           "cosine": 0.8055790066719055,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0068584170076064765
+        "seconds": 0.005866874998901039
       },
       {
         "id": "q68",
@@ -8561,14 +8282,13 @@
           "[Prawo spółdzielcze, art. 125, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.8072527853150016,
+          "bm25": 6.8195962615470505,
           "cosine": 0.850549578666687,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0071457920130342245
+        "seconds": 0.005742209032177925
       },
       {
         "id": "q69",
@@ -8590,14 +8310,13 @@
           "[Ustawa o własności lokali, art. 16, ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.180891723191635,
+          "bm25": 5.198509419070521,
           "cosine": 0.816070020198822,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006603667046874762
+        "seconds": 0.006095500022638589
       },
       {
         "id": "q70",
@@ -8619,14 +8338,13 @@
           "[Prawo spółdzielcze, art. 67]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.565300355329422,
+          "bm25": 8.566184054698047,
           "cosine": 0.8164472579956055,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0061855000094510615
+        "seconds": 0.006095250020734966
       },
       {
         "id": "q71",
@@ -8648,14 +8366,13 @@
           "[Prawo spółdzielcze, art. 125, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.637125618339803,
+          "bm25": 7.644803298112786,
           "cosine": 0.8145943284034729,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0062886669766157866
+        "seconds": 0.005879375035874546
       },
       {
         "id": "q72",
@@ -8677,14 +8394,13 @@
           "[Ustawa o własności lokali, art. 22, ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.92330389900433,
+          "bm25": 6.929743362502027,
           "cosine": 0.7837796211242676,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0060877500218339264
+        "seconds": 0.005953874962870032
       },
       {
         "id": "q73",
@@ -8706,14 +8422,13 @@
           "[Prawo spółdzielcze, art. 93a, § 5]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.7779476642608643,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.005742707988247275
+        "seconds": 0.005756166006904095
       },
       {
         "id": "q74",
@@ -8735,14 +8450,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 5]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.214580210123588,
+          "bm25": 14.191408756477154,
           "cosine": 0.8818330764770508,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.006866834009997547
+        "seconds": 0.007255124975927174
       },
       {
         "id": "q75",
@@ -8764,14 +8478,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 13]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.772158070234014,
+          "bm25": 7.751399515569735,
           "cosine": 0.8794665336608887,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.007188917021267116
+        "seconds": 0.007763791014440358
       },
       {
         "id": "q76",
@@ -8793,14 +8506,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(12), ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.214580210123588,
+          "bm25": 14.191408756477154,
           "cosine": 0.8864493370056152,
           "cross_score": null
         },
         "inactive": true,
-        "seconds": 0.007009459019172937
+        "seconds": 0.007003375038038939
       },
       {
         "id": "q77",
@@ -8820,18 +8532,17 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 3]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 6(1), ust. 6]",
           "[Prawo spółdzielcze, art. 15, § 5]",
-          "[Prawo spółdzielcze, art. 90, § 1]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 6, ust. 2]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 3, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 13.575375450652873,
+          "bm25": 13.568936798209263,
           "cosine": 0.8792473673820496,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006199874973390251
+        "seconds": 0.006089208007324487
       },
       {
         "id": "q78",
@@ -8855,14 +8566,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 25.264601178931237,
+          "bm25": 25.235199747180122,
           "cosine": 0.9054802656173706,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006802916002925485
+        "seconds": 0.006219708011485636
       },
       {
         "id": "q79",
@@ -8886,14 +8596,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 7(1)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 13.419725821479679,
+          "bm25": 13.405019203197213,
           "cosine": 0.8824605941772461,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006692625000141561
+        "seconds": 0.006220625014975667
       },
       {
         "id": "q80",
@@ -8914,17 +8623,16 @@
           "[Prawo spółdzielcze, art. 39, § 3]",
           "[Ustawa o własności lokali, art. 27]",
           "[Prawo spółdzielcze, art. 15, § 1]",
-          "[Prawo spółdzielcze, art. 77, § 2]"
+          "[Prawo spółdzielcze, art. 37, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.872000085986436,
+          "bm25": 14.88933743071569,
           "cosine": 0.893302321434021,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006041291984729469
+        "seconds": 0.006095250020734966
       },
       {
         "id": "q81",
@@ -8948,14 +8656,13 @@
           "[Prawo spółdzielcze, art. 56, § 3]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 18.958584113060336,
+          "bm25": 18.948794926419517,
           "cosine": 0.9086944460868835,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0065265000448562205
+        "seconds": 0.006421625032089651
       },
       {
         "id": "q82",
@@ -8979,14 +8686,13 @@
           "[Prawo spółdzielcze, art. 50, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.476621504185257,
-          "cosine": 0.9107056856155396,
+          "bm25": 8.47872361429667,
+          "cosine": 0.9107056260108948,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006171374989207834
+        "seconds": 0.0062021660269238055
       },
       {
         "id": "q83",
@@ -9010,14 +8716,13 @@
           "[Ustawa o własności lokali, art. 30, ust. 1a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.063662338324406,
+          "bm25": 9.056376157897098,
           "cosine": 0.8507398366928101,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0060258329613134265
+        "seconds": 0.00615899998228997
       },
       {
         "id": "q84",
@@ -9041,14 +8746,13 @@
           "[Prawo spółdzielcze, art. 42, § 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.657909208405004,
+          "bm25": 12.6695908789851,
           "cosine": 0.895561933517456,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006153708032798022
+        "seconds": 0.00617583398707211
       },
       {
         "id": "q85",
@@ -9072,14 +8776,13 @@
           "[Prawo spółdzielcze, art. 198, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.726133085671492,
+          "bm25": 10.714849932649287,
           "cosine": 0.8680566549301147,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.006144749990198761
+        "seconds": 0.006131457979790866
       },
       {
         "id": "q86",
@@ -9103,14 +8806,13 @@
           "[Ustawa o własności lokali, art. 28]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.91421416757545,
-          "cosine": 0.8962301015853882,
+          "bm25": 7.901719819380471,
+          "cosine": 0.896230161190033,
           "cross_score": null
         },
         "inactive": false,
-        "seconds": 0.0062770830118097365
+        "seconds": 0.006325500027742237
       }
     ],
     "hybrid+rerank": [
@@ -9136,14 +8838,13 @@
           "[Ustawa o własności lokali, art. 21, ust. 3]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.312800378703399,
+          "bm25": 5.324249233446457,
           "cosine": 0.8434327840805054,
           "cross_score": -1.9196219444274902
         },
         "inactive": false,
-        "seconds": 0.3866387080051936
+        "seconds": 0.38315712503390387
       },
       {
         "id": "q04",
@@ -9167,14 +8868,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 16.750765838767087,
+          "bm25": 16.732805000644476,
           "cosine": 0.9303430318832397,
           "cross_score": 8.516160011291504
         },
         "inactive": false,
-        "seconds": 0.24110358400503173
+        "seconds": 0.2203322909772396
       },
       {
         "id": "q07",
@@ -9198,14 +8898,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
           "bm25": null,
           "cosine": 0.8839882612228394,
           "cross_score": 1.6462695598602295
         },
         "inactive": false,
-        "seconds": 0.3820968340151012
+        "seconds": 0.3788584580179304
       },
       {
         "id": "q10",
@@ -9222,21 +8921,20 @@
           "[Ustawa o własności lokali, art. 32, ust. 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 4]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 5]",
-          "[Ustawa o własności lokali, art. 32, ust. 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 9, ust. 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 10, ust. 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 12, ust. 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 53, ust. 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 1(2)]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.379596235882481,
+          "bm25": 6.381996441964672,
           "cosine": 0.853071928024292,
           "cross_score": 1.5351688861846924
         },
         "inactive": false,
-        "seconds": 0.246029166970402
+        "seconds": 0.26963966694893315
       },
       {
         "id": "q13",
@@ -9260,14 +8958,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 32.49679767151507,
+          "bm25": 32.488229545668986,
           "cosine": 0.9154308438301086,
           "cross_score": 8.293213844299316
         },
         "inactive": false,
-        "seconds": 0.1930715839844197
+        "seconds": 0.19202645804034546
       },
       {
         "id": "q16",
@@ -9291,14 +8988,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 9(2), ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.092218024031094,
-          "cosine": 0.8764361143112183,
+          "bm25": 5.100728452156885,
+          "cosine": 0.8764359951019287,
           "cross_score": -0.6957322955131531
         },
         "inactive": false,
-        "seconds": 0.2571140420041047
+        "seconds": 0.2571013750275597
       },
       {
         "id": "q19",
@@ -9322,14 +9018,13 @@
           "[Prawo spółdzielcze, art. 96]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.666003173971658,
+          "bm25": 7.676158109595347,
           "cosine": 0.8879674077033997,
           "cross_score": 0.6115968823432922
         },
         "inactive": false,
-        "seconds": 0.18339066597400233
+        "seconds": 0.17151820799335837
       },
       {
         "id": "q22",
@@ -9353,14 +9048,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 9]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 20.073663009337057,
+          "bm25": 20.15656304447526,
           "cosine": 0.8945415616035461,
           "cross_score": 9.773009300231934
         },
         "inactive": false,
-        "seconds": 0.2560030000167899
+        "seconds": 0.26030966703547165
       },
       {
         "id": "q25",
@@ -9384,14 +9078,13 @@
           "[Prawo spółdzielcze, art. 18, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.232801431935735,
+          "bm25": 10.175646980291644,
           "cosine": 0.8753625750541687,
           "cross_score": 0.2828900218009949
         },
         "inactive": false,
-        "seconds": 0.3120436670142226
+        "seconds": 0.3051230839919299
       },
       {
         "id": "q28",
@@ -9415,14 +9108,13 @@
           "[Prawo spółdzielcze, art. 17, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 0.48553697502419113,
+          "bm25": 0.44877993869652366,
           "cosine": 0.8511917591094971,
           "cross_score": -1.0661752223968506
         },
         "inactive": false,
-        "seconds": 0.22049987502396107
+        "seconds": 0.20818933297414333
       },
       {
         "id": "q31",
@@ -9446,14 +9138,13 @@
           "[Prawo spółdzielcze, art. 42, § 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 18.795004763615644,
+          "bm25": 18.77433238613307,
           "cosine": 0.8879704475402832,
           "cross_score": 7.414748668670654
         },
         "inactive": false,
-        "seconds": 0.3086753750103526
+        "seconds": 0.2900982080027461
       },
       {
         "id": "q34",
@@ -9477,14 +9168,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 24(1), ust. 6]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 13.169838098936046,
+          "bm25": 13.153942514477167,
           "cosine": 0.8588465452194214,
           "cross_score": 1.0827527046203613
         },
         "inactive": false,
-        "seconds": 0.28071433398872614
+        "seconds": 0.2738472089986317
       },
       {
         "id": "q37",
@@ -9508,14 +9198,13 @@
           "[Ustawa o własności lokali, art. 10]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 19.76134495497061,
+          "bm25": 19.73611484847342,
           "cosine": 0.9269205331802368,
           "cross_score": 10.502630233764648
         },
         "inactive": false,
-        "seconds": 0.1975771249854006
+        "seconds": 0.19683529098983854
       },
       {
         "id": "q40",
@@ -9539,14 +9228,13 @@
           "[Ustawa o własności lokali, art. 25, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.78518429916997,
+          "bm25": 9.771061110192214,
           "cosine": 0.8684433102607727,
           "cross_score": 3.6627283096313477
         },
         "inactive": false,
-        "seconds": 0.15245291701285169
+        "seconds": 0.14219949999824166
       },
       {
         "id": "q43",
@@ -9570,14 +9258,13 @@
           "[Ustawa o własności lokali, art. 26, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.098154959511257,
+          "bm25": 8.097465846908078,
           "cosine": 0.8789061903953552,
           "cross_score": 3.012038469314575
         },
         "inactive": false,
-        "seconds": 0.22508720896439627
+        "seconds": 0.21420791698619723
       },
       {
         "id": "q46",
@@ -9601,14 +9288,13 @@
           "[Prawo spółdzielcze, art. 55, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.708362617167788,
+          "bm25": 9.696930186028565,
           "cosine": 0.9101908206939697,
           "cross_score": 6.023290157318115
         },
         "inactive": false,
-        "seconds": 0.20066304103238508
+        "seconds": 0.2122518329997547
       },
       {
         "id": "q49",
@@ -9630,14 +9316,13 @@
           "[Prawo spółdzielcze, art. 199]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.1054463642866255,
+          "bm25": 6.093824974222341,
           "cosine": 0.833303689956665,
           "cross_score": -2.1189520359039307
         },
         "inactive": false,
-        "seconds": 0.24253391701495275
+        "seconds": 0.2240835830452852
       },
       {
         "id": "q53",
@@ -9659,14 +9344,13 @@
           "[Prawo spółdzielcze, art. 93, § 1a]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.158598611747355,
+          "bm25": 12.145148721137042,
           "cosine": 0.9092966318130493,
           "cross_score": 2.9889183044433594
         },
         "inactive": false,
-        "seconds": 0.26957750000292435
+        "seconds": 0.2237124169478193
       },
       {
         "id": "q57",
@@ -9688,14 +9372,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(4)]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.318429004973291,
+          "bm25": 14.288065206445273,
           "cosine": 0.8698995113372803,
           "cross_score": 0.5536426305770874
         },
         "inactive": true,
-        "seconds": 0.17176599998492748
+        "seconds": 0.17242149997036904
       },
       {
         "id": "q58",
@@ -9717,14 +9400,13 @@
           "[Prawo spółdzielcze, art. 188, § 2]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.7770342230796814,
           "cross_score": -2.2845618724823
         },
         "inactive": false,
-        "seconds": 0.11669020901899785
+        "seconds": 0.1131081249914132
       },
       {
         "id": "q61",
@@ -9738,22 +9420,21 @@
           "[Prawo spółdzielcze, art. 257a, ust. 1]",
           "[Prawo spółdzielcze, art. 257b, ust. 4]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(4)]",
+          "[Prawo spółdzielcze, art. 257b, ust. 6]",
           "[Prawo spółdzielcze, art. 257b, ust. 2]",
           "[Prawo spółdzielcze, art. 82]",
-          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 3]",
           "[Prawo spółdzielcze, art. 126, § 1]",
           "[Prawo spółdzielcze, art. 125, § 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 11, ust. 2(7)]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.8091565370559692,
           "cross_score": -3.037442445755005
         },
         "inactive": false,
-        "seconds": 0.3153366250335239
+        "seconds": 0.32337333395844325
       },
       {
         "id": "q62",
@@ -9769,20 +9450,19 @@
           "[Prawo spółdzielcze, art. 197, § 1]",
           "[Prawo spółdzielcze, art. 160]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 3]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 3]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 2]",
           "[Prawo spółdzielcze, art. 188, § 2]",
-          "[Prawo spółdzielcze, art. 189, § 3]",
-          "[Ustawa o spółdzielniach mieszkaniowych, art. 8(2), ust. 4]"
+          "[Prawo spółdzielcze, art. 189, § 3]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 16.25962025129152,
+          "bm25": 16.27526215972864,
           "cosine": 0.8488722443580627,
           "cross_score": -2.0718672275543213
         },
         "inactive": false,
-        "seconds": 0.1665045419940725
+        "seconds": 0.1600120000075549
       },
       {
         "id": "q63",
@@ -9804,14 +9484,13 @@
           "[Prawo spółdzielcze, art. 200, § 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.07628147780051,
+          "bm25": 8.091522767178636,
           "cosine": 0.8510571718215942,
           "cross_score": 1.6867225170135498
         },
         "inactive": false,
-        "seconds": 0.1941404590033926
+        "seconds": 0.19110066699795425
       },
       {
         "id": "q64",
@@ -9833,14 +9512,13 @@
           "[Prawo spółdzielcze, art. 267d, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 1.6042215261213562,
+          "bm25": 1.5857479524184281,
           "cosine": 0.8248588442802429,
           "cross_score": -4.820450305938721
         },
         "inactive": false,
-        "seconds": 0.12422208295902237
+        "seconds": 0.13953508296981454
       },
       {
         "id": "q65",
@@ -9862,14 +9540,13 @@
           "[Prawo spółdzielcze, art. 17, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 2.5299606658713785,
+          "bm25": 2.541677578624298,
           "cosine": 0.8238300681114197,
           "cross_score": -2.2463138103485107
         },
         "inactive": false,
-        "seconds": 0.3404401249717921
+        "seconds": 0.3372571659856476
       },
       {
         "id": "q66",
@@ -9891,14 +9568,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 52]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.819838327780529,
+          "bm25": 5.829055388961841,
           "cosine": 0.8259545564651489,
           "cross_score": -2.124724864959717
         },
         "inactive": false,
-        "seconds": 0.4011600409867242
+        "seconds": 0.387444082996808
       },
       {
         "id": "q67",
@@ -9920,14 +9596,13 @@
           "[Prawo spółdzielcze, art. 17, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.433867617178382,
+          "bm25": 6.439612043248806,
           "cosine": 0.8178320527076721,
           "cross_score": -3.4574697017669678
         },
         "inactive": false,
-        "seconds": 0.18207970901858062
+        "seconds": 0.1837287499802187
       },
       {
         "id": "q68",
@@ -9949,14 +9624,13 @@
           "[Prawo spółdzielcze, art. 75]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.8072527853150016,
+          "bm25": 6.8195962615470505,
           "cosine": 0.8468130826950073,
           "cross_score": -1.5498994588851929
         },
         "inactive": false,
-        "seconds": 0.41610829101409763
+        "seconds": 0.4081756669911556
       },
       {
         "id": "q69",
@@ -9978,14 +9652,13 @@
           "[Ustawa o własności lokali, art. 16, ust. 1]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 5.180891723191635,
+          "bm25": 5.198509419070521,
           "cosine": 0.816070020198822,
           "cross_score": -3.846367835998535
         },
         "inactive": false,
-        "seconds": 0.15566112502710894
+        "seconds": 0.15843520796624944
       },
       {
         "id": "q70",
@@ -10007,14 +9680,13 @@
           "[Ustawa o własności lokali, art. 7, ust. 1]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.8164472579956055,
           "cross_score": -2.1165478229522705
         },
         "inactive": false,
-        "seconds": 0.22839620901504532
+        "seconds": 0.21035725000547245
       },
       {
         "id": "q71",
@@ -10025,9 +9697,9 @@
         "note": "Family law outside the bundled acts.",
         "ranked": [
           "[Prawo spółdzielcze, art. 125, § 2]",
+          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 1(2)]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 26, ust. 4]",
           "[Prawo spółdzielcze, art. 257b, ust. 4]",
-          "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 3]",
           "[Ustawa o własności lokali, art. 3, ust. 6]",
           "[Prawo spółdzielcze, art. 125, § 1]",
           "[Ustawa o spółdzielniach mieszkaniowych, art. 42, ust. 3]",
@@ -10036,14 +9708,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 4]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 4.333935226693858,
+          "bm25": 4.339214038726201,
           "cosine": 0.8145943284034729,
           "cross_score": -3.993255376815796
         },
         "inactive": false,
-        "seconds": 0.3223346669692546
+        "seconds": 0.32173379202140495
       },
       {
         "id": "q72",
@@ -10065,14 +9736,13 @@
           "[Prawo spółdzielcze, art. 108a, § 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 6.254586710227766,
+          "bm25": 6.264835856191399,
           "cosine": 0.7823694944381714,
           "cross_score": -4.440781116485596
         },
         "inactive": false,
-        "seconds": 0.33430358400801197
+        "seconds": 0.32889404200250283
       },
       {
         "id": "q73",
@@ -10094,14 +9764,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 2]"
         ],
         "refused": true,
-        "old_refused": true,
         "scores": {
           "bm25": null,
           "cosine": 0.7689608335494995,
           "cross_score": -6.322027206420898
         },
         "inactive": false,
-        "seconds": 0.2609343330259435
+        "seconds": 0.25522816699231043
       },
       {
         "id": "q74",
@@ -10123,14 +9792,13 @@
           "[Prawo spółdzielcze, art. 125, § 5b]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.273433313680123,
+          "bm25": 8.25665993629654,
           "cosine": 0.8838841319084167,
           "cross_score": -0.4228271245956421
         },
         "inactive": true,
-        "seconds": 0.2937840420054272
+        "seconds": 0.2723874159855768
       },
       {
         "id": "q75",
@@ -10152,14 +9820,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 17(1), ust. 6]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.269713011818116,
+          "bm25": 7.2541846057685495,
           "cosine": 0.8785927295684814,
           "cross_score": 2.0157930850982666
         },
         "inactive": true,
-        "seconds": 0.30976008402649313
+        "seconds": 0.31536204199073836
       },
       {
         "id": "q76",
@@ -10181,14 +9848,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 2]"
         ],
         "refused": true,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.273433313680123,
+          "bm25": 8.25665993629654,
           "cosine": 0.8887054920196533,
           "cross_score": 4.819768905639648
         },
         "inactive": true,
-        "seconds": 0.22797541704494506
+        "seconds": 0.21840795903699473
       },
       {
         "id": "q77",
@@ -10212,14 +9878,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 8(3), ust. 11]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.360582532050945,
+          "bm25": 10.373975609048548,
           "cosine": 0.8982566595077515,
           "cross_score": 5.161160945892334
         },
         "inactive": false,
-        "seconds": 0.23191933304769918
+        "seconds": 0.2337482090224512
       },
       {
         "id": "q78",
@@ -10243,14 +9908,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 48, ust. 4]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 25.264601178931237,
+          "bm25": 25.235199747180122,
           "cosine": 0.9054802656173706,
           "cross_score": 9.902630805969238
         },
         "inactive": false,
-        "seconds": 0.3880265419720672
+        "seconds": 0.3900977079756558
       },
       {
         "id": "q79",
@@ -10274,14 +9938,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 15, ust. 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 11.752558801661815,
+          "bm25": 11.730598668542237,
           "cosine": 0.8824605941772461,
           "cross_score": 3.535144567489624
         },
         "inactive": false,
-        "seconds": 0.24822337500518188
+        "seconds": 0.23233479098416865
       },
       {
         "id": "q80",
@@ -10305,14 +9968,13 @@
           "[Prawo spółdzielcze, art. 37, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 14.872000085986436,
+          "bm25": 14.88933743071569,
           "cosine": 0.8900234699249268,
           "cross_score": -0.41136449575424194
         },
         "inactive": false,
-        "seconds": 0.15209387498907745
+        "seconds": 0.1442469999892637
       },
       {
         "id": "q81",
@@ -10336,14 +9998,13 @@
           "[Prawo spółdzielcze, art. 24, § 2]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 18.958584113060336,
+          "bm25": 18.948794926419517,
           "cosine": 0.9086944460868835,
           "cross_score": 6.830664157867432
         },
         "inactive": false,
-        "seconds": 0.15785883297212422
+        "seconds": 0.155666625010781
       },
       {
         "id": "q82",
@@ -10367,14 +10028,13 @@
           "[Prawo spółdzielcze, art. 126, § 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 8.476621504185257,
-          "cosine": 0.9107056856155396,
+          "bm25": 8.47872361429667,
+          "cosine": 0.9107056260108948,
           "cross_score": 8.598677635192871
         },
         "inactive": false,
-        "seconds": 0.31967524997889996
+        "seconds": 0.3072416669456288
       },
       {
         "id": "q83",
@@ -10398,14 +10058,13 @@
           "[Ustawa o własności lokali, art. 24]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 9.063662338324406,
+          "bm25": 9.056376157897098,
           "cosine": 0.8507398366928101,
           "cross_score": -0.8989219665527344
         },
         "inactive": false,
-        "seconds": 0.13896804203977808
+        "seconds": 0.15488841698970646
       },
       {
         "id": "q84",
@@ -10429,14 +10088,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 12.657909208405004,
+          "bm25": 12.6695908789851,
           "cosine": 0.895561933517456,
           "cross_score": 4.921683311462402
         },
         "inactive": false,
-        "seconds": 0.15644320897990838
+        "seconds": 0.15695229201810434
       },
       {
         "id": "q85",
@@ -10460,14 +10118,13 @@
           "[Ustawa o spółdzielniach mieszkaniowych, art. 43, ust. 5]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 10.726133085671492,
+          "bm25": 10.714849932649287,
           "cosine": 0.8680566549301147,
           "cross_score": 2.1015589237213135
         },
         "inactive": false,
-        "seconds": 0.16201120900223032
+        "seconds": 0.1580057920073159
       },
       {
         "id": "q86",
@@ -10491,14 +10148,13 @@
           "[Ustawa o własności lokali, art. 21, ust. 1]"
         ],
         "refused": false,
-        "old_refused": false,
         "scores": {
-          "bm25": 7.91421416757545,
-          "cosine": 0.8962301015853882,
+          "bm25": 7.901719819380471,
+          "cosine": 0.896230161190033,
           "cross_score": 1.490735411643982
         },
         "inactive": false,
-        "seconds": 0.15726404101587832
+        "seconds": 0.15501345798838884
       }
     ]
   },
@@ -10511,7 +10167,7 @@
       "mrr_at_10": 0.483974358974359,
       "correct_refusal": 0.45,
       "false_refusal": 0,
-      "seconds_per_question": 0.000500058044132817
+      "seconds_per_question": 0.00037289221528107703
     },
     "dense": {
       "questions": 46,
@@ -10521,7 +10177,7 @@
       "mrr_at_10": 0.7628205128205128,
       "correct_refusal": 0.95,
       "false_refusal": 0.038461538461538464,
-      "seconds_per_question": 0.006581786191141557
+      "seconds_per_question": 0.0066454963918026215
     },
     "hybrid": {
       "questions": 46,
@@ -10531,7 +10187,7 @@
       "mrr_at_10": 0.6840659340659341,
       "correct_refusal": 0.95,
       "false_refusal": 0.038461538461538464,
-      "seconds_per_question": 0.006566105087783754
+      "seconds_per_question": 0.006294816089591578
     },
     "hybrid+rerank": {
       "questions": 46,
@@ -10541,7 +10197,7 @@
       "mrr_at_10": 0.8205128205128205,
       "correct_refusal": 0.9,
       "false_refusal": 0.038461538461538464,
-      "seconds_per_question": 0.2441163869377266
+      "seconds_per_question": 0.23931847464763964
     }
   }
 }

@@ -131,3 +131,29 @@ def test_calibration_respects_false_refusal_limit():
     rule = fit(rows, "bm25")
     assert sum(not passes(r["scores"], rule) for r in rows[:10]) == 1
     assert all(not passes(r["scores"], rule) for r in rows[10:])
+
+
+def test_inactive_footnote_markers():
+    text = """Art. 1. (uchylony)5)
+Art. 2. 1. (utracił moc)8)
+2. (pominięty) 9).
+3. Obowiązuje (uchylony)5) tylko w części.
+Art. 3. (utracił moc)17) 17) Z dniem wskazanym w przypisie.
+Art. 4. (uchylony)5) Tekst, który nie jest przypisem.
+"""
+    fragments = parse_act(text, "Act")
+    assert [f.repealed for f in fragments] == [True, True, True, False, True, False]
+
+
+def test_inactive_corpus_footnotes():
+    corrected = {("9(2)", "2"), ("9(2)", "3"), ("12", "1(1)"), ("17(2)", "2"),
+                 ("27(2)", None), ("35", "2(1)"), ("35", "4(1)"), ("44", "1"),
+                 ("44", "2"), ("48", "3")}
+    counts = {"housing.txt": 48, "cooperative.txt": 80, "ownership.txt": 5}
+    for entry in json.loads((CORPUS / "manifest.json").read_text()):
+        fragments = parse_act((CORPUS / entry["file"]).read_text(), entry["title"])
+        inactive = {(f.article, f.paragraph) for f in fragments if f.repealed}
+        assert sum(f.repealed for f in fragments) == counts[entry["file"]]
+        assert all(f.repealed for f in fragments if re.match(r"^\((?:uchylon|pominięt|utracił)", f.text, re.I))
+        if entry["file"] == "housing.txt":
+            assert corrected <= inactive

@@ -14,7 +14,7 @@ setup:
 	$(PY) -m cited_rag.rerank
 
 demo:
-	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.cli demo
+	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.cli demo --rerank
 
 index:
 	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.cli index
@@ -38,3 +38,7 @@ faithfulness:
 
 judge-check:
 	$(PY) -m cited_rag.faithfulness --judge-check
+
+.PHONY: faithfulness-estimate
+faithfulness-estimate:
+	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.estimate

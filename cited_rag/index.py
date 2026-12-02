@@ -11,6 +11,8 @@ from .config import CORPUS, DB_PATH
 from .embeddings import E5
 from .ingest import parse_act
 
+INDEX_VERSION = "4"  # invalidate indexes built before footnote-aware parsing
+
 SCHEMA = """
 CREATE TABLE fragments (
     id INTEGER PRIMARY KEY,
@@ -67,7 +69,7 @@ def build_index(path=DB_PATH, corpus=CORPUS, embedder=None):
                     conn.execute("INSERT INTO lexical(rowid,text) VALUES (?,?)", (fid, f.text))
             conn.executemany("INSERT INTO metadata VALUES (?,?)",
                              [("model", embedder.model_name), ("corpus", fingerprint(corpus)),
-                              ("schema", "3")])
+                              ("schema", INDEX_VERSION)])
         conn.close()
         temporary.replace(path)
     finally:
@@ -83,6 +85,6 @@ def ensure_index(path=DB_PATH, corpus=CORPUS, embedder=None):
         with connect(path) as conn:
             meta = dict(conn.execute("SELECT key,value FROM metadata"))
         conn.close()
-        if meta == {"model": embedder.model_name, "corpus": fingerprint(corpus), "schema": "3"}:
+        if meta == {"model": embedder.model_name, "corpus": fingerprint(corpus), "schema": INDEX_VERSION}:
             return
     build_index(path, corpus, embedder)

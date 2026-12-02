@@ -1,16 +1,17 @@
 """Build an index, ask one question, or run a no-key demo."""
 import argparse
+import json
 from time import perf_counter
 from .trace import hit_record, write_trace, show_trace
 from .answer import answer
-from .config import DB_PATH
+from .config import DB_PATH, ROOT
 from .embeddings import E5
 from .index import build_index, connect, ensure_index
 from .retrieve import search
 from .rerank import CrossEncoderReranker
 
 DEMO_QUESTIONS = [
-    "Celem spółdzielni mieszkaniowej jest zaspokajanie jakich potrzeb?",
+    "Po co w ogóle istnieje spółdzielnia mieszkaniowa?",
     "Co powinien określać statut spółdzielni, w tym oznaczenie nazwy i siedziby?",
     "Kiedy i w jakiej formie zarząd zawiadamia każdego właściciela lokalu o terminie zebrania?",
     "Jaka jest temperatura fotosfery Słońca?",
@@ -43,22 +44,39 @@ def run_question(conn, question, mode, embedder, retrieval_only=False, reranker=
                   "hits": [hit_record(h, i) for i, h in enumerate(hits, 1)],
                   "decision": ("supported" if result.supported else "refusal") if result else "error",
                   "reason": result.reason if result else "execution_error",
-                  "decision_citations": [h.citation() for h in result.hits] if result else [],
+                  "decision_citations": [{"citation": h.citation(), "source_url": h.source_url()}
+                                         for h in result.hits] if result else [],
                   "seconds": timings, "usage": usage,
                   "cost_usd": (sum(u["cost_usd"] for u in usage) if all(u is not None for u in usage)
                                and result is not None else None)}
         identifier = write_trace(record, trace_dir)
-        print(f"Trace: {identifier}")
-    print(f"\nQ: {question}\n{result.text}")
+        if result is None:
+            print(f"\nQ: {question}\nTrace: {identifier}")
+    text = result.text
+    # Generated claims and inactive-refusal messages can contain citations.
+    for citation, url in {h.citation(): h.source_url() for h in result.hits}.items():
+        if url:
+            text = text.replace(citation, f"{citation} ({url})")
+    print(f"\nQ: {question}\n{text}")
     if result.supported:
         for hit in result.hits[:3]:
-            print(f"  {hit.citation()}\n  {hit.text[:220]}{'…' if len(hit.text) > 220 else ''}")
+            print(f"  {hit.citation()} {hit.source_url() or ''}\n  {hit.text[:220]}{'…' if len(hit.text) > 220 else ''}")
             print(f"  score={hit.score:.4f}; bm25={hit.bm25}; cosine={hit.cosine}")
+    print(f"Trace: {identifier}")
     return result
 
 
 def demo(conn, embedder, mode="hybrid", reranker=None):
     return [run_question(conn, q, mode, embedder, retrieval_only=True, reranker=reranker) for q in DEMO_QUESTIONS]
+
+
+def print_benchmark(variant):
+    data = json.loads((ROOT / "results/ablation.json").read_text())
+    m = data["metrics"][variant]
+    n, r = m["in_scope"], m["refusal_cases"]
+    print(f"Test benchmark ({variant}, make eval): Hit@5 {round(m['hit_at_5'] * n)}/{n}; "
+          f"MRR@10 {m['mrr_at_10']:.4f}; correct refusals {round(m['correct_refusal'] * r)}/{r}; "
+          f"false refusals {round(m['false_refusal'] * n)}/{n}")
 
 
 def main():
@@ -100,6 +118,7 @@ def main():
     with connect(DB_PATH) as conn:
         if args.command == "demo":
             demo(conn, embedder, args.mode, reranker)
+            print_benchmark("hybrid+rerank" if reranker else args.mode)
         else:
             run_question(conn, args.question, args.mode, embedder, args.retrieval_only, reranker)
 

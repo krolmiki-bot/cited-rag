@@ -18,9 +18,9 @@ RERANK_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 RERANK_REVISION = "1427fd652930e4ba29e8149678df786c240d8825"
 RERANK_CANDIDATES = 20
 
-# Stage B2: fitted on dev only; see evals/calibration.md.
+# Fitted on dev only; see evals/calibration.md.
 REFUSAL_GATES = {
-    "bm25": {"operator": "and", "thresholds": {"bm25": 5.76717}},
+    "bm25": {"operator": "and", "thresholds": {"bm25": 5.779603}},
     "dense": {"operator": "and", "thresholds": {"cosine": 0.852289}},
     # The permissive BM25 cutoff requires lexical evidence to exist, rather
     # than imposing an additional magnitude constraint.
