@@ -38,3 +38,11 @@ misses and wrong evidence decisions for the strongest ranking variant to
 Dev results are calibration results, not independent validation. Do not tune on test.
 
 For the optional generation and judge evaluation, see [faithfulness](faithfulness.md).
+
+## Independent routing set
+
+`routing_independent.jsonl` (60 questions: 30 in scope, 30 out of scope) was written
+by a separate AI agent that saw neither `config/routing.json` nor the other question
+sets. Its SHA-256 was committed in `routing_independent.sha256` before the set was
+added and measured once with `make route-check`; the routing rules were not changed
+afterwards. Results: `results/routing_independent.json`.

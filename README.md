@@ -142,15 +142,18 @@ retrieval metrics above (`make eval` gives the same Hit@5, MRR@10 and refusal co
   routing set and the rules were written by the same author, there is no held-out
   routing test split, and the 24/24 is a fit to dev, not a generalisation estimate.
   A separate frozen routing set ([`evals/routing_independent.jsonl`](evals/routing_independent.jsonl),
-  60 questions, written by an author other than the rules' author; SHA-256 committed
-  in `evals/routing_independent.sha256` before the single measurement) gives:
+  60 questions, written by a separate AI agent that saw neither the routing rules
+  nor the other question sets; SHA-256 committed in `evals/routing_independent.sha256`
+  before the single measurement) gives:
   ```text
   routing independent out_of_scope refused before retrieval: 7/30
   routing independent in_scope wrongly refused: 0/30
   ```
-  So routing never blocked an in-scope question here, but stopped only 7 of 30
-  out-of-scope ones; the other 23 go on to the evidence gate. The rules were not
-  changed after this measurement. Per-question ids: `results/routing_independent.json`.
+  Routing is a deliberately conservative first filter: it wrongly refused 0 of 30
+  in-scope questions and stopped 7 of 30 out-of-scope ones before retrieval; the
+  other 23 go on to the evidence gate. Small sample: Wilson 95% intervals are
+  11.8%–40.9% (7/30) and 0.0%–11.4% (0/30), same one-liner as above with `(7,30),(0,30)`.
+  The rules were not changed after this measurement. Per-question ids: `results/routing_independent.json`.
   Routing is deliberately conservative: it misses out-of-scope questions that
   mention a covered subject (for example tax on a premises), which the evidence
   gate then handles. 14 of 17 out-of-scope questions in `evals/cases.jsonl` are
@@ -177,7 +180,7 @@ retrieval metrics above (`make eval` gives the same Hit@5, MRR@10 and refusal co
 
 Apple Silicon laptop, CPU, Python 3.11; measured 2026-12-02.
 Index: 946 fragments, 813 searchable and 133 inactive (`make index`).
-Tests: 61 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
+Tests: 66 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
 
 | Variant | Hit@5 | MRR@10 |
 |---|---:|---:|
@@ -193,7 +196,7 @@ Tests: 61 passed (`make test`). Test split: 32 in-scope questions and 8 expected
 | hybrid | 5/8 | 4/32 |
 | hybrid+rerank | 5/8 | 1/32 |
 
-`make eval` reproduces both tables (about 25 s on this laptop); rankings and decisions
+`make eval` reproduces both tables (about 25 s on this laptop, under a minute on a slower desktop CPU); rankings and decisions
 repeat across runs. Full [dev and per-kind results](results/ablation.md),
 [failures](results/failures.md) and [methodology](evals/README.md).
 Hybrid+rerank improved ranking, but none of the modes refused false premises.
@@ -224,15 +227,11 @@ See [architecture](docs/architecture.md) and [design decisions](docs/decisions.m
 ## Limits
 
 - Routing is rule-based and tuned on a small same-author set; see stage D above.
-  It is a narrow, word-based first filter (7/30 out-of-scope refused on the
-  independent set, `make route-check`); the evidence gate is the second line.
-  An independent manual check (not reproducible by a make target; the checker
-  wrote its own unusual questions) found that routing caught 9 of 20 out-of-scope
-  questions and wrongly routed away 1 of 20 in-scope questions ("Czy urlop
-  zarządcy bloku…" went to labour law). The 11 out-of-scope questions that passed
-  routing (for example a vehicle registration document, a limited-liability
-  company, a mortgage, drink-driving, the capital of France) were refused by the
-  evidence gate in the cases checked. The rules were not changed to fit these questions.
+  It is a narrow, word-based first filter (7/30 out-of-scope refused, 0/30 in-scope
+  wrongly refused on the independent set, `make route-check`); the evidence gate is
+  the second line. An earlier manual spot check (not reproducible) also found one
+  in-scope question routed away ("Czy urlop zarządcy bloku…" went to labour law);
+  the rules were not changed to fit it.
 - Refusal rates differ between dev and test (18/20 vs 5/8) because thresholds are
   fitted on dev and the kinds of refusal differ; false premises are the weak spot
   (0/3 on test); see Results.
@@ -256,7 +255,8 @@ See [architecture](docs/architecture.md) and [design decisions](docs/decisions.m
   acceptance criteria and limits, accepted each build stage.
 - **AI agents (coding agents):** wrote the code, tests, the question set and
   labels, and the documentation; separate agent reviews checked each stage; a
-  label-checking agent reviewed the labels ([label review](results/label-review.md)).
+  label-checking agent reviewed the labels ([label review](results/label-review.md));
+  another agent, without access to the rules, wrote the independent routing set.
 - **Checked by:** unit tests, stage gates, the frozen test-set hash and
   reproducible results. No person reviewed the code line by line; the question
   set and labels were written by a model (see Limits).
