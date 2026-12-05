@@ -2,6 +2,7 @@
 import os
 from dataclasses import dataclass
 
+from .config import COST_LIMITS
 from .llm import model_name, request_json
 from .retrieve import Hit
 from .gate import accepts, inactive_reference
@@ -23,6 +24,8 @@ class Answer:
     hits: list[Hit]
     claims: tuple = ()
     reason: str = "unknown"
+    estimate_usd: float | None = None
+    max_usd: float | None = None
 
 
 def answer_payload(question, hits):
@@ -34,15 +37,31 @@ def generate(question, hits, client=None, usage_log=None):
     return request_json(SYSTEM_PROMPT, answer_payload(question, hits), client, usage_log=usage_log)
 
 
-def answer(question, hits, retrieval_only=False, client=None, *, variant="hybrid", conn=None, usage_log=None):
+def routed_answer(decision):
+    """Refusal for a question routed away before retrieval; no excerpts, no model."""
+    return Answer(False, f"{REFUSAL} {decision.reason}", [], reason="routed")
+
+
+def answer(question, hits, retrieval_only=False, client=None, *, variant="hybrid", conn=None, usage_log=None,
+           max_usd_per_answer=None):
     inactive = inactive_reference(conn, question)
     if inactive is not None:
         return Answer(False, f"{REFUSAL} Przepis uchylony lub pominięty: {inactive.citation()} {inactive.text}", [inactive], reason="inactive")
     if not accepts(hits, variant):
         return Answer(False, REFUSAL, hits, reason="gate")
+    excerpts_only = "Jest podstawa (kandydaci powyżej progu; nie jest to odpowiedź prawna)."
     if retrieval_only or (client is None and not os.getenv("ANTHROPIC_API_KEY")):
-        return Answer(True, "Jest podstawa (kandydaci powyżej progu; nie jest to odpowiedź prawna).", hits, reason="retrieval")
+        return Answer(True, excerpts_only, hits, reason="retrieval")
     model_name()  # configuration errors are not evidence refusals
+    # Cost limit: estimate before the call; above the limit show provisions only, zero model calls.
+    from .estimate import generation_cost_usd  # lazy: estimate imports this module
+    limit = COST_LIMITS["max_usd_per_answer"] if max_usd_per_answer is None else max_usd_per_answer
+    estimate = generation_cost_usd(question, hits)
+    if estimate > limit:
+        note = (f"Limit kosztu: szacunek {estimate:.4f} USD przekracza max_usd_per_answer {limit:.4f} USD; "
+                "pokazano same przepisy, model nie został wywołany.")
+        return Answer(True, f"{excerpts_only}\n{note}", hits, reason="cost_limit",
+                      estimate_usd=estimate, max_usd=limit)
     allowed = {h.citation() for h in hits}
     try:
         claims = generate(question, hits, client, usage_log)["claims"]
@@ -58,6 +77,7 @@ def answer(question, hits, retrieval_only=False, client=None, *, variant="hybrid
                     or "[" in text or "]" in text or "\n" in text):
                 return Answer(False, REFUSAL, hits, reason="invalid_model_output")
             lines.append(text + " " + " ".join(citations))
-        return Answer(True, "\n".join(lines) + "\n" + DISCLAIMER, hits, tuple(claims), "generated")
+        return Answer(True, "\n".join(lines) + "\n" + DISCLAIMER, hits, tuple(claims), "generated",
+                      estimate_usd=estimate, max_usd=limit)
     except (ValueError, KeyError, TypeError):
         return Answer(False, REFUSAL, hits, reason="invalid_model_output")

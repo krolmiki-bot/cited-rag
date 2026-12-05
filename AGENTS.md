@@ -7,6 +7,8 @@ Run commands from the repository root.
 - `make demo`: retrieval-only examples and benchmark summary.
 - `make eval`: reproduce retrieval measurements.
 - `make calibrate`: propose thresholds on dev only.
+- `make route-check`: measure routing of out-of-scope questions (dev routing set; in-scope questions must never be routed away).
+- `.venv/bin/python -m cited_rag.cli index --corpus DIR --db FILE`: incremental index, embeds only new or changed fragments.
 - `make faithfulness-estimate`: offline estimate of optional API costs.
 
 ## Boundaries
@@ -15,7 +17,7 @@ The raw JSONL lines with split `test` in `evals/cases.jsonl` are frozen by SHA-2
 
 ## Making changes
 
-Add a focused regression test first. Run `make test`, then `make eval` twice and compare non-time metrics, including regressions. Document limits, not just improvements. Do not run paid generation without explicit approval.
+Add a focused regression test first. Run `make test`, then `make eval` twice and compare non-time metrics, including regressions. Document limits, not just improvements. Do not run paid generation without explicit approval. Routing rules (`config/routing.json`) are tuned only on `evals/routing.jsonl`; `max_usd_per_answer` is in `cited_rag/config.py`.
 
 ## Skills and agent
 

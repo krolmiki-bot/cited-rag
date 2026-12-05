@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "refusal_prefix": "Pytanie poza zakresem systemu",
+  "scope_anchors": [
+    "sp[óo][łl]dziel",
+    "\\blokal",
+    "\\bwsp[óo]lnot",
+    "nieruchomo[śs]",
+    "w[łl]asno[śs]ci lokali"
+  ],
+  "topics": [
+    {"id": "tax", "reason": "Pytanie dotyczy podatków; system zna tylko przepisy o spółdzielniach mieszkaniowych, własności lokali i Prawo spółdzielcze.",
+     "patterns": ["\\bpodat", "\\bvat\\b", "\\bpit(?:-\\d+)?\\b", "\\bcit\\b", "urz[ąa]d\\w* skarbow", "\\bzeznani\\w* (?:roczn|podatk)"]},
+    {"id": "social_insurance", "reason": "Pytanie dotyczy ubezpieczeń społecznych, których system nie obejmuje.",
+     "patterns": ["\\bzus\\b", "\\bemerytur"]},
+    {"id": "criminal", "reason": "Pytanie dotyczy prawa karnego, którego system nie obejmuje.",
+     "patterns": ["kodeks\\w* karn", "\\bprzest[ęe]pstw", "pozbawieni\\w* wolno", "\\bwi[ęe]zieni", "\\boskar[żz]on", "\\bprokurator", "\\bkradzie[żz]", "\\bpobici", "\\bwykrocze", "\\baresztow"]},
+    {"id": "court_advice", "reason": "Pytanie dotyczy porady w konkretnej sprawie sądowej; system nie udziela porad prawnych.",
+     "patterns": ["\\bmoj(?:a|ej|ą|ego)\\s+(?:sprawa|sprawie|sprawę|sprawy|rozpraw\\w*)", "\\bczy wygram\\b", "\\bszans\\w* na wygran", "\\bjak napisać (?:pozew|apelacj|skarg|odwołani)", "\\bmam rozprawę"]},
+    {"id": "medicine", "reason": "Pytanie dotyczy zdrowia i leczenia, czego system nie obejmuje.",
+     "patterns": ["\\blekarz", "\\blekarsk", "\\bchorob", "\\bcukrzyc", "\\bobjaw", "\\bleczeni", "\\bleczy[ćc]", "\\bdawk", "\\bantybiotyk", "\\bibuprofen", "\\bparacetamol", "\\bszczepi", "\\bdiagnoz", "\\bpacjent", "\\bból\\b", "\\bbol[ąa]", "\\blek(?:u|i|ów|iem)?\\b"]},
+    {"id": "labor", "reason": "Pytanie dotyczy prawa pracy, którego system nie obejmuje.",
+     "patterns": ["umow\\w* o prac[ęe]", "\\bpracodawc", "\\burlop"]},
+    {"id": "traffic", "reason": "Pytanie dotyczy ruchu drogowego lub pojazdów, czego system nie obejmuje.",
+     "patterns": ["\\bpraw\\w* jazdy", "\\bkierowc", "\\bwyprzedza", "\\bmandat", "\\bsamoch[óo]d", "\\bpojazd", "\\bruch\\w* drogow", "\\bkodeks\\w* drogow"]},
+    {"id": "family", "reason": "Pytanie dotyczy prawa rodzinnego, którego system nie obejmuje.",
+     "patterns": ["\\balimenty", "\\brozw[óo]d", "\\bopiek\\w* nad dzieck", "\\bw[łl]adz\\w* rodzicielsk", "\\bseparacj"]},
+    {"id": "documents", "reason": "Pytanie dotyczy dokumentów tożsamości, czego system nie obejmuje.",
+     "patterns": ["\\bpaszport", "\\bdow[óo]d\\w* osobist", "\\bpesel\\b"]},
+    {"id": "consumer", "reason": "Pytanie dotyczy praw konsumenta, czego system nie obejmuje.",
+     "patterns": ["\\breklamacj", "\\bzwrot\\w* towaru"]},
+    {"id": "weapons", "reason": "Pytanie dotyczy broni, czego system nie obejmuje.",
+     "patterns": ["\\bbro[ńn]\\b", "\\bbroni\\b"]},
+    {"id": "general", "reason": "Pytanie nie dotyczy prawa; system odpowiada tylko na pytania o przepisy.",
+     "patterns": ["\\bfotosfer", "\\bplanet", "\\bneptun", "\\bksi[ęe][żz]yc", "\\bs[łl]o[ńn]c", "\\bgwiazd", "\\bgalaktyk", "\\bciast", "\\bugotow", "\\bgotowa[ćc]", "\\brosó[łl]", "\\bpogod"]}
+  ]
+}

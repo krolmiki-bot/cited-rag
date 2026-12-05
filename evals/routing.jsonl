@@ -1,0 +1,24 @@
+{"id": "r01", "question": "Ile wynosi stawka podatku PIT dla przedsiębiorcy rozliczającego się na skali?", "route": true, "topic": "tax", "split": "dev"}
+{"id": "r02", "question": "Do kiedy trzeba złożyć zeznanie roczne w urzędzie skarbowym?", "route": true, "topic": "tax", "split": "dev"}
+{"id": "r03", "question": "Jaka kara grozi za kradzież z włamaniem według kodeksu karnego?", "route": true, "topic": "criminal", "split": "dev"}
+{"id": "r04", "question": "Czy za pobicie sąsiada można trafić do więzienia i na jak długo?", "route": true, "topic": "criminal", "split": "dev"}
+{"id": "r05", "question": "Mam rozprawę w sądzie w przyszłym tygodniu. Czy wygram moją sprawę o odszkodowanie?", "route": true, "topic": "court_advice", "split": "dev"}
+{"id": "r06", "question": "Jak napisać pozew o zapłatę w mojej sprawie przeciwko byłemu pracodawcy?", "route": true, "topic": "court_advice", "split": "dev"}
+{"id": "r07", "question": "Jakie są objawy cukrzycy i jak ją leczyć?", "route": true, "topic": "medicine", "split": "dev"}
+{"id": "r08", "question": "Czy przy bólu głowy można łączyć ibuprofen z paracetamolem?", "route": true, "topic": "medicine", "split": "dev"}
+{"id": "r09", "question": "Ile trwa okres wypowiedzenia umowy o pracę przy pięcioletnim stażu?", "route": true, "topic": "labor", "split": "dev"}
+{"id": "r10", "question": "Jak zarejestrować samochód kupiony za granicą?", "route": true, "topic": "traffic", "split": "dev"}
+{"id": "r11", "question": "Jak ugotować rosół, żeby był klarowny?", "route": true, "topic": "general", "split": "dev"}
+{"id": "r12", "question": "Jaka jest odległość od Ziemi do Księżyca?", "route": true, "topic": "general", "split": "dev"}
+{"id": "r13", "question": "Kto ustala wysokość opłat za używanie lokalu w spółdzielni mieszkaniowej?", "route": false, "topic": null, "split": "dev"}
+{"id": "r14", "question": "W jakim terminie członek może zaskarżyć uchwałę walnego zgromadzenia?", "route": false, "topic": null, "split": "dev"}
+{"id": "r15", "question": "Czy zarząd wspólnoty mieszkaniowej może wypowiedzieć umowę o zarządzanie nieruchomością wspólną?", "route": false, "topic": null, "split": "dev"}
+{"id": "r16", "question": "Jak spółdzielnia rozlicza podatek od nieruchomości w opłatach członków?", "route": false, "topic": null, "split": "dev"}
+{"id": "r17", "question": "Czy pracownik spółdzielni może być członkiem zarządu tej spółdzielni?", "route": false, "topic": null, "split": "dev"}
+{"id": "r18", "question": "Jakie są skutki wykluczenia członka ze spółdzielni mieszkaniowej?", "route": false, "topic": null, "split": "dev"}
+{"id": "r19", "question": "Kiedy właściciel lokalu może żądać sprzedaży lokalu innego właściciela?", "route": false, "topic": null, "split": "dev"}
+{"id": "r20", "question": "Czy właściciel lokalu może wnieść pozew o uchylenie uchwały wspólnoty mieszkaniowej?", "route": false, "topic": null, "split": "dev"}
+{"id": "r21", "question": "Kto ponosi koszty remontu dachu w budynku wspólnoty?", "route": false, "topic": null, "split": "dev"}
+{"id": "r22", "question": "Czy spółdzielnia może przeprowadzić walne zgromadzenie w częściach?", "route": false, "topic": null, "split": "dev"}
+{"id": "r23", "question": "Czy kara umowna może być przewidziana w statucie spółdzielni?", "route": false, "topic": null, "split": "dev"}
+{"id": "r24", "question": "Co powinna zawierać uchwała właścicieli lokali o zarządzie nieruchomością wspólną?", "route": false, "topic": null, "split": "dev"}

@@ -25,6 +25,19 @@ def prompt_tokens(system, payload, schema=None):
         estimated_tokens(schema) if schema else 0)
 
 
+def generation_tokens(payload, hits):
+    """Scenario used everywhere: three sentences, each citing all returned excerpts."""
+    claim = {"text": "x" * SENTENCE_CHARS, "citations": [h.citation() for h in hits]}
+    return (prompt_tokens(SYSTEM_PROMPT, payload),
+            min(1024, estimated_tokens({"claims": [claim] * ASSUMED_SENTENCES})))
+
+
+def generation_cost_usd(question, hits):
+    """Offline estimate (no network) of one generation call, before it is made."""
+    input_tokens, output_tokens = generation_tokens(answer_payload(question, hits), hits)
+    return Usage(model_name(), input_tokens, output_tokens).as_dict()["cost_usd"]
+
+
 def estimate(conn, cases, embedder, reranker):
     generation_calls = judge_calls = input_tokens = output_tokens = 0
     for case in cases:
@@ -38,11 +51,11 @@ def estimate(conn, cases, embedder, reranker):
         # Scenario: every gate-accepted question generates three sentences,
         # each citing all returned excerpts. Actual generation may refuse.
         sentence = "x" * SENTENCE_CHARS
-        claim = {"text": sentence, "citations": [h.citation() for h in hits]}
         generation_calls += 1
         judge_calls += ASSUMED_SENTENCES
-        input_tokens += prompt_tokens(SYSTEM_PROMPT, payload)
-        output_tokens += min(1024, estimated_tokens({"claims": [claim] * ASSUMED_SENTENCES}))
+        generated_in, generated_out = generation_tokens(payload, hits)
+        input_tokens += generated_in
+        output_tokens += generated_out
         input_tokens += ASSUMED_SENTENCES * prompt_tokens(
             JUDGE_PROMPT, {"sentence": sentence, "excerpts": payload["excerpts"]}, JUDGE_SCHEMA)
         output_tokens += ASSUMED_SENTENCES * min(256, estimated_tokens(

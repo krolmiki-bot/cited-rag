@@ -9,14 +9,18 @@ and refuses when its evidence gate finds insufficient support.
 flowchart LR
     A[Bundled ELI texts] --> B[Article parser]
     B --> C[(SQLite FTS5 + embeddings)]
-    Q[Question] --> D[BM25 + cosine]
+    Q[Question] --> Z{Topic routing}
+    Z -->|Out of scope| H
+    Z -->|In scope| D[BM25 + cosine]
     C --> D
     D --> F[Rank fusion]
     F --> R[Optional rerank]
     R --> G{Evidence + inactive provision check}
     G -->|Insufficient| H[Refusal]
     G -->|Sufficient| I[Cited excerpts]
-    I --> J[Optional LLM + citation validation]
+    I --> K{Cost limit}
+    K -->|Over max_usd_per_answer| T
+    K -->|Within limit| J[Optional LLM + citation validation]
     H --> T[Local trace]
     I --> T
     J --> T
@@ -105,11 +109,54 @@ Official ELI consolidated texts retrieved 2026-12-02:
 Sources, dates and hashes: [manifest](corpus/manifest.json). Normative acts are excluded from copyright by [article 4(1)](https://api.sejm.gov.pl/eli/acts/DU/2025/24/text.pdf);
 MIT covers the code. Refresh with `make fetch` (curl, pdftotext) and `make index`.
 
+## Three patterns for safety and cost (stage D)
+
+Written from scratch for this repo; all three run offline and none changes the
+retrieval metrics above (`make eval` gives the same Hit@5, MRR@10 and refusal counts).
+
+- **Routing before retrieval.** Questions on topics the system does not cover
+  (tax, criminal law, advice in a specific court case, medicine, labour law, ...)
+  are refused with a stated reason before any search and before any model call.
+  Rules live in [`config/routing.json`](config/routing.json): a topic rule fires
+  only if the question names none of the covered subjects (cooperatives, premises,
+  property), so words like "podatek" or "pozew" inside an in-scope question do not
+  route it away. The demo shows the line `routed: refused before retrieval`.
+  Measure with `make route-check`:
+  ```text
+  routing dev: 24/24 correct
+  in-scope questions routed away: 0/69
+  ```
+  The 24 dev questions are in [`evals/routing.jsonl`](evals/routing.jsonl); the 69 are every
+  non-out-of-scope question in `evals/cases.jsonl` (dev and test). Limits: the
+  routing set and the rules were written by the same author, there is no held-out
+  routing test split, and the 24/24 is a fit to dev, not a generalisation estimate.
+  Routing is deliberately conservative: it misses out-of-scope questions that
+  mention a covered subject (for example tax on a premises), which the evidence
+  gate then handles. 14 of 17 out-of-scope questions in `evals/cases.jsonl` are
+  routed (informational, not used for tuning).
+- **Cost limit per answer.** Before a model call the code estimates its cost offline
+  (`cited_rag/estimate.py`, no network) and compares it with `max_usd_per_answer`
+  (`cited_rag/config.py`, default 0.05 USD, override with the `MAX_USD_PER_ANSWER`
+  environment variable). Above the limit the answer is the cited provisions only,
+  with a note, and the model is not called. The estimate and the limit are in the
+  trace next to the actual cost. The estimate is a scenario (three sentences
+  citing every excerpt), not a tokenizer measurement. Not tested against a real API
+  response, because stage D makes no paid calls.
+- **Adding an act without a full re-embed.** Only new or changed fragments are
+  embedded; unchanged ones keep their stored vectors, and an act removed from the
+  manifest leaves the index:
+  ```sh
+  .venv/bin/python -m cited_rag.cli index --corpus corpus --db .cache/index.sqlite
+  # index: embedded 0 fragments, reused 813 fragments
+  ```
+  A different embedding model or index schema re-embeds everything. `make index`
+  still rebuilds the whole index.
+
 ## Results
 
 Apple Silicon laptop, CPU, Python 3.11; measured 2026-12-02.
 Index: 946 fragments, 813 searchable and 133 inactive (`make index`).
-Tests: 39 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
+Tests: 61 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
 
 | Variant | Hit@5 | MRR@10 |
 |---|---:|---:|
@@ -145,6 +192,7 @@ See [architecture](docs/architecture.md) and [design decisions](docs/decisions.m
 
 ## Limits
 
+- Routing is rule-based and tuned on a small same-author set; see stage D above.
 - Snapshot only: amendments, other acts, local statutes and case law are absent.
 - PDF parsing is heuristic; verify the cited text against the official PDF.
 - False premises can pass the gate (q50, q56, q59); generation is unmeasured.

@@ -3,6 +3,7 @@ import hashlib
 import json
 import sqlite3
 import time
+from contextlib import closing
 from pathlib import Path
 
 import numpy as np
@@ -43,15 +44,40 @@ def fingerprint(corpus=CORPUS):
     return digest.hexdigest()
 
 
-def build_index(path=DB_PATH, corpus=CORPUS, embedder=None):
-    start = time.monotonic()
-    embedder = embedder or E5()
+def fragment_key(f):
+    """Identity of an embedded fragment: the embedding depends on text, the key adds its citation."""
+    return (f.source, f.article, f.unit, f.paragraph, f.text)
+
+
+def previous_embeddings(path, embedder):
+    """Stored vectors of a compatible existing index, keyed by fragment identity (else empty)."""
+    if not Path(path).exists():
+        return {}
+    try:
+        with closing(connect(path)) as conn:
+            meta = dict(conn.execute("SELECT key,value FROM metadata"))
+            if meta.get("model") != embedder.model_name or meta.get("schema") != INDEX_VERSION:
+                return {}
+            rows = conn.execute("SELECT source,article,unit,paragraph,text,embedding FROM fragments "
+                                "WHERE repealed=0 AND embedding IS NOT NULL").fetchall()
+    except sqlite3.Error:
+        return {}
+    return {tuple(r[:5]): bytes(r[5]) for r in rows}
+
+
+def write_index(path, corpus, embedder, previous):
+    """Write the whole index file; embed only fragments missing from `previous`."""
     manifest = json.loads((corpus / "manifest.json").read_text())
     fragments = []
     for act in manifest:
         fragments.extend(parse_act((corpus / act["file"]).read_text(), act["title"]))
     active = [f for f in fragments if not f.repealed]
-    vectors = embedder.passages([f.text for f in active])
+    blobs = [previous.get(fragment_key(f)) for f in active]
+    missing = [i for i, blob in enumerate(blobs) if blob is None]
+    if missing:
+        fresh = embedder.passages([active[i].text for i in missing])
+        for i, vector in zip(missing, fresh):
+            blobs[i] = np.asarray(vector, dtype="<f4").tobytes()
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".building")
@@ -59,9 +85,9 @@ def build_index(path=DB_PATH, corpus=CORPUS, embedder=None):
     try:
         with connect(temporary) as conn:
             conn.executescript(SCHEMA)
-            embeddings = iter(vectors)
+            stored = iter(blobs)
             for fid, f in enumerate(fragments, 1):
-                vector = None if f.repealed else np.asarray(next(embeddings), dtype="<f4").tobytes()
+                vector = None if f.repealed else next(stored)
                 conn.execute("INSERT INTO fragments VALUES (?,?,?,?,?,?,?,?)",
                              (fid, f.source, f.article, f.unit, f.paragraph,
                               f.text, f.repealed, vector))
@@ -74,9 +100,29 @@ def build_index(path=DB_PATH, corpus=CORPUS, embedder=None):
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
+    return len(fragments), len(active), len(missing), len(active) - len(missing)
+
+
+def build_index(path=DB_PATH, corpus=CORPUS, embedder=None):
+    start = time.monotonic()
+    total, searchable, _, _ = write_index(path, corpus, embedder or E5(), {})
     elapsed = time.monotonic() - start
-    print(f"Indexed {len(fragments)} fragments ({len(active)} searchable) in {elapsed:.2f}s")
-    return len(fragments)
+    print(f"Indexed {total} fragments ({searchable} searchable) in {elapsed:.2f}s")
+    return total
+
+
+def update_index(path=DB_PATH, corpus=CORPUS, embedder=None):
+    """Rebuild the index file from the manifest, re-embedding only new or changed fragments.
+
+    Acts removed from the manifest disappear; a different model or schema re-embeds everything.
+    """
+    start = time.monotonic()
+    embedder = embedder or E5()
+    total, searchable, embedded, reused = write_index(
+        path, corpus, embedder, previous_embeddings(path, embedder))
+    print(f"index: embedded {embedded} fragments, reused {reused} fragments "
+          f"({total} total, {searchable} searchable, {time.monotonic() - start:.2f}s)")
+    return embedded, reused
 
 
 def ensure_index(path=DB_PATH, corpus=CORPUS, embedder=None):

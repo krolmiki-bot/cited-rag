@@ -13,7 +13,10 @@ Use a clean disposable checkout for exploratory additions. This workflow support
    .venv/bin/python -m cited_rag.fetch_isap --add DU/1964/93 civil "Kodeks cywilny"
    ```
    This appends one extracted text and its metadata in `corpus/manifest.json` without refreshing existing texts. Check the source URL, checksum and parsed text against the official PDF. Stop and report unsupported PDF layouts or extraction errors.
-3. Run `make index`, then `make test`. Inspect the manifest diff and confirm the old entries and texts are unchanged.
+3. Update the index incrementally (only the new act is embedded; the output line must say `embedded` for the new fragments and `reused` for the old ones), then run `make test`:
+   ```sh
+   .venv/bin/python -m cited_rag.cli index --corpus corpus --db .cache/index.sqlite
+   ``` Inspect the manifest diff and confirm the old entries and texts are unchanged.
 4. Ask a question specific to a distinctive provision of the added act:
    ```sh
    .venv/bin/python -m cited_rag.cli ask "Kiedy człowiek nabywa zdolność prawną?" --retrieval-only --rerank

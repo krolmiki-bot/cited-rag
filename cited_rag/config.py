@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "corpus"
+ROUTING_CONFIG = ROOT / "config/routing.json"
 os.environ.setdefault("HF_HOME", str(ROOT / ".cache/huggingface"))
 os.environ.setdefault("HF_HUB_DISABLE_IMPLICIT_TOKEN", "1")
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
@@ -33,3 +34,8 @@ PRICE_CHECKED = "2026-12-02"
 PRICE_SOURCE = "https://platform.claude.com/docs/en/about-claude/pricing"
 PRICES = {"claude-sonnet-4-6": {"input": 3, "output": 15}}
 TRACE_DIR = ROOT / "traces"
+
+# Offline pre-call estimate (cited_rag/estimate.py); above the limit the answer
+# is the cited provisions only, with no model call. Override per run with the
+# MAX_USD_PER_ANSWER environment variable.
+COST_LIMITS = {"max_usd_per_answer": float(os.getenv("MAX_USD_PER_ANSWER", "0.05"))}

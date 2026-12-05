@@ -1,14 +1,16 @@
 """Build an index, ask one question, or run a no-key demo."""
 import argparse
 import json
+from pathlib import Path
 from time import perf_counter
 from .trace import hit_record, write_trace, show_trace
-from .answer import answer
-from .config import DB_PATH, ROOT
+from .answer import answer, routed_answer
+from .config import CORPUS, DB_PATH, ROOT
 from .embeddings import E5
-from .index import build_index, connect, ensure_index
+from .index import build_index, connect, ensure_index, update_index
 from .retrieve import search
 from .rerank import CrossEncoderReranker
+from .route import route
 
 DEMO_QUESTIONS = [
     "Po co w ogóle istnieje spółdzielnia mieszkaniowa?",
@@ -19,9 +21,23 @@ DEMO_QUESTIONS = [
 
 
 def run_question(conn, question, mode, embedder, retrieval_only=False, reranker=None,
-                 *, client=None, trace_dir=None):
+                 *, client=None, trace_dir=None, max_usd_per_answer=None):
     start = perf_counter()
     variant = "hybrid+rerank" if reranker else mode
+    decision = route(question)
+    if decision.routed:
+        # Routed before retrieval: no search, no model call, nothing to pay for.
+        result = routed_answer(decision)
+        elapsed = perf_counter() - start
+        identifier = write_trace({
+            "question": question, "mode": variant, "hits": [], "decision": "refusal", "reason": "routed",
+            "route": {"topic": decision.topic, "matched": decision.matched, "reason": decision.reason},
+            "decision_citations": [], "seconds": {"routing": elapsed, "total": elapsed},
+            "usage": [], "cost_usd": 0}, trace_dir)
+        print(f"\nQ: {question}\n{result.text}")
+        print(f"routed: refused before retrieval (topic: {decision.topic}; reason: {decision.reason})")
+        print(f"Trace: {identifier}")
+        return result
     hits = []
     usage = []
     timings = {}
@@ -32,7 +48,8 @@ def run_question(conn, question, mode, embedder, retrieval_only=False, reranker=
         timings["retrieval"] = perf_counter() - start
         answer_start = perf_counter()
         result = answer(question, hits, retrieval_only=retrieval_only, conn=conn,
-                        variant=variant, client=client, usage_log=usage)
+                        variant=variant, client=client, usage_log=usage,
+                        max_usd_per_answer=max_usd_per_answer)
         timings["answer"] = perf_counter() - answer_start
     finally:
         if "retrieval" not in timings:
@@ -47,6 +64,8 @@ def run_question(conn, question, mode, embedder, retrieval_only=False, reranker=
                   "decision_citations": [{"citation": h.citation(), "source_url": h.source_url()}
                                          for h in result.hits] if result else [],
                   "seconds": timings, "usage": usage,
+                  "estimate_usd": result.estimate_usd if result else None,
+                  "max_usd_per_answer": result.max_usd if result else None,
                   "cost_usd": (sum(u["cost_usd"] for u in usage) if all(u is not None for u in usage)
                                and result is not None else None)}
         identifier = write_trace(record, trace_dir)
@@ -82,7 +101,9 @@ def print_benchmark(variant):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("index")
+    index = sub.add_parser("index")
+    index.add_argument("--corpus", type=Path, help="Act directory with manifest.json; indexes incrementally")
+    index.add_argument("--db", type=Path, help="Index file to create or update")
     trace = sub.add_parser("trace").add_subparsers(dest="trace_command", required=True)
     trace.add_parser("show").add_argument("id")
     for command in ("ask", "demo"):
@@ -97,7 +118,10 @@ def main():
         return 0 if show_trace(args.id) else 1
     embedder = E5()
     if args.command == "index":
-        build_index(embedder=embedder)
+        if args.corpus is None and args.db is None:
+            build_index(embedder=embedder)
+        else:
+            update_index(args.db or DB_PATH, args.corpus or CORPUS, embedder)
         return
     if args.rerank and args.mode != "hybrid":
         parser.error("--rerank requires --mode hybrid")
