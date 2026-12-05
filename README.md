@@ -154,6 +154,11 @@ retrieval metrics above (`make eval` gives the same Hit@5, MRR@10 and refusal co
   other 23 go on to the evidence gate. Small sample: Wilson 95% intervals are
   11.8%–40.9% (7/30) and 0.0%–11.4% (0/30), same one-liner as above with `(7,30),(0,30)`.
   The rules were not changed after this measurement. Per-question ids: `results/routing_independent.json`.
+  Whole funnel (routing, then hybrid+rerank retrieval and the evidence gate, no model call;
+  `make route-funnel`, ids in `results/routing_funnel.json`): 28/30 out-of-scope questions
+  are refused by routing or the evidence gate, and 11/30 in-scope questions are refused
+  by one of them. Those 11 are wrong refusals of in-scope questions. The gate was not
+  changed after this measurement.
   Routing is deliberately conservative: it misses out-of-scope questions that
   mention a covered subject (for example tax on a premises), which the evidence
   gate then handles. 14 of 17 out-of-scope questions in `evals/cases.jsonl` are
