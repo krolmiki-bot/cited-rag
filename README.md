@@ -1,9 +1,18 @@
 # Cited RAG — Polish legislation with evidence
 
-For housing cooperatives, property managers and legal knowledge teams, finding
-the right provision matters more than receiving a plausible answer. This CLI
-retrieves the exact Polish article or subdivision, links to the official text,
-and refuses when its evidence gate finds insufficient support.
+A CLI for housing cooperatives, property managers and legal knowledge teams that retrieves the exact Polish article for a question, links the official text, and refuses when its evidence gate finds insufficient support.
+
+**Result** (held-out test, hybrid+rerank): Hit@5 **29/32**, correct refusals **5/8** (false premises **0/3**), false refusals **1/32**.  
+**Status:** retrieval and refusal measured; answer faithfulness with a live model not measured yet (needs an API key).
+
+These come from small samples (n=32, n=8, n=3): a signal, not proof. The approximate 95% Wilson interval for Hit@5 is
+75.8%–96.8%; for refusals 5/8 it is 30.6%–86.3%, for false premises 0/3 it is 0.0%–56.2%. Reproduce with
+`make eval` (counts) and this one-liner (intervals):
+```sh
+python3 -c "from math import sqrt;z=1.96
+for k,n in((29,32),(5,8),(0,3)):p=k/n;d=1+z*z/n;c=p+z*z/(2*n);m=z*sqrt(p*(1-p)/n+z*z/(4*n*n));print(f'{k}/{n}: {(c-m)/d:.1%} to {(c+m)/d:.1%}')"
+```
+These are retrieval results, not legal-answer accuracy.
 
 ```mermaid
 flowchart LR
@@ -26,10 +35,6 @@ flowchart LR
     J --> T
 ```
 
-**Measured on the held-out test split, hybrid+rerank:** Hit@5 **29/32 (90.62%)**,
-correct refusals **5/8** (false premises **0/3**), false refusals **1/32**.
-Reproduce with `make eval`. These are retrieval results, not legal-answer accuracy.
-
 ## Quickstart
 
 Python 3.11, SQLite with FTS5, CPU laptop. First setup needs internet to install
@@ -51,17 +56,23 @@ after three in-scope examples and an out-of-scope refusal.
 
 ```sh
 .venv/bin/python -m cited_rag.cli ask "Po co w ogóle istnieje spółdzielnia mieszkaniowa?" --rerank --retrieval-only
-.venv/bin/python -m cited_rag.cli ask "Co mówi art. 44 ust. 1 ustawy o spółdzielniach mieszkaniowych?" --rerank --retrieval-only
+.venv/bin/python -m cited_rag.cli ask "Kiedy i w jakiej formie zarząd zawiadamia każdego właściciela lokalu o terminie zebrania?" --rerank --retrieval-only
 ```
 
-Actual output excerpts (other candidates omitted):
+Actual output of `make demo` (first candidate of each question shown; the other
+candidates and the trace line are omitted):
 ```text
 Q: Po co w ogóle istnieje spółdzielnia mieszkaniowa?
 Jest podstawa (kandydaci powyżej progu; nie jest to odpowiedź prawna).
   [Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 1] https://api.sejm.gov.pl/eli/acts/DU/2026/889/text/T/D20260889L.pdf
+  Celem spółdzielni mieszkaniowej, zwanej dalej „spółdzielnią”, jest zaspokajanie potrzeb mieszkaniowych i innych potrzeb członków oraz ich rodzin, przez dostarczanie członkom samodzielnych lokali mieszkalnych lub domów je…
+  score=0.0164; bm25=None; cosine=0.892625093460083
 
-Q: Co mówi art. 44 ust. 1 ustawy o spółdzielniach mieszkaniowych?
-Brak podstawy w dostarczonych przepisach. Przepis uchylony lub pominięty: [Ustawa o spółdzielniach mieszkaniowych, art. 44, ust. 1] (https://api.sejm.gov.pl/eli/acts/DU/2026/889/text/T/D20260889L.pdf) (utracił moc)16)
+Q: Kiedy i w jakiej formie zarząd zawiadamia każdego właściciela lokalu o terminie zebrania?
+Jest podstawa (kandydaci powyżej progu; nie jest to odpowiedź prawna).
+  [Ustawa o własności lokali, art. 32, ust. 1] https://api.sejm.gov.pl/eli/acts/DU/2026/232/text/T/D20260232L.pdf
+  O zebraniu ogółu właścicieli lokali zarząd lub zarządca, któremu zarząd nieruchomością wspólną powierzono w sposób określony w art. 18 ust. 1, zawiadamia każdego właściciela lokalu na piśmie przynajmniej na tydzień przed…
+  score=0.0328; bm25=21.86891091897666; cosine=0.9219822883605957
 ```
 
 Optional paid generation: supply `ANTHROPIC_API_KEY` in the shell and omit
@@ -177,6 +188,16 @@ repeat across runs. Full [dev and per-kind results](results/ablation.md),
 [failures](results/failures.md) and [methodology](evals/README.md).
 Hybrid+rerank improved ranking, but none of the modes refused false premises.
 
+**Why refusals differ between dev and test.** On dev, hybrid+rerank refuses correctly
+18/20 (out of scope 14/15, repealed 4/4, false premise 0/1); on test it is 5/8
+(out of scope 2/2, repealed 3/3, false premises 0/3). Both come from the
+"Correct refusals" rows of `results/ablation.md`, produced by `make eval`. The
+thresholds were fitted on dev (`make calibrate`), so dev is a fit, not validation.
+The two splits also hold different kinds of refusal: dev is 15 of 20 out-of-scope
+questions, test is 3 of 8 false premises. A false premise needs the system to
+understand that the question contradicts the law, which a gate based on matching
+scores does not do: the cited provision is on topic, so the score passes.
+
 - Faithfulness: **not yet measured** — `make faithfulness` (requires API key).
 - Estimated answer + judge cost: **$0.74 USD** per test run (Claude Sonnet 4.6,
   scenario, not measurement); reproduce offline with `make faithfulness-estimate`.
@@ -193,8 +214,24 @@ See [architecture](docs/architecture.md) and [design decisions](docs/decisions.m
 ## Limits
 
 - Routing is rule-based and tuned on a small same-author set; see stage D above.
+  It is a narrow, word-based first filter; the evidence gate is the second line.
+  An independent manual check (not reproducible by a make target; the checker
+  wrote its own unusual questions) found that routing caught 9 of 20 out-of-scope
+  questions and wrongly routed away 1 of 20 in-scope questions ("Czy urlop
+  zarządcy bloku…" went to labour law). The 11 out-of-scope questions that passed
+  routing (for example a vehicle registration document, a limited-liability
+  company, a mortgage, drink-driving, the capital of France) were refused by the
+  evidence gate in the cases checked. The rules were not changed to fit these questions.
+- Refusal rates differ between dev and test (18/20 vs 5/8) because thresholds are
+  fitted on dev and the kinds of refusal differ; false premises are the weak spot
+  (0/3 on test); see Results.
 - Snapshot only: amendments, other acts, local statutes and case law are absent.
 - PDF parsing is heuristic; verify the cited text against the official PDF.
+  Known display artifact: a footnote number from the PDF can trail the marker of a
+  repealed provision, for example `(utracił moc)16)` for art. 44 ust. 1 of the
+  Housing Cooperatives Act.[^art44] It only affects the displayed text:
+  the refusal is still issued, and repealed refusals count 3/3 on test and 4/4
+  on dev in `make eval`. Whether other repealed fragments show similar trailing text: not checked.
 - False premises can pass the gate (q50, q56, q59); generation is unmeasured.
 - Missing evidence: oral resignation (q26), minimum board size (q29);
   a building fee shortfall (q06) was falsely refused.
@@ -202,5 +239,15 @@ See [architecture](docs/architecture.md) and [design decisions](docs/decisions.m
 - Before client use: expert validation, current documents, privacy and access
   controls, retention policy, monitoring and a user interface. Not legal advice.
 
-Built with coding agents, with explicit retrieval and calibration decisions,
-offline regression tests, measured ablations and independent review feedback.
+## Who did what
+
+- **The owner (a person):** chose the task and the legal domain, wrote the
+  acceptance criteria and limits, accepted each build stage.
+- **AI agents (coding agents):** wrote the code, tests, the question set and
+  labels, and the documentation; separate agent reviews checked each stage; a
+  label-checking agent reviewed the labels ([label review](results/label-review.md)).
+- **Checked by:** unit tests, stage gates, the frozen test-set hash and
+  reproducible results. No person reviewed the code line by line; the question
+  set and labels were written by a model (see Limits).
+
+[^art44]: Reproduce: `.venv/bin/python -m cited_rag.cli ask "Co mówi art. 44 ust. 1 ustawy o spółdzielniach mieszkaniowych?" --rerank --retrieval-only`
