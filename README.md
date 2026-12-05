@@ -3,7 +3,7 @@
 A CLI for housing cooperatives, property managers and legal knowledge teams that retrieves the exact Polish article for a question, links the official text, and refuses when its evidence gate finds insufficient support.
 
 **Result** (held-out test, hybrid+rerank): Hit@5 **29/32**, correct refusals **5/8** (false premises **0/3**), false refusals **1/32**.  
-**Status:** retrieval and refusal measured; answer faithfulness with a live model not measured yet (needs an API key). On an independent set of everyday-language questions it over-refuses: 11/30 in-scope questions refused (see Limits).
+**Status:** retrieval and refusal measured; answer faithfulness with a live model not measured yet (needs an API key). On an independent set of everyday-language questions it over-refuses: 11/30 in-scope questions refused (`make route-funnel`, see Limits).
 
 These come from small samples (n=32, n=8, n=3): a signal, not proof. The approximate 95% Wilson interval for Hit@5 is
 75.8%–96.8%; for refusals 5/8 it is 30.6%–86.3%, for false premises 0/3 it is 0.0%–56.2%. Reproduce with
@@ -158,8 +158,9 @@ retrieval metrics above (`make eval` gives the same Hit@5, MRR@10 and refusal co
   `make route-funnel`, ids in `results/routing_funnel.json`): 28/30 out-of-scope questions
   are refused by routing or the evidence gate, and 11/30 in-scope questions are refused
   by one of them. Those 11 are wrong refusals by the set's labels (written by a model,
-  not checked by a lawyer); most are colloquial phrasings without statute words
-  ("zarządca bloku", "czynsz w spóldzielni"). Wilson 95% intervals: 78.7%–98.2% (28/30)
+  not checked by a lawyer); they are everyday questions such as "Czy zarządca bloku może
+  sam zdecydować o remoncie dachu…" (the set's `kind` field marks 5 of the 11 as
+  colloquial, typo or keyword-free wording). Wilson 95% intervals: 78.7%–98.2% (28/30)
   and 21.9%–54.5% (11/30). The gate was not changed after this measurement.
   Routing is deliberately conservative: it misses out-of-scope questions that
   mention a covered subject (for example tax on a premises), which the evidence
@@ -239,9 +240,10 @@ See [architecture](docs/architecture.md) and [design decisions](docs/decisions.m
   the second line. An earlier manual spot check (not reproducible) also found one
   in-scope question routed away ("Czy urlop zarządcy bloku…" went to labour law);
   the rules were not changed to fit it.
-- Everyday wording is the main weakness: on the independent set the evidence gate
+- Everyday questions are the main weakness: on the independent set the evidence gate
   refused 11 of 30 in-scope questions (`make route-funnel`), against 1 of 32 on the
-  held-out test, whose questions use statute vocabulary. Thresholds were fitted on dev.
+  held-out test. Thresholds were fitted on dev questions written by the same model
+  as the test; the independent set was written separately. The cause is not measured.
 - Refusal rates differ between dev and test (18/20 vs 5/8) because thresholds are
   fitted on dev and the kinds of refusal differ; false premises are the weak spot
   (0/3 on test); see Results.
