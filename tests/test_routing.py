@@ -7,7 +7,7 @@ from cited_rag import cli
 from cited_rag.config import ROOT
 from cited_rag.retrieve import Hit
 from cited_rag.route import load_rules, route
-from cited_rag.route_check import check, load_routing
+from cited_rag.route_check import check, independent, load_routing
 
 
 def boom(*args, **kwargs):
@@ -95,3 +95,73 @@ def test_route_check_never_routes_in_scope_cases_away():
     assert result["in_scope_total"] >= 60
     assert result["in_scope_away"] == []
     assert result["dev_total"] >= 20
+
+
+def synthetic_set(tmp_path):
+    rows = [
+        {"id": "S-1", "question": "Jakie są objawy grypy i jak ją leczyć?", "expected": "out_of_scope", "kind": "t"},
+        {"id": "S-2", "question": "Jak obliczyć podatek dochodowy od umowy zlecenia?", "expected": "out_of_scope", "kind": "t"},
+        {"id": "S-3", "question": "Zażółć gęślą jaźń bez żadnego tematu?", "expected": "out_of_scope", "kind": "t"},
+        {"id": "S-4", "question": "Co powinien określać statut spółdzielni?", "expected": "in_scope", "kind": "t"},
+        {"id": "S-5", "question": "Czy mogę wnieść pozew w mojej sprawie?", "expected": "in_scope", "kind": "t"},
+    ]
+    dataset = tmp_path / "set.jsonl"
+    dataset.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    return dataset, tmp_path / "set.sha256", tmp_path / "out" / "result.json"
+
+
+def write_manifest(dataset, manifest):
+    import hashlib
+    manifest.write_text(hashlib.sha256(dataset.read_bytes()).hexdigest() + "  evals/routing_independent.jsonl\n")
+
+
+def test_route_independent_not_present(tmp_path, capsys):
+    code = independent(tmp_path / "none.jsonl", tmp_path / "none.sha256", tmp_path / "r.json")
+    assert code == 0
+    assert capsys.readouterr().out.strip() == "routing independent: not present"
+    assert not (tmp_path / "r.json").exists()
+
+
+def test_route_independent_hash_mismatch_measures_nothing(tmp_path, capsys):
+    dataset, manifest, results = synthetic_set(tmp_path)
+    assert independent(dataset, manifest, results) == 1  # no manifest at all
+    manifest.write_text("0" * 64 + "  evals/routing_independent.jsonl\n")
+    assert independent(dataset, manifest, results) == 1  # wrong hash
+    out = capsys.readouterr().out.strip().splitlines()
+    assert out == ["routing independent: hash mismatch, not measured"] * 2
+    assert not results.exists()
+
+
+def test_route_independent_counts_on_hand_example(tmp_path, capsys):
+    dataset, manifest, results = synthetic_set(tmp_path)
+    write_manifest(dataset, manifest)
+    assert independent(dataset, manifest, results) == 0
+    out = capsys.readouterr().out.strip().splitlines()
+    assert out == ["routing independent out_of_scope refused before retrieval: 2/3",
+                   "routing independent in_scope wrongly refused: 1/2"]
+    data = json.loads(results.read_text())
+    assert (data["out_of_scope_refused"], data["out_of_scope_total"]) == (2, 3)
+    assert (data["in_scope_wrongly_refused"], data["in_scope_total"]) == (1, 2)
+    assert data["out_of_scope_not_refused_ids"] == ["S-3"]
+    assert data["in_scope_wrongly_refused_ids"] == ["S-5"]
+
+
+def test_route_independent_results_are_deterministic_and_clean(tmp_path):
+    dataset, manifest, results = synthetic_set(tmp_path)
+    write_manifest(dataset, manifest)
+    independent(dataset, manifest, results)
+    first = results.read_bytes()
+    results.unlink()
+    independent(dataset, manifest, results)
+    assert results.read_bytes() == first
+    text = first.decode()
+    assert str(tmp_path) not in text and "/home/" not in text
+
+
+def test_route_independent_rejects_malformed_set(tmp_path, capsys):
+    dataset, manifest, results = synthetic_set(tmp_path)
+    dataset.write_text('{"id": "X", "question": "q", "expected": "maybe"}\n')
+    write_manifest(dataset, manifest)
+    assert independent(dataset, manifest, results) == 1
+    assert "not measured" in capsys.readouterr().out
+    assert not results.exists()

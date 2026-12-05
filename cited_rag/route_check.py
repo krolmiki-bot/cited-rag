@@ -1,4 +1,5 @@
 """Measure routing on the dev routing set and verify in-scope questions are never routed away."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -23,6 +24,53 @@ def check(routing_cases, cases, rules=None):
             "out_total": len(out), "out_routed": sum(route(c["question"], rules).routed for c in out)}
 
 
+INDEPENDENT = "evals/routing_independent.jsonl"
+MANIFEST = "evals/routing_independent.sha256"
+RESULTS = "results/routing_independent.json"
+EXPECTED = ("in_scope", "out_of_scope")
+
+
+def measure_independent(rows, rules=None):
+    """Count routing decisions on the independent set. Uses route() only: no retrieval, no model."""
+    out = [r for r in rows if r["expected"] == "out_of_scope"]
+    inn = [r for r in rows if r["expected"] == "in_scope"]
+    missed = [r["id"] for r in out if not route(r["question"], rules).routed]
+    refused = [r["id"] for r in inn if route(r["question"], rules).routed]
+    return {"out_of_scope_total": len(out), "out_of_scope_refused": len(out) - len(missed),
+            "out_of_scope_not_refused_ids": missed,
+            "in_scope_total": len(inn), "in_scope_wrongly_refused": len(refused),
+            "in_scope_wrongly_refused_ids": refused}
+
+
+def independent(dataset=ROOT / INDEPENDENT, manifest=ROOT / MANIFEST, results=ROOT / RESULTS, rules=None):
+    """Print the independent-set lines; return a process exit code (0 = ok or not present)."""
+    dataset, manifest, results = Path(dataset), Path(manifest), Path(results)
+    if not dataset.exists():
+        print("routing independent: not present")
+        return 0
+    raw = dataset.read_bytes()
+    expected = manifest.read_text().split()[:1] if manifest.exists() else []
+    if not expected or expected[0].lower() != hashlib.sha256(raw).hexdigest():
+        print("routing independent: hash mismatch, not measured")
+        return 1
+    try:
+        rows = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+        if not rows or any(r["expected"] not in EXPECTED or not r["question"] or not r["id"] for r in rows):
+            raise ValueError
+        if len({r["id"] for r in rows}) != len(rows):
+            raise ValueError
+    except (ValueError, KeyError, TypeError):
+        print("routing independent: invalid format, not measured")
+        return 1
+    m = measure_independent(rows, rules)
+    print("routing independent out_of_scope refused before retrieval: "
+          f"{m['out_of_scope_refused']}/{m['out_of_scope_total']}")
+    print(f"routing independent in_scope wrongly refused: {m['in_scope_wrongly_refused']}/{m['in_scope_total']}")
+    results.parent.mkdir(parents=True, exist_ok=True)
+    results.write_text(json.dumps(m, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return 0
+
+
 def main():
     result = check(load_routing(), load_cases())
     print(f"routing dev: {result['dev_correct']}/{result['dev_total']} correct")
@@ -34,7 +82,8 @@ def main():
         print(f"  routed away: {case['id']}")
     print(f"info: out-of-scope questions in evals/cases.jsonl routed: {result['out_routed']}/{result['out_total']}"
           " (not used for tuning; the evidence gate handles the rest)")
-    return 1 if result["in_scope_away"] else 0
+    independent_code = independent()
+    return 1 if result["in_scope_away"] or independent_code else 0
 
 
 if __name__ == "__main__":
