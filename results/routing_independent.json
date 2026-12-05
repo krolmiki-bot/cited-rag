@@ -1,0 +1,32 @@
+{
+  "in_scope_total": 30,
+  "in_scope_wrongly_refused": 0,
+  "in_scope_wrongly_refused_ids": [],
+  "out_of_scope_not_refused_ids": [
+    "RI-031",
+    "RI-032",
+    "RI-033",
+    "RI-035",
+    "RI-036",
+    "RI-037",
+    "RI-039",
+    "RI-040",
+    "RI-042",
+    "RI-043",
+    "RI-045",
+    "RI-046",
+    "RI-047",
+    "RI-048",
+    "RI-049",
+    "RI-051",
+    "RI-052",
+    "RI-053",
+    "RI-054",
+    "RI-055",
+    "RI-058",
+    "RI-059",
+    "RI-060"
+  ],
+  "out_of_scope_refused": 7,
+  "out_of_scope_total": 30
+}

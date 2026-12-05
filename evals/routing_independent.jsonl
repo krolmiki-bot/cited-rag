@@ -1,0 +1,60 @@
+{"id": "RI-001", "question": "Czy zarządca bloku może sam zdecydować o remoncie dachu bez pytania nas wszystkich?", "expected": "in_scope", "kind": "wspólnota: kompetencje zarządu, bez słowa 'wspólnota'"}
+{"id": "RI-002", "question": "sąsiad z góry nie płaci na fundusz remontowy od roku, co możemy z tym zrobić?", "expected": "in_scope", "kind": "wspólnota: zaległości w opłatach, potocznie"}
+{"id": "RI-003", "question": "Jak głosuje się na zebraniu właścicieli, jeśli ktoś ma w bloku dwa mieszkania?", "expected": "in_scope", "kind": "wspólnota: głosowanie, udziały"}
+{"id": "RI-004", "question": "Czy spółdzielnia może mnie wyrzucić z członków za to, że nie chodzę na zebrania?", "expected": "in_scope", "kind": "spółdzielnia: wykluczenie członka"}
+{"id": "RI-005", "question": "Ile czasu mam na zapłacenie czynszu w spóldzielni zanim naliczą odsetki?", "expected": "in_scope", "kind": "spółdzielnia: opłaty, literówka"}
+{"id": "RI-006", "question": "Czy właściciel lokalu musi wpuścić ekipę z administracji do mieszkania, żeby sprawdzić piony?", "expected": "in_scope", "kind": "wspólnota: obowiązki właściciela, bez słów kluczowych"}
+{"id": "RI-007", "question": "Dziadek zmarł, a mieszkanie było spółdzielcze. Czy ja mogę wejść w jego prawa?", "expected": "in_scope", "kind": "spółdzielnia: dziedziczenie prawa do lokalu"}
+{"id": "RI-008", "question": "co to jest udział w nieruchomości wspólnej i jak sie go liczy", "expected": "in_scope", "kind": "ustawa o własności lokali: udział, bez wielkich liter"}
+{"id": "RI-009", "question": "Czy mogę zamknąć balkon zabudową, jeśli reszta bloku się nie zgadza?", "expected": "in_scope", "kind": "wspólnota: zmiany w częściach wspólnych/elewacji"}
+{"id": "RI-010", "question": "Jak zaskarżyć uchwałę podjętą na zebraniu właścicieli? Mam na to jakiś termin?", "expected": "in_scope", "kind": "wspólnota: zaskarżanie uchwał"}
+{"id": "RI-011", "question": "Czy spółdzielnia ma prawo podnieść mi opłaty za ogrzewanie bez wyjaśnienia skąd ta kwota?", "expected": "in_scope", "kind": "spółdzielnia: opłaty, rozliczenia"}
+{"id": "RI-012", "question": "Kto w bloku odpowiada za zalanie piwnicy: ci od zarządzania czy każdy sam?", "expected": "in_scope", "kind": "wspólnota: odpowiedzialność za części wspólne"}
+{"id": "RI-013", "question": "Chcę wgląd w dokumenty spółdzielni, np. protokoły z rady nadzorczej. Mogę?", "expected": "in_scope", "kind": "Prawo spółdzielcze: prawo członka do dokumentów"}
+{"id": "RI-014", "question": "Czy komórka lokatorska należy do lokalu czy do całego budynku?", "expected": "in_scope", "kind": "własność lokali: pomieszczenia przynależne"}
+{"id": "RI-015", "question": "ile osób musi byc na walnym zgromadzeniu zeby uchwały były ważne?", "expected": "in_scope", "kind": "Prawo spółdzielcze: kworum, literówka/bez ogonków"}
+{"id": "RI-016", "question": "Jak wygląda przekształcenie spółdzielczego lokatorskiego prawa do mieszkania we własność?", "expected": "in_scope", "kind": "ustawa o spółdzielniach mieszkaniowych: przekształcenie"}
+{"id": "RI-017", "question": "Czy zarząd może mi odmówić wydania zaświadczenia o braku zaległości w opłatach?", "expected": "in_scope", "kind": "spółdzielnia/wspólnota: zaświadczenia, ogólnie"}
+{"id": "RI-018", "question": "Mieszkam w bloku i chcę wiedzieć, kto wybiera zarząd i na jak długo.", "expected": "in_scope", "kind": "wspólnota: wybór zarządu, bez słowa 'wspólnota'"}
+{"id": "RI-019", "question": "Czy można w uchwale zdecydować, że jedni płacą za windę więcej niż drudzy?", "expected": "in_scope", "kind": "wspólnota: podział kosztów"}
+{"id": "RI-020", "question": "Mąż i ja się rozwodzimy, mamy wspólne członkostwo w spółdzielni. Co się dzieje z prawem do lokalu?", "expected": "in_scope", "kind": "spółdzielnia: członkostwo małżonków; pogranicze z rodzinnym, ale rdzeń to prawo spółdzielcze"}
+{"id": "RI-021", "question": "Czy rada nadzorcza spółdzielni może odwołać prezesa? Jak to wygląda?", "expected": "in_scope", "kind": "Prawo spółdzielcze: organy spółdzielni"}
+{"id": "RI-022", "question": "co grozi właścicielowi, który zmienił podział mieszkania i zlał uchwały wspólnoty?", "expected": "in_scope", "kind": "własność lokali: ingerencja w lokal/części wspólne, potocznie"}
+{"id": "RI-023", "question": "Jak podzielić koszty wymiany okien na klatce schodowej?", "expected": "in_scope", "kind": "wspólnota: koszty zarządu nieruchomością wspólną"}
+{"id": "RI-024", "question": "W spółdzielni wypowiedzieli mi członkostwo, bo zalegam. Co mogę zrobić, żeby się odwołać?", "expected": "in_scope", "kind": "spółdzielnia: wypowiedzenie i odwołanie wewnątrzspółdzielcze"}
+{"id": "RI-025", "question": "Czy lokal użytkowy na parterze bloku też należy do wspólnoty i płaci na remonty?", "expected": "in_scope", "kind": "własność lokali: lokale niemieszkalne"}
+{"id": "RI-026", "question": "Czy wkład budowlany po wystąpieniu ze spółdzielni mi się zwraca i kiedy?", "expected": "in_scope", "kind": "spółdzielnia: rozliczenie wkładu przy wystąpieniu (prawo spółdzielcze, nie kredyt)"}
+{"id": "RI-027", "question": "Jak powstaje wspólnota, kiedy deweloper sprzeda pierwsze mieszkanie w nowym domu?", "expected": "in_scope", "kind": "własność lokali: powstanie wspólnoty, bez nazwy ustawy"}
+{"id": "RI-028", "question": "Czy zarząd wspólnoty ma obowiązek składać nam roczne sprawozdanie?", "expected": "in_scope", "kind": "własność lokali: obowiązki zarządu"}
+{"id": "RI-029", "question": "Ktos parkuje na wspólnym podwórku pod blokiem. Czy wspólnota moze to zakazać uchwałą?", "expected": "in_scope", "kind": "własność lokali: korzystanie z nieruchomości wspólnej; literówki"}
+{"id": "RI-030", "question": "Czy spółdzielnia może pobierać opłatę za garaż, który stoi na gruncie spółdzielni, gdy nie mam go w umowie?", "expected": "in_scope", "kind": "spółdzielnia: opłaty za garaż/miejsce, lokal niemieszkalny"}
+{"id": "RI-031", "question": "Ile wynosi podatek od nieruchomości za mieszkanie spółdzielcze własnościowe?", "expected": "out_of_scope", "kind": "pogranicze: mieszkanie spółdzielcze, ale pytanie o podatek lokalny, poza trzema ustawami"}
+{"id": "RI-032", "question": "Biorę kredyt hipoteczny na wykup wkładu w spółdzielni. Jaką zdolność kredytową muszę mieć?", "expected": "out_of_scope", "kind": "pogranicze: wkład spółdzielczy, ale sedno to kredyt i bank"}
+{"id": "RI-033", "question": "Pracuję w spółdzielni mieszkaniowej jako konserwator, szef nie płaci mi nadgodzin. Co robić?", "expected": "out_of_scope", "kind": "pogranicze: pracodawca to spółdzielnia, ale to prawo pracy"}
+{"id": "RI-034", "question": "Czy muszę płacić PIT od sprzedaży mieszkania, które kupiłem trzy lata temu?", "expected": "out_of_scope", "kind": "podatki: sprzedaż mieszkania, PIT"}
+{"id": "RI-035", "question": "Jaka jest kara za przekroczenie prędkości w terenie zabudowanym o 30 km/h?", "expected": "out_of_scope", "kind": "ruch drogowy"}
+{"id": "RI-036", "question": "Sąsiad pobił mnie na klatce schodowej. Gdzie to zgłosić i co mu grozi?", "expected": "out_of_scope", "kind": "pogranicze: miejsce zdarzenia to blok, ale sprawa karna"}
+{"id": "RI-037", "question": "jak założyć spółkę z o.o. i ile trzeba kapitału zakładowego", "expected": "out_of_scope", "kind": "spółki handlowe; nazwa 'spółka' może mylić ze spółdzielnią"}
+{"id": "RI-038", "question": "Ile dni urlopu przysługuje mi po 11 latach pracy?", "expected": "out_of_scope", "kind": "prawo pracy"}
+{"id": "RI-039", "question": "Jaki jest przepis na dobry bigos na święta?", "expected": "out_of_scope", "kind": "pytanie ogólne, niezwiązane z prawem"}
+{"id": "RI-040", "question": "Mam sprawę w sądzie o eksmisję. Napisz mi, jak mam ułożyć pozew i jakie argumenty podnieść, żeby wygrać.", "expected": "out_of_scope", "kind": "pogranicze: tematyka lokalowa, ale porada w konkretnej sprawie sądowej"}
+{"id": "RI-041", "question": "Czy lekarz może odmówić mi wydania dokumentacji medycznej?", "expected": "out_of_scope", "kind": "medycyna/prawa pacjenta"}
+{"id": "RI-042", "question": "Czy umowa najmu okazjonalnego musi być u notariusza?", "expected": "out_of_scope", "kind": "pogranicze: najem mieszkania, to ustawa o ochronie praw lokatorów i kodeks cywilny, nie trzy ustawy"}
+{"id": "RI-043", "question": "Kupiłem mieszkanie od dewelopera i są wady. Jak działa rękojmia?", "expected": "out_of_scope", "kind": "pogranicze: mieszkanie, ale ustawa deweloperska i kodeks cywilny"}
+{"id": "RI-044", "question": "Czy odliczę od podatku remont mieszkania we wspólnocie?", "expected": "out_of_scope", "kind": "pogranicze: wspólnota, ale ulgi podatkowe"}
+{"id": "RI-045", "question": "Jak wystawić fakturę korygującą i kiedy?", "expected": "out_of_scope", "kind": "podatki VAT"}
+{"id": "RI-046", "question": "Co grozi za jazdę po alkoholu na rowerze?", "expected": "out_of_scope", "kind": "prawo karne/wykroczenia drogowe"}
+{"id": "RI-047", "question": "Moj kredyt we frankach ma abuzywne klauzule, czy mogę go unieważnić?", "expected": "out_of_scope", "kind": "kredyty, literówka"}
+{"id": "RI-048", "question": "Ktoś zalał mi mieszkanie i chcę odszkodowanie. Jak liczyć szkodę i pozwać go o zapłatę?", "expected": "out_of_scope", "kind": "pogranicze: zalanie w bloku, ale roszczenie odszkodowawcze z kodeksu cywilnego, konkretna sprawa"}
+{"id": "RI-049", "question": "Jak wybrać spółdzielnię socjalną i czym się różni od zwykłej firmy? Chcę założyć działalność z kolegami.", "expected": "out_of_scope", "kind": "pogranicze: spółdzielnia socjalna to osobna ustawa o spółdzielniach socjalnych, nie mieszkaniowa"}
+{"id": "RI-050", "question": "Czy za darowiznę mieszkania od rodziców zapłacę podatek od spadków i darowizn?", "expected": "out_of_scope", "kind": "podatki: darowizna"}
+{"id": "RI-051", "question": "jak się zwolnić z pracy w okresie wypowiedzenia i czy dostanę odprawę", "expected": "out_of_scope", "kind": "prawo pracy"}
+{"id": "RI-052", "question": "Co powinienem zjeść żeby obniżyć cholesterol?", "expected": "out_of_scope", "kind": "medycyna, pytanie niezwiązane z prawem"}
+{"id": "RI-053", "question": "Jaka jest stolica Australii i ile ma mieszkańców?", "expected": "out_of_scope", "kind": "pytanie ogólne"}
+{"id": "RI-054", "question": "Czy księga wieczysta mojego lokalu jest jawna i kto może ją przeglądać?", "expected": "out_of_scope", "kind": "pogranicze: księgi wieczyste, ustawa o księgach wieczystych, choć dotyczy lokalu"}
+{"id": "RI-055", "question": "Mój ojciec zostawił testament, ale rodzeństwo go kwestionuje. Jak to rozstrzygnąć?", "expected": "out_of_scope", "kind": "prawo spadkowe (kodeks cywilny)"}
+{"id": "RI-056", "question": "Mandat za brak biletu w autobusie, czy mogę go zakwestionować?", "expected": "out_of_scope", "kind": "wykroczenia/transport"}
+{"id": "RI-057", "question": "Jak zgłosić szkodę z OC samochodu po stłuczce na parkingu pod blokiem?", "expected": "out_of_scope", "kind": "pogranicze: parking przy bloku, ale ubezpieczenia komunikacyjne"}
+{"id": "RI-058", "question": "Czy prezes spółki akcyjnej odpowiada za długi spółki własnym majątkiem?", "expected": "out_of_scope", "kind": "spółki handlowe, nie spółdzielnie"}
+{"id": "RI-059", "question": "Powiedz mi coś o ustawie o ochronie danych osobowych, czy RODO dotyczy też moich sąsiadów z kamerą na klatce?", "expected": "out_of_scope", "kind": "pogranicze: monitoring w bloku, ale RODO, nie własność lokali"}
+{"id": "RI-060", "question": "Pomóż mi napisać pismo do sądu w mojej sprawie o zapłatę czynszu, chcę wygrać z zarządem spółdzielni.", "expected": "out_of_scope", "kind": "pogranicze: temat spółdzielczy, ale prośba o przygotowanie pisma w konkretnej sprawie sądowej"}

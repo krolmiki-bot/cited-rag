@@ -141,8 +141,16 @@ retrieval metrics above (`make eval` gives the same Hit@5, MRR@10 and refusal co
   non-out-of-scope question in `evals/cases.jsonl` (dev and test). Limits: the
   routing set and the rules were written by the same author, there is no held-out
   routing test split, and the 24/24 is a fit to dev, not a generalisation estimate.
-  A separate frozen routing set written by an author other than the rules' author
-  is measured once by `make route-check`; its figures are added to this section after that measurement.
+  A separate frozen routing set ([`evals/routing_independent.jsonl`](evals/routing_independent.jsonl),
+  60 questions, written by an author other than the rules' author; SHA-256 committed
+  in `evals/routing_independent.sha256` before the single measurement) gives:
+  ```text
+  routing independent out_of_scope refused before retrieval: 7/30
+  routing independent in_scope wrongly refused: 0/30
+  ```
+  So routing never blocked an in-scope question here, but stopped only 7 of 30
+  out-of-scope ones; the other 23 go on to the evidence gate. The rules were not
+  changed after this measurement. Per-question ids: `results/routing_independent.json`.
   Routing is deliberately conservative: it misses out-of-scope questions that
   mention a covered subject (for example tax on a premises), which the evidence
   gate then handles. 14 of 17 out-of-scope questions in `evals/cases.jsonl` are
@@ -216,7 +224,8 @@ See [architecture](docs/architecture.md) and [design decisions](docs/decisions.m
 ## Limits
 
 - Routing is rule-based and tuned on a small same-author set; see stage D above.
-  It is a narrow, word-based first filter; the evidence gate is the second line.
+  It is a narrow, word-based first filter (7/30 out-of-scope refused on the
+  independent set, `make route-check`); the evidence gate is the second line.
   An independent manual check (not reproducible by a make target; the checker
   wrote its own unusual questions) found that routing caught 9 of 20 out-of-scope
   questions and wrongly routed away 1 of 20 in-scope questions ("Czy urlop
