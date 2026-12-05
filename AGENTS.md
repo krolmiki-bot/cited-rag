@@ -8,6 +8,7 @@ Run commands from the repository root.
 - `make eval`: reproduce retrieval measurements.
 - `make calibrate`: propose thresholds on dev only.
 - `make route-check`: measure routing of out-of-scope questions (dev routing set; in-scope questions must never be routed away).
+- `make route-funnel`: measure the whole refusal path (routing, retrieval, evidence gate) on the frozen independent set; measured once, never tune on it.
 - `.venv/bin/python -m cited_rag.cli index --corpus DIR --db FILE`: incremental index, embeds only new or changed fragments.
 - `make faithfulness-estimate`: offline estimate of optional API costs.
 

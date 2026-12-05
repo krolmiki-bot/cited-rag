@@ -187,7 +187,7 @@ retrieval metrics above (`make eval` gives the same Hit@5, MRR@10 and refusal co
 
 Apple Silicon laptop, CPU, Python 3.11; measured 2026-12-02.
 Index: 946 fragments, 813 searchable and 133 inactive (`make index`).
-Tests: 66 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
+Tests: 70 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
 
 | Variant | Hit@5 | MRR@10 |
 |---|---:|---:|
