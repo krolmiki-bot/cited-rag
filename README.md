@@ -1,46 +1,30 @@
 # Cited RAG — Polish legislation with evidence
 
-A CLI for housing cooperatives, property managers and legal knowledge teams that retrieves the exact Polish article for a question, links the official text, and refuses when its evidence gate finds insufficient support.
+Find the relevant legal provision for housing questions, with a source link instead of an unsupported guess.
 
-**Result** (held-out test, hybrid+rerank): Hit@5 **29/32**, correct refusals **5/8** (false premises **0/3**), false refusals **1/32**.  
-**Status:** retrieval and refusal measured; answer faithfulness with a live model not measured yet (needs an API key). On an independent set of everyday-language questions it over-refuses: 11/30 in-scope questions refused (`make route-funnel`, see Limits).
+## The problem
 
-These come from small samples (n=32, n=8, n=3): a signal, not proof. The approximate 95% Wilson interval for Hit@5 is
-75.8%–96.8%; for refusals 5/8 it is 30.6%–86.3%, for false premises 0/3 it is 0.0%–56.2%. Reproduce with
-`make eval` (counts) and this one-liner (intervals):
-```sh
-python3 -c "from math import sqrt;z=1.96
-for k,n in((29,32),(5,8),(0,3)):p=k/n;d=1+z*z/n;c=p+z*z/(2*n);m=z*sqrt(p*(1-p)/n+z*z/(4*n*n));print(f'{k}/{n}: {(c-m)/d:.1%} to {(c+m)/d:.1%}')"
-```
-These are retrieval results, not legal-answer accuracy.
+Residents and property managers ask questions about housing cooperatives and owners' associations.
+A general chatbot can give a confident answer without a source, and it can be wrong.
+Searching through legislation by hand takes time.
 
-```mermaid
-flowchart LR
-    A[Bundled ELI texts] --> B[Article parser]
-    B --> C[(SQLite FTS5 + embeddings)]
-    Q[Question] --> Z{Topic routing}
-    Z -->|Out of scope| H
-    Z -->|In scope| D[BM25 + cosine]
-    C --> D
-    D --> F[Rank fusion]
-    F --> R[Optional rerank]
-    R --> G{Evidence + inactive provision check}
-    G -->|Insufficient| H[Refusal]
-    G -->|Sufficient| I[Cited excerpts]
-    I --> K{Cost limit}
-    K -->|Over max_usd_per_answer| T
-    K -->|Within limit| J[Optional LLM + citation validation]
-    H --> T[Local trace]
-    I --> T
-    J --> T
-```
+## The solution
+
+The tool first checks whether a question is about a topic it covers.
+It searches the legislation and shows the most relevant excerpts, article numbers and links to official texts.
+If the evidence is too weak, it refuses instead of guessing.
+An optional language model writes an answer with citations to the retrieved provisions.
+
+**Result** (held-out test, hybrid+rerank): Hit@5 **29/32**, correct refusals **5/8** (false premises **0/3**), false refusals **1/32** (`make eval`).
+**Status:** retrieval and refusal measured; live-model answer faithfulness not measured. On an independent everyday-language set, **11/30 in-scope questions were wrongly refused** (`make route-funnel`).
+
+![Actual demo: Polish question, cited excerpts and official PDF links](docs/img/01-cited-demo.png)
+*First question from `make demo`, with all three displayed candidates. Excerpts are evidence, not a legal answer.*
 
 ## Quickstart
 
-Python 3.11, SQLite with FTS5, CPU laptop. First setup needs internet to install
-dependencies and download two public models (about 2 min on the review laptop;
-run `time make setup` to measure yours). Thereafter the demo and benchmark run
-offline with no API fee.
+**Requirements:** Python 3.11, SQLite with FTS5, CPU laptop.
+First setup needs internet to install dependencies and download models (about 2 min on the review laptop; measure with `time make setup`). After setup, no API key or API fee is needed for local search and refusals.
 
 ```sh
 make setup
@@ -48,46 +32,57 @@ make demo
 make eval
 ```
 
+Optional paid generation: supply `ANTHROPIC_API_KEY` in the shell and omit `--retrieval-only` from an ask command. The question and excerpts go to Claude.
+The estimated answer + judge cost is $0.74 for 34 answers and 102 judge calls (scenario, not measured; `make faithfulness-estimate`), about $0.022 per answer including judging. The default pre-call estimate limit for generation alone is $0.05, not a guaranteed billing cap.
+
+## Who is this for
+
+- Property managers and cooperative staff who need to locate a relevant provision quickly.
+- Legal knowledge teams exploring workflows that retain the source for verification.
+- Developers evaluating an evidence-first retrieval and refusal pipeline.
+
 ## What it does
 
-Searches three bundled Polish acts and returns ranked excerpts, citations and
-official PDF links. The demo uses hybrid+rerank and prints the held-out benchmark
-after three in-scope examples and an out-of-scope refusal.
+Searches three bundled Polish acts and returns ranked excerpts, citations and official PDF links. The demo uses hybrid+rerank for three in-scope examples and an out-of-scope refusal; it also prints the stored test benchmark.
 
 ```sh
 .venv/bin/python -m cited_rag.cli ask "Po co w ogóle istnieje spółdzielnia mieszkaniowa?" --rerank --retrieval-only
-.venv/bin/python -m cited_rag.cli ask "Kiedy i w jakiej formie zarząd zawiadamia każdego właściciela lokalu o terminie zebrania?" --rerank --retrieval-only
 ```
 
-Actual output of `make demo` (first candidate of each question shown; the other
-candidates and the trace line are omitted):
-```text
-Q: Po co w ogóle istnieje spółdzielnia mieszkaniowa?
-Jest podstawa (kandydaci powyżej progu; nie jest to odpowiedź prawna).
-  [Ustawa o spółdzielniach mieszkaniowych, art. 1, ust. 1] https://api.sejm.gov.pl/eli/acts/DU/2026/889/text/T/D20260889L.pdf
-  Celem spółdzielni mieszkaniowej, zwanej dalej „spółdzielnią”, jest zaspokajanie potrzeb mieszkaniowych i innych potrzeb członków oraz ich rodzin, przez dostarczanie członkom samodzielnych lokali mieszkalnych lub domów je…
-  score=0.0164; bm25=None; cosine=0.892625093460083
+![Actual refusals at routing and evidence stages](docs/img/02-refusals.png)
+*The Sun question is refused before retrieval; the building-fee question is wrongly refused by the evidence gate (test q06).*
 
-Q: Kiedy i w jakiej formie zarząd zawiadamia każdego właściciela lokalu o terminie zebrania?
-Jest podstawa (kandydaci powyżej progu; nie jest to odpowiedź prawna).
-  [Ustawa o własności lokali, art. 32, ust. 1] https://api.sejm.gov.pl/eli/acts/DU/2026/232/text/T/D20260232L.pdf
-  O zebraniu ogółu właścicieli lokali zarząd lub zarządca, któremu zarząd nieruchomością wspólną powierzono w sposób określony w art. 18 ust. 1, zawiadamia każdego właściciela lokalu na piśmie przynajmniej na tydzień przed…
-  score=0.0328; bm25=21.86891091897666; cosine=0.9219822883605957
+## The agent layer
+
+- **Routing:** [route.py](cited_rag/route.py) uses [topic rules](config/routing.json) to refuse selected out-of-scope questions before search or any API call (zero API cost). Measure with `make route-check`: 24/24 dev routing cases correct and 0/69 in-scope cases routed away.
+- **Evidence decision:** [gate.py](cited_rag/gate.py) checks the strength of evidence and explicitly cited inactive provisions; weak evidence leads to refusal.
+- **Cost control:** [config.py](cited_rag/config.py) sets `max_usd_per_answer` (default $0.05); above the estimated limit, return excerpts without calling the model.
+- **Trace:** `.venv/bin/python -m cited_rag.cli trace show <id>` shows the local query record, decisions, citations, timings and cost estimate or usage when available.
+- **add-act** ([skill](.agents/skills/add-act/SKILL.md)): add an official act and verify a citation using incremental indexing (`index --corpus`).
+- **refresh-results** ([skill](.agents/skills/refresh-results/SKILL.md)): rerun the benchmark and reconcile README with results without tuning on test.
+- **label-checker** ([agent](.claude/agents/label-checker.md)): audit expected citations against the corpus and report questionable labels without modifying the benchmark.
+- These are deterministic runtime decisions, not autonomous LLM agents; the skills and reviewer support repository maintenance.
+See [stage D details](docs/stage-d.md) for the incremental index, cost assumptions and routing measurements.
+
+```mermaid
+flowchart LR
+    Q[Question] --> Z{Topic routing}
+    Z -->|Refuse| H[Refusal]
+    Z -->|Continue| D[Hybrid retrieval]
+    C[(Indexed official texts)] --> D
+    D --> R[Optional rerank]
+    R --> G{Evidence gate}
+    G -->|Insufficient or inactive| H
+    G -->|Sufficient| I[Cited excerpts]
+    I --> K{Estimated cost limit}
+    K -->|Within limit, if enabled| J[Optional LLM + citation validation]
+    K -->|Over limit or disabled| T[Local trace]
+    H --> T
+    J -->|Invalid citations or model refusal| H
+    J -->|Cited answer| T
 ```
 
-Optional paid generation: supply `ANTHROPIC_API_KEY` in the shell and omit
-`--retrieval-only`. The question and excerpts go to Claude; claims must cite
-the supplied provisions. The demo always disables the key.
-Inspect the local query trace with the ID printed by the CLI:
-
-```sh
-.venv/bin/python -m cited_rag.cli trace show <id>
-```
-
-Traces record ranked citations, source links, scores, decisions, timings and
-estimated API cost from reported tokens. `traces/queries.jsonl` is ignored by git;
-questions may contain sensitive information. Keep traces private and delete
-them when no longer needed.
+Traces are local and ignored by git; keep them private and delete when no longer needed. To regenerate these screenshots after setup, run `.venv/bin/python scripts/screenshots.py` on macOS with Chrome installed.
 
 ## How it works
 
@@ -98,18 +93,13 @@ them when no longer needed.
   semantic matches. Reciprocal rank fusion combines ranks, not incompatible
   score scales.
 - **Reranking:** a pinned multilingual
-  [mMiniLM cross-encoder](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1)
-  (Apache-2.0) compares the first 20 candidates against the question, improving
-  ranking at extra CPU cost. `--mode bm25|dense|hybrid` selects retrieval;
-  `--rerank` adds the cross-encoder to hybrid.
+  [mMiniLM cross-encoder](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) (Apache-2.0) compares the first 20 candidates against the question, improving ranking at extra CPU cost.
+  `--mode bm25|dense|hybrid` selects retrieval; `--rerank` adds the cross-encoder to hybrid.
 - **Evidence gate:** explicitly named inactive provisions are refused first.
   Each mode uses its strongest raw evidence score among the first five
-  candidates (hybrid checks lexical evidence and cosine similarity).
-  Thresholds are fitted only on dev with a 10% false-refusal cap.
-  Reproduce with `make calibrate`; see [protocol](evals/calibration.md).
+  candidates (hybrid checks lexical evidence and cosine similarity). Thresholds are fitted only on dev with a 10% false-refusal cap (`make calibrate`; [protocol](evals/calibration.md)).
 - **Optional generation:** validates exact citation strings and refuses invalid
-  output. A citation alone does not prove a claim, so a separate model judge
-  checks sentence-level support in the evaluation.
+  output. A citation alone does not prove a claim; a separate model judge checks sentence-level support in the evaluation.
 
 ### Corpus and rights
 
@@ -120,71 +110,12 @@ Official ELI consolidated texts retrieved 2026-12-02:
 Sources, dates and hashes: [manifest](corpus/manifest.json). Normative acts are excluded from copyright by [article 4(1)](https://api.sejm.gov.pl/eli/acts/DU/2025/24/text.pdf);
 MIT covers the code. Refresh with `make fetch` (curl, pdftotext) and `make index`.
 
-## Three patterns for safety and cost (stage D)
-
-Written from scratch for this repo; all three run offline and none changes the
-retrieval metrics above (`make eval` gives the same Hit@5, MRR@10 and refusal counts).
-
-- **Routing before retrieval.** Questions on topics the system does not cover
-  (tax, criminal law, advice in a specific court case, medicine, labour law, ...)
-  are refused with a stated reason before any search and before any model call.
-  Rules live in [`config/routing.json`](config/routing.json): a topic rule fires
-  only if the question names none of the covered subjects (cooperatives, premises,
-  property), so words like "podatek" or "pozew" inside an in-scope question do not
-  route it away. The demo shows the line `routed: refused before retrieval`.
-  Measure with `make route-check`:
-  ```text
-  routing dev: 24/24 correct
-  in-scope questions routed away: 0/69
-  ```
-  The 24 dev questions are in [`evals/routing.jsonl`](evals/routing.jsonl); the 69 are every
-  non-out-of-scope question in `evals/cases.jsonl` (dev and test). Limits: the
-  routing set and the rules were written by the same author, there is no held-out
-  routing test split, and the 24/24 is a fit to dev, not a generalisation estimate.
-  A separate frozen routing set ([`evals/routing_independent.jsonl`](evals/routing_independent.jsonl),
-  60 questions, written by a separate AI agent that saw neither the routing rules
-  nor the other question sets; SHA-256 committed in `evals/routing_independent.sha256`
-  before the single measurement) gives:
-  ```text
-  routing independent out_of_scope refused before retrieval: 7/30
-  routing independent in_scope wrongly refused: 0/30
-  ```
-  Routing is a deliberately conservative first filter: it wrongly refused 0 of 30
-  in-scope questions and stopped 7 of 30 out-of-scope ones before retrieval; the
-  other 23 go on to the evidence gate. Small sample: Wilson 95% intervals are
-  11.8%–40.9% (7/30) and 0.0%–11.4% (0/30), same one-liner as above with `(7,30),(0,30)`.
-  The rules were not changed after this measurement. Per-question ids: `results/routing_independent.json`.
-  Whole funnel (routing, then hybrid+rerank retrieval and the evidence gate, no model call;
-  `make route-funnel`, ids in `results/routing_funnel.json`): 28/30 out-of-scope questions
-  are refused by routing or the evidence gate, and 11/30 in-scope questions are refused
-  by one of them. Those 11 are wrong refusals by the set's labels (written by a model,
-  not checked by a lawyer); they are everyday questions such as "Czy zarządca bloku może
-  sam zdecydować o remoncie dachu…" (the set's `kind` field marks 5 of the 11 as
-  colloquial, typo or keyword-free wording). Wilson 95% intervals: 78.7%–98.2% (28/30)
-  and 21.9%–54.5% (11/30). The gate was not changed after this measurement.
-  Routing is deliberately conservative: it misses out-of-scope questions that
-  mention a covered subject (for example tax on a premises), which the evidence
-  gate then handles. 14 of 17 out-of-scope questions in `evals/cases.jsonl` are
-  routed (informational, not used for tuning).
-- **Cost limit per answer.** Before a model call the code estimates its cost offline
-  (`cited_rag/estimate.py`, no network) and compares it with `max_usd_per_answer`
-  (`cited_rag/config.py`, default 0.05 USD, override with the `MAX_USD_PER_ANSWER`
-  environment variable). Above the limit the answer is the cited provisions only,
-  with a note, and the model is not called. The estimate and the limit are in the
-  trace next to the actual cost. The estimate is a scenario (three sentences
-  citing every excerpt), not a tokenizer measurement. Not tested against a real API
-  response, because stage D makes no paid calls.
-- **Adding an act without a full re-embed.** Only new or changed fragments are
-  embedded; unchanged ones keep their stored vectors, and an act removed from the
-  manifest leaves the index:
-  ```sh
-  .venv/bin/python -m cited_rag.cli index --corpus corpus --db .cache/index.sqlite
-  # index: embedded 0 fragments, reused 813 fragments
-  ```
-  A different embedding model or index schema re-embeds everything. `make index`
-  still rebuilds the whole index.
-
 ## Results
+
+![Actual independent routing and evidence funnel measurements](docs/img/03-routing-funnel.png)
+*Reproduce with `make route-funnel`: two out-of-scope questions still pass, and 11 in-scope questions are wrongly refused.*
+
+The samples are small; these are retrieval and refusal results, not legal-answer accuracy. See [confidence intervals](docs/stage-d.md#small-sample-uncertainty).
 
 Apple Silicon laptop, CPU, Python 3.11; measured 2026-12-02.
 Index: 946 fragments, 813 searchable and 133 inactive (`make index`).
@@ -224,17 +155,9 @@ scores does not do: the cited provision is on topic, so the score passes.
   scenario, not measurement); reproduce offline with `make faithfulness-estimate`.
   [Assumptions and judge validation](evals/faithfulness.md).
 
-## Working with agents
-
-- **add-act:** In Claude Code, use `/add-act DU/1964/93`; in Codex, ask to use the add-act skill with the ELI address.
-- **refresh-results:** In Claude Code, use `/refresh-results`; in Codex, ask to use the refresh-results skill.
-- **label-checker:** In Claude Code, ask for the label-checker agent; in Codex, ask to follow its instructions in `.claude/agents/label-checker.md`.
-
-See [architecture](docs/architecture.md) and [design decisions](docs/decisions.md).
-
 ## Limits
 
-- Routing is rule-based and tuned on a small same-author set; see stage D above.
+- Routing is rule-based and tuned on a small same-author set; see [stage D](docs/stage-d.md).
   It is a narrow, word-based first filter (7/30 out-of-scope refused, 0/30 in-scope
   wrongly refused on the independent set, `make route-check`); the evidence gate is
   the second line. An earlier manual spot check (not reproducible) also found one
