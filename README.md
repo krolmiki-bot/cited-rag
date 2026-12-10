@@ -15,11 +15,10 @@ It searches the legislation and shows the most relevant excerpts, article number
 If the evidence is too weak, it refuses instead of guessing.
 An optional language model writes an answer with citations to the retrieved provisions.
 
-**Result** (held-out test, hybrid+rerank): Hit@5 **29/32**, correct refusals **5/8** (false premises **0/3**), false refusals **1/32** (`make eval`).
-**Status:** retrieval and refusal measured; live-model answer faithfulness not measured. On an independent everyday-language set, **11/30 in-scope questions were wrongly refused** (`make route-funnel`).
+**What to expect:** on 32 held-out test questions the right article was among the top 5 results in **29** (Hit@5 29/32); 5 of 8 questions that should be refused were refused, and questions built on a false premise were not caught (0 of 3). Everyday wording is the weak spot: on an independent set of 30 ordinary in-scope questions, **11 were wrongly refused**. This measures search and refusal only; answers written by a language model are not measured yet. Questions and labels were written by AI, not by lawyers. (`make eval`, `make route-funnel`)
 
 ![Actual demo: Polish question, cited excerpts and official PDF links](docs/img/01-cited-demo.png)
-*First question from `make demo`, with all three displayed candidates. Excerpts are evidence, not a legal answer.*
+*First question from `make demo`, with all three displayed candidates. Excerpts are evidence, not a legal answer. How to read it: "Jest podstawa" means "evidence found"; lines starting with `score=` are internal ranking values; each excerpt is the act's own text with a link to the official PDF.*
 
 ## Quickstart
 
