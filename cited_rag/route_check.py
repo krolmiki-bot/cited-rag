@@ -1,4 +1,5 @@
-"""Measure routing on the dev routing set and verify in-scope questions are never routed away."""
+"""Measure routing on the dev and independent sets."""
+import argparse
 import hashlib
 import json
 import sys
@@ -42,7 +43,8 @@ def measure_independent(rows, rules=None):
             "in_scope_wrongly_refused_ids": refused}
 
 
-def independent(dataset=ROOT / INDEPENDENT, manifest=ROOT / MANIFEST, results=ROOT / RESULTS, rules=None):
+def independent(dataset=ROOT / INDEPENDENT, manifest=ROOT / MANIFEST, results=ROOT / RESULTS,
+                rules=None, *, write_results=True):
     """Print the independent-set lines; return a process exit code (0 = ok or not present)."""
     dataset, manifest, results = Path(dataset), Path(manifest), Path(results)
     if not dataset.exists():
@@ -66,12 +68,16 @@ def independent(dataset=ROOT / INDEPENDENT, manifest=ROOT / MANIFEST, results=RO
     print("routing independent out_of_scope refused before retrieval: "
           f"{m['out_of_scope_refused']}/{m['out_of_scope_total']}")
     print(f"routing independent in_scope wrongly refused: {m['in_scope_wrongly_refused']}/{m['in_scope_total']}")
-    results.parent.mkdir(parents=True, exist_ok=True)
-    results.write_text(json.dumps(m, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if write_results:
+        results.parent.mkdir(parents=True, exist_ok=True)
+        results.write_text(json.dumps(m, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return 0
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--no-write", action="store_true", help="Print measurements without updating the results file")
+    args = parser.parse_args(argv)
     result = check(load_routing(), load_cases())
     print(f"routing dev: {result['dev_correct']}/{result['dev_total']} correct")
     for case in result["dev_wrong"]:
@@ -82,7 +88,7 @@ def main():
         print(f"  routed away: {case['id']}")
     print(f"info: out-of-scope questions in evals/cases.jsonl routed: {result['out_routed']}/{result['out_total']}"
           " (not used for tuning; the evidence gate handles the rest)")
-    independent_code = independent()
+    independent_code = independent(write_results=not args.no_write)
     return 1 if result["in_scope_away"] or independent_code else 0
 
 

@@ -7,11 +7,23 @@ export HF_HUB_DISABLE_IMPLICIT_TOKEN := 1
 export TOKENIZERS_PARALLELISM := false
 export PIP_CACHE_DIR := $(CURDIR)/.cache/pip
 
-.PHONY: setup demo test index fetch eval
+.PHONY: setup quickstart demo test index fetch eval
 setup:
+	rm -f $(VENV)/.setup-complete
 	$(PYTHON) -m venv $(VENV)
+ifeq ($(shell uname -s)-$(shell uname -m),Linux-x86_64)
+	$(PY) -m pip install "$$(sed -n '/^torch==/p' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
+endif
 	$(PY) -m pip install -r requirements.txt
 	$(PY) -m cited_rag.rerank
+	touch "$$HF_HOME/.cited-rag-models-ready" $(VENV)/.setup-complete
+
+# The demo builds the index on first use and reuses it on later runs.
+quickstart:
+	@if [ ! -x "$(PY)" ] || [ ! -f "$(VENV)/.setup-complete" ] || \
+	    [ ! -f "$$HF_HOME/.cited-rag-models-ready" ]; then $(MAKE) setup; fi
+	$(MAKE) demo
+	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.route_check --no-write
 
 demo:
 	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.cli demo --rerank

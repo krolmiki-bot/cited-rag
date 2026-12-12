@@ -22,14 +22,15 @@ An optional language model writes an answer with citations to the retrieved prov
 
 ## Quickstart
 
-**Requirements:** Python 3.11, SQLite with FTS5, CPU laptop.
-First setup needs internet to install dependencies and download models (about 2 min on the review laptop; measure with `time make setup`). After setup, no API key or API fee is needed for local search and refusals.
+**Requirements:** Make, Python 3.11 with SQLite FTS5, a CPU and internet access for the first setup. No API key or API fee is needed.
 
 ```sh
-make setup
-make demo
-make eval
+make quickstart
 ```
+
+Run from the repository root after cloning. The first run installs dependencies, downloads the models and builds the index. It shows cited excerpts and a refusal, then runs a live routing check. The routing check measures the rules that run before retrieval. Use `make eval` for the full retrieval and refusal benchmark.
+
+On an Apple M5 Mac with 16 GiB RAM (macOS, 2026-12-12), `time make quickstart` took 1 min 33 s from a clean clone and about 4 s on a repeat run. The fresh download caches held about 1.1 GiB of files, including 940 MiB of models. The installed Python environment used another 921 MiB.
 
 Optional paid generation: supply `ANTHROPIC_API_KEY` in the shell and omit `--retrieval-only` from an ask command. The question and excerpts go to Claude.
 The estimated answer + judge cost is $0.74 for 34 answers and 102 judge calls (scenario, not measured; `make faithfulness-estimate`), about $0.022 per answer including judging. The default pre-call estimate limit for generation alone is $0.05, not a guaranteed billing cap.
@@ -118,7 +119,7 @@ The samples are small; these are retrieval and refusal results, not legal-answer
 
 Apple Silicon laptop, CPU, Python 3.11; measured 2026-12-02.
 Index: 946 fragments, 813 searchable and 133 inactive (`make index`).
-Tests: 70 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
+Tests: 71 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
 
 | Variant | Hit@5 | MRR@10 |
 |---|---:|---:|

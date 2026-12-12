@@ -146,6 +146,17 @@ def test_route_independent_counts_on_hand_example(tmp_path, capsys):
     assert data["in_scope_wrongly_refused_ids"] == ["S-5"]
 
 
+def test_route_independent_can_report_without_writing(tmp_path, capsys):
+    dataset, manifest, results = synthetic_set(tmp_path)
+    write_manifest(dataset, manifest)
+    results.parent.mkdir()
+    results.write_text("existing report")
+
+    assert independent(dataset, manifest, results, write_results=False) == 0
+    assert "wrongly refused: 1/2" in capsys.readouterr().out
+    assert results.read_text() == "existing report"
+
+
 def test_route_independent_results_are_deterministic_and_clean(tmp_path):
     dataset, manifest, results = synthetic_set(tmp_path)
     write_manifest(dataset, manifest)
