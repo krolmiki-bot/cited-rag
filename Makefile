@@ -32,6 +32,7 @@ index:
 	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.cli index
 
 test:
+	mkdir -p .cache
 	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m pytest -q --basetemp=.cache/pytest-tmp
 
 fetch:
