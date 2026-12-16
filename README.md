@@ -2,6 +2,8 @@
 
 Find the relevant legal provision for housing questions, with a source link instead of an unsupported guess.
 
+**What it is today:** a search aid for three Polish housing acts — it shows the matching article and a link to the official text, or says it found nothing. It is not a chatbot and not legal advice; answers written by a language model are optional and not measured yet.
+
 ## The problem
 
 Residents and property managers ask questions about housing cooperatives and owners' associations.
@@ -25,12 +27,13 @@ An optional language model writes an answer with citations to the retrieved prov
 **Requirements:** Make, Python 3.11 with SQLite FTS5, a CPU and internet access for the first setup. No API key or API fee is needed.
 
 ```sh
+git clone https://github.com/krolmiki-bot/cited-rag.git && cd cited-rag
 make quickstart
 ```
 
 Run from the repository root after cloning. The first run installs dependencies, downloads the models and builds the index. It shows cited excerpts and a refusal, then runs a live routing check. The routing check measures the rules that run before retrieval. Use `make eval` for the full retrieval and refusal benchmark.
 
-On an Apple M5 Mac with 16 GiB RAM (macOS, 2026-12-12), `time make quickstart` took 1 min 33 s from a clean clone and about 4 s on a repeat run. The fresh download caches held about 1.1 GiB of files, including 940 MiB of models. The installed Python environment used another 921 MiB.
+On an Apple M5 Mac with 16 GiB RAM (macOS), `time make quickstart` took 1 min 33 s from a clean clone (2026-12-12; `git clone` from GitHub included: 1 min 44 s, 2026-12-16) and about 4 s on a repeat run. The fresh download caches held about 1.1 GiB of files, including 940 MiB of models. The installed Python environment used another 921 MiB.
 
 Optional paid generation: supply `ANTHROPIC_API_KEY` in the shell and omit `--retrieval-only` from an ask command. The question and excerpts go to Claude.
 The estimated answer + judge cost is $0.74 for 34 answers and 102 judge calls (scenario, not measured; `make faithfulness-estimate`), about $0.022 per answer including judging. The default pre-call estimate limit for generation alone is $0.05, not a guaranteed billing cap.
