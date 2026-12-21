@@ -40,6 +40,7 @@ ask:
 	    *[![:space:]]*) ;; \
 	    *) printf '%s\n' 'Usage: make ask Q="<question in Polish>"' >&2; exit 2 ;; \
 	esac
+	@if [ $${#CITED_RAG_QUESTION} -gt 1000 ]; then printf '%s\n' 'Question too long: keep Q under 1000 characters.' >&2; exit 2; fi
 	$(ensure_setup)
 	@env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.cli ask --rerank --retrieval-only -- "$$CITED_RAG_QUESTION"
 

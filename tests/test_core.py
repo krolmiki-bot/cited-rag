@@ -168,6 +168,11 @@ raise SystemExit(cli.main())
         assert invalid.returncode != 0
         assert 'Usage: make ask Q="<question in Polish>"' in invalid.stderr
         assert "Traceback" not in invalid.stderr
+    too_long = subprocess.run([*make, "Q=" + "a" * 1001], cwd=tmp_path, env=env,
+                              capture_output=True, text=True)
+    assert too_long.returncode != 0
+    assert "Question too long" in too_long.stderr
+    assert "Traceback" not in too_long.stderr
     assert list((tmp_path / "traces").iterdir()) == traces
 
 

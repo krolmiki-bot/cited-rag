@@ -26,7 +26,7 @@ Run from the repository root after cloning. The first run installs dependencies,
 
 On an Apple M5 Mac with 16 GiB RAM (macOS), `time make quickstart` took 1 min 33 s from a clean clone (2026-12-12; `git clone` from GitHub included: 1 min 44 s, 2026-12-16) and about 4 s on a repeat run. The fresh download caches held about 1.1 GiB of files, including 940 MiB of models. The installed Python environment used another 921 MiB.
 
-Optional paid generation: supply `ANTHROPIC_API_KEY` in the shell and omit `--retrieval-only` from an ask command. The question and excerpts go to Claude.
+Optional paid generation: `make ask` never calls a model. With `ANTHROPIC_API_KEY` in the shell, run `.venv/bin/python -m cited_rag.cli ask "<question>" --rerank` instead; the question and excerpts go to Claude.
 The estimated answer + judge cost is $0.74 for 34 answers and 102 judge calls (scenario, not measured; `make faithfulness-estimate`), about $0.022 per answer including judging. The default pre-call estimate limit for generation alone is $0.05, not a guaranteed billing cap.
 
 ## What it does
@@ -111,7 +111,7 @@ The samples are small; these are retrieval and refusal results, not legal-answer
 
 Apple Silicon laptop, CPU, Python 3.11; measured 2026-12-02.
 Index: 946 fragments, 813 searchable and 133 inactive (`make index`).
-Baseline suite: 71 passed (`make test` at `2bfffa5`). Test split: 32 in-scope questions and 8 expected refusals.
+Baseline suite: 72 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
 
 | Variant | Hit@5 | MRR@10 |
 |---|---:|---:|
