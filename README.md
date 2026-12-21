@@ -44,6 +44,8 @@ make ask Q="Czy wspólnota może pobierać zaliczki na koszty zarządu?"
 
 The first run downloads about 940 MiB of models as part of setup (see Quickstart). After setup, `make ask` uses the demo's routing, search and refusal pipeline offline, with no API key. The question and evidence are recorded in a local trace.
 
+The answer is a list of up to three candidate articles, and the right one is not always first: for the example above, art. 15 ust. 1 of the Act on the Ownership of Premises (advance payments for management costs) comes third. On an independent set of 30 everyday questions, 11 were refused even though the answer is in the acts (`make route-funnel`).
+
 ## The agent layer
 
 - **Routing:** [route.py](cited_rag/route.py) uses [topic rules](config/routing.json) to refuse selected out-of-scope questions before search or any API call (zero API cost). Measure with `make route-check`: 24/24 dev routing cases correct and 0/69 in-scope cases routed away.
