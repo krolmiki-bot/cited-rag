@@ -1,26 +1,17 @@
 # Cited RAG — Polish legislation with evidence
 
-Find the relevant legal provision for housing questions, with a source link instead of an unsupported guess.
+For property managers, housing cooperatives and owners' associations that need to find a relevant provision in Polish housing legislation.
 
-**What it is today:** a search aid for three Polish housing acts — it shows the matching article and a link to the official text, or says it found nothing. It is not a chatbot and not legal advice; answers written by a language model are optional and not measured yet.
+The tool searches three Polish housing acts and returns cited excerpts with links to official texts. It does not provide legal advice. Optional generated answers have yet to be evaluated.
 
 ## The problem
 
-Residents and property managers ask questions about housing cooperatives and owners' associations.
-A general chatbot can give a confident answer without a source, and it can be wrong.
-Searching through legislation by hand takes time.
+Checking a housing question by hand means finding the provision and opening the official text to verify it.
 
-## The solution
-
-The tool first checks whether a question is about a topic it covers.
-It searches the legislation and shows the most relevant excerpts, article numbers and links to official texts.
-If the evidence is too weak, it refuses instead of guessing.
-An optional language model writes an answer with citations to the retrieved provisions.
-
-**What to expect:** on 32 held-out test questions the right article was among the top 5 results in **29** (Hit@5 29/32); 5 of 8 questions that should be refused were refused, and questions built on a false premise were not caught (0 of 3). Everyday wording is the weak spot: on an independent set of 30 ordinary in-scope questions, **11 were wrongly refused**. This measures search and refusal only; answers written by a language model are not measured yet. Questions and labels were written by AI, not by lawyers. (`make eval`, `make route-funnel`)
+**Hit@5 was 29/32** on held-out housing questions (`make eval`). The tool refuses when it finds too little evidence. `make demo` shows both cited excerpts and a refusal.
 
 ![Actual demo: Polish question, cited excerpts and official PDF links](docs/img/01-cited-demo.png)
-*First question from `make demo`, with all three displayed candidates. Excerpts are evidence, not a legal answer. How to read it: "Jest podstawa" means "evidence found"; lines starting with `score=` are internal ranking values; each excerpt is the act's own text with a link to the official PDF.*
+*First question from `make demo` with all three displayed candidates. “Jest podstawa” means “evidence found”. Lines starting with `score=` show internal ranking values.*
 
 ## Quickstart
 
@@ -38,22 +29,20 @@ On an Apple M5 Mac with 16 GiB RAM (macOS), `time make quickstart` took 1 min 33
 Optional paid generation: supply `ANTHROPIC_API_KEY` in the shell and omit `--retrieval-only` from an ask command. The question and excerpts go to Claude.
 The estimated answer + judge cost is $0.74 for 34 answers and 102 judge calls (scenario, not measured; `make faithfulness-estimate`), about $0.022 per answer including judging. The default pre-call estimate limit for generation alone is $0.05, not a guaranteed billing cap.
 
-## Who is this for
-
-- Property managers and cooperative staff who need to locate a relevant provision quickly.
-- Legal knowledge teams exploring workflows that retain the source for verification.
-- Developers evaluating an evidence-first retrieval and refusal pipeline.
-
 ## What it does
 
-Searches three bundled Polish acts and returns ranked excerpts, citations and official PDF links. The demo uses hybrid+rerank for three in-scope examples and an out-of-scope refusal; it also prints the stored test benchmark.
-
-```sh
-.venv/bin/python -m cited_rag.cli ask "Po co w ogóle istnieje spółdzielnia mieszkaniowa?" --rerank --retrieval-only
-```
+The demo uses hybrid search with reranking for three in-scope examples and an out-of-scope refusal. It also prints the stored test benchmark.
 
 ![Actual refusals at routing and evidence stages](docs/img/02-refusals.png)
 *The Sun question is refused before retrieval; the building-fee question is wrongly refused by the evidence gate (test q06).*
+
+## Ask your own question
+
+```sh
+make ask Q="Czy wspólnota może pobierać zaliczki na koszty zarządu?"
+```
+
+The first run downloads about 940 MiB of models as part of setup (see Quickstart). After setup, `make ask` uses the demo's routing, search and refusal pipeline offline, with no API key. The question and evidence are recorded in a local trace.
 
 ## The agent layer
 
@@ -122,7 +111,7 @@ The samples are small; these are retrieval and refusal results, not legal-answer
 
 Apple Silicon laptop, CPU, Python 3.11; measured 2026-12-02.
 Index: 946 fragments, 813 searchable and 133 inactive (`make index`).
-Tests: 71 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
+Baseline suite: 71 passed (`make test` at `2bfffa5`). Test split: 32 in-scope questions and 8 expected refusals.
 
 | Variant | Hit@5 | MRR@10 |
 |---|---:|---:|
@@ -141,7 +130,7 @@ Tests: 71 passed (`make test`). Test split: 32 in-scope questions and 8 expected
 `make eval` reproduces both tables (about 25 s on this laptop, under a minute on a slower desktop CPU); rankings and decisions
 repeat across runs. Full [dev and per-kind results](results/ablation.md),
 [failures](results/failures.md) and [methodology](evals/README.md).
-Hybrid+rerank improved ranking, but none of the modes refused false premises.
+Hybrid+rerank refused 5 of 8 expected refusals, including 0 of 3 false premises. On a separate set of 30 everyday in-scope questions, 11 were wrongly refused (`make route-funnel`).
 
 **Why refusals differ between dev and test.** On dev, hybrid+rerank refuses correctly
 18/20 (out of scope 14/15, repealed 4/4, false premise 0/1); on test it is 5/8
@@ -166,13 +155,13 @@ scores does not do: the cited provision is on topic, so the score passes.
   the second line. An earlier manual spot check (not reproducible) also found one
   in-scope question routed away ("Czy urlop zarządcy bloku…" went to labour law);
   the rules were not changed to fit it.
-- Everyday questions are the main weakness: on the independent set the evidence gate
-  refused 11 of 30 in-scope questions (`make route-funnel`), against 1 of 32 on the
+- Everyday questions are the main weakness: on the independent set 11 of 30 in-scope
+  questions were wrongly refused (`make route-funnel`), against 1 of 32 on the
   held-out test. Thresholds were fitted on dev questions written by the same model
   as the test; the independent set was written separately. The cause is not measured.
 - Refusal rates differ between dev and test (18/20 vs 5/8) because thresholds are
   fitted on dev and the kinds of refusal differ; false premises are the weak spot
-  (0/3 on test); see Results.
+  (0 of 3 on test); see Results.
 - Snapshot only: amendments, other acts, local statutes and case law are absent.
 - PDF parsing is heuristic; verify the cited text against the official PDF.
   Known display artifact: a footnote number from the PDF can trail the marker of a

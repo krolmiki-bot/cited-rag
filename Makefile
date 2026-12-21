@@ -7,7 +7,7 @@ export HF_HUB_DISABLE_IMPLICIT_TOKEN := 1
 export TOKENIZERS_PARALLELISM := false
 export PIP_CACHE_DIR := $(CURDIR)/.cache/pip
 
-.PHONY: setup quickstart demo test index fetch eval
+.PHONY: setup quickstart demo ask test index fetch eval
 setup:
 	rm -f $(VENV)/.setup-complete
 	$(PYTHON) -m venv $(VENV)
@@ -18,15 +18,30 @@ endif
 	$(PY) -m cited_rag.rerank
 	touch "$$HF_HOME/.cited-rag-models-ready" $(VENV)/.setup-complete
 
+define ensure_setup
+@if [ ! -x "$(PY)" ] || [ ! -f "$(VENV)/.setup-complete" ] || \
+    [ ! -f "$$HF_HOME/.cited-rag-models-ready" ]; then $(MAKE) setup; fi
+endef
+
 # The demo builds the index on first use and reuses it on later runs.
 quickstart:
-	@if [ ! -x "$(PY)" ] || [ ! -f "$(VENV)/.setup-complete" ] || \
-	    [ ! -f "$$HF_HOME/.cited-rag-models-ready" ]; then $(MAKE) setup; fi
+	$(ensure_setup)
 	$(MAKE) demo
 	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.route_check --no-write
 
 demo:
 	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.cli demo --rerank
+
+# Pass the question as data without expanding literal dollar signs in Make or the shell.
+unexport Q
+ask: export CITED_RAG_QUESTION := $(value Q)
+ask:
+	@case "$$CITED_RAG_QUESTION" in \
+	    *[![:space:]]*) ;; \
+	    *) printf '%s\n' 'Usage: make ask Q="<question in Polish>"' >&2; exit 2 ;; \
+	esac
+	$(ensure_setup)
+	@env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.cli ask --rerank --retrieval-only -- "$$CITED_RAG_QUESTION"
 
 index:
 	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.cli index

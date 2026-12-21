@@ -1,4 +1,9 @@
 import json
+import os
+import shlex
+import subprocess
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -93,6 +98,77 @@ def test_demo(sample, capsys, monkeypatch, tmp_path):
     output = capsys.readouterr().out
     assert "[Synthetic act, art. 1, ust. 1]" in output
     assert "Brak podstawy" in output
+
+
+def test_make_ask(sample, tmp_path):
+    _, _, db, _ = sample
+    root = Path(__file__).resolve().parents[1]
+    venv = tmp_path / "venv"
+    launcher = venv / "bin/python"
+    launcher.parent.mkdir(parents=True)
+    launcher.write_text(
+        '#!/bin/sh\n'
+        f'exec {shlex.quote(sys.executable)} {shlex.quote(str(tmp_path / "run_ask.py"))} "$@"\n'
+    )
+    launcher.chmod(0o755)
+    (venv / ".setup-complete").touch()
+    hf = tmp_path / "hf"
+    hf.mkdir()
+    (hf / ".cited-rag-models-ready").touch()
+    (tmp_path / "run_ask.py").write_text('''
+import os
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+from cited_rag import cli, trace
+from test_core import FakeEmbeddings
+
+assert sys.argv[1:7] == ["-m", "cited_rag.cli", "ask", "--rerank", "--retrieval-only", "--"]
+assert os.environ["HF_HUB_OFFLINE"] == os.environ["TRANSFORMERS_OFFLINE"] == "1"
+assert "ANTHROPIC_API_KEY" not in os.environ
+cli.E5 = FakeEmbeddings
+def rerank(question, hits):
+    score = 1.0 if question.startswith("Co opisuje") else -5.0
+    return [replace(hit, cross_score=score) for hit in hits]
+
+cli.CrossEncoderReranker = lambda: rerank
+cli.ensure_index = lambda **kwargs: None
+trace.TRACE_DIR = Path.cwd() / "traces"
+sys.argv = sys.argv[2:]
+raise SystemExit(cli.main())
+''')
+    env = {**os.environ, "HF_HOME": str(hf), "RAG_DB": str(db),
+           "PYTHONPATH": os.pathsep.join((str(root), str(root / "tests"))),
+           "ANTHROPIC_API_KEY": "synthetic-test-value"}
+    make = ["make", "-f", str(root / "Makefile"), "ask", f"VENV={venv}"]
+
+    question = 'Co opisuje "statut" spółdzielni? $10 $(literal)'
+    cited = subprocess.run([*make, f"Q={question}"], cwd=tmp_path, env=env,
+                           capture_output=True, text=True)
+    assert cited.returncode == 0, cited.stderr
+    assert f"Q: {question}\n" in cited.stdout
+    assert "[Synthetic act, art. 2, § 1]" in cited.stdout
+    assert "Jest podstawa" in cited.stdout
+
+    refused = subprocess.run([*make, "Q=Jaka jest temperatura fotosfery Słońca?"],
+                             cwd=tmp_path, env=env, capture_output=True, text=True, check=True)
+    assert "Brak podstawy" in refused.stdout
+    assert "routed: refused before retrieval" in refused.stdout
+
+    weak = subprocess.run([*make, "Q=Czy statut opisuje remont dachu?"], cwd=tmp_path,
+                          env=env, capture_output=True, text=True, check=True)
+    assert "Brak podstawy" in weak.stdout
+    assert "routed: refused" not in weak.stdout
+
+    traces = list((tmp_path / "traces").iterdir())
+    for bad_args in ([], ["Q= \t "]):
+        invalid = subprocess.run([*make, *bad_args], cwd=tmp_path, env=env,
+                                 capture_output=True, text=True)
+        assert invalid.returncode != 0
+        assert 'Usage: make ask Q="<question in Polish>"' in invalid.stderr
+        assert "Traceback" not in invalid.stderr
+    assert list((tmp_path / "traces").iterdir()) == traces
 
 
 def test_cache(sample):
