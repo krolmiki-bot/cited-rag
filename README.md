@@ -26,7 +26,7 @@ Run from the repository root after cloning. The first run installs dependencies,
 
 On an Apple M5 Mac with 16 GiB RAM (macOS), `time make quickstart` took 1 min 33 s from a clean clone (2026-12-12; `git clone` from GitHub included: 1 min 44 s, 2026-12-16) and about 4 s on a repeat run. The fresh download caches held about 1.1 GiB of files, including 940 MiB of models. The installed Python environment used another 921 MiB.
 
-Optional paid generation: `make ask` never calls a model. With `ANTHROPIC_API_KEY` in the shell, run `.venv/bin/python -m cited_rag.cli ask "<question>" --rerank` instead; the question and excerpts go to Claude.
+For optional paid generation, run `.venv/bin/python -m cited_rag.cli ask "<question>" --rerank` with `ANTHROPIC_API_KEY` in the shell. `make ask` only retrieves excerpts.
 The estimated answer + judge cost is $0.74 for 34 answers and 102 judge calls (scenario, not measured; `make faithfulness-estimate`), about $0.022 per answer including judging. The default pre-call estimate limit for generation alone is $0.05, not a guaranteed billing cap.
 
 ## What it does
@@ -42,7 +42,7 @@ The demo uses hybrid search with reranking for three in-scope examples and an ou
 make ask Q="Czy wspólnota może pobierać zaliczki na koszty zarządu?"
 ```
 
-The first run downloads about 940 MiB of models as part of setup (see Quickstart). After setup, `make ask` uses the demo's routing, search and refusal pipeline offline, with no API key. The question and evidence are recorded in a local trace.
+The first run downloads about 940 MiB of models during setup. `make ask` uses the demo's routing, search and refusal pipeline. See Security for offline use and traces.
 
 The answer is a list of up to three candidate articles, and the right one is not always first: for the example above, art. 15 ust. 1 of the Act on the Ownership of Premises (advance payments for management costs) comes third. On an independent set of 30 everyday questions, 11 were refused even though the answer is in the acts (`make route-funnel`).
 
@@ -76,16 +76,12 @@ flowchart LR
     J -->|Cited answer| T
 ```
 
-Traces are local and ignored by git; keep them private and delete when no longer needed. To regenerate these screenshots after setup, run `.venv/bin/python scripts/screenshots.py` on macOS with Chrome installed.
+To regenerate these screenshots after setup, run `.venv/bin/python scripts/screenshots.py` on macOS with Chrome installed.
 
 ## How it works
 
-- **Article/subdivision parser:** keeps legal identifiers across chunks. Excludes
-  recognized inactive provisions, including those marked with footnote numbers,
-  from both FTS5 and vector retrieval; retains metadata for explicit refusals.
-- **Hybrid retrieval:** BM25 handles exact words; multilingual E5-small handles
-  semantic matches. Reciprocal rank fusion combines ranks, not incompatible
-  score scales.
+- **Article/subdivision parser:** keeps legal identifiers across chunks. It excludes recognized inactive provisions, including those marked with footnote numbers, from both FTS5 and vector retrieval and keeps metadata for explicit refusals.
+- **Hybrid retrieval:** BM25 handles exact words and multilingual E5-small handles semantic matches. Reciprocal rank fusion uses ranks to combine the two score scales.
 - **Reranking:** a pinned multilingual
   [mMiniLM cross-encoder](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) (Apache-2.0) compares the first 20 candidates against the question, improving ranking at extra CPU cost.
   `--mode bm25|dense|hybrid` selects retrieval; `--rerank` adds the cross-encoder to hybrid.
@@ -97,12 +93,8 @@ Traces are local and ignored by git; keep them private and delete when no longer
 
 ### Corpus and rights
 
-Official ELI consolidated texts retrieved 2026-12-02:
-[Housing Cooperatives Act](https://api.sejm.gov.pl/eli/acts/DU/2026/889/text/T/D20260889L.pdf),
-[Cooperative Law](https://api.sejm.gov.pl/eli/acts/DU/2026/521/text/T/D20260521L.pdf),
-[Ownership of Premises Act](https://api.sejm.gov.pl/eli/acts/DU/2026/232/text/T/D20260232L.pdf).
-Sources, dates and hashes: [manifest](corpus/manifest.json). Normative acts are excluded from copyright by [article 4(1)](https://api.sejm.gov.pl/eli/acts/DU/2025/24/text.pdf);
-MIT covers the code. Refresh with `make fetch` (curl, pdftotext) and `make index`.
+Official ELI consolidated texts retrieved 2026-12-02 include the [Housing Cooperatives Act](https://api.sejm.gov.pl/eli/acts/DU/2026/889/text/T/D20260889L.pdf), [Cooperative Law](https://api.sejm.gov.pl/eli/acts/DU/2026/521/text/T/D20260521L.pdf) and [Ownership of Premises Act](https://api.sejm.gov.pl/eli/acts/DU/2026/232/text/T/D20260232L.pdf).
+The [manifest](corpus/manifest.json) records sources, dates and hashes. [Article 4(1)](https://api.sejm.gov.pl/eli/acts/DU/2025/24/text.pdf) excludes normative acts from copyright. MIT covers the code. Refresh with `make fetch` (curl, pdftotext) and `make index`.
 
 ## Results
 
@@ -131,9 +123,7 @@ The reranker also helps on dev (26 in-scope of 46 questions): Hit@5 76.92% → 8
 | hybrid | 5/8 | 4/32 |
 | hybrid+rerank | 5/8 | 1/32 |
 
-`make eval` reproduces both tables (about 25 s on this laptop, under a minute on a slower desktop CPU); rankings and decisions
-repeat across runs. Full [dev and per-kind results](results/ablation.md),
-[failures](results/failures.md) and [methodology](evals/README.md).
+`make eval` reproduces both tables (about 25 s on this laptop, under a minute on a slower desktop CPU). Rankings and decisions repeat across runs. See the [dev and per-kind results](results/ablation.md), [failures](results/failures.md) and [methodology](evals/README.md).
 Hybrid+rerank refused 5 of 8 expected refusals, including 0 of 3 false premises. On a separate set of 30 everyday in-scope questions, 11 were wrongly refused (`make route-funnel`).
 
 **Why refusals differ between dev and test.** On dev, hybrid+rerank refuses correctly
@@ -150,6 +140,15 @@ scores does not do: the cited provision is on topic, so the score passes.
 - Estimated answer + judge cost: **$0.74 USD** per test run (Claude Sonnet 4.6,
   scenario, not measurement); reproduce offline with `make faithfulness-estimate`.
   [Assumptions and judge validation](evals/faithfulness.md).
+
+## Security
+
+- The corpus contains public Polish statutes from ELI. See [Corpus and rights](#corpus-and-rights) for sources and licensing. Keep real personal data out of test fixtures.
+- Setup installs Python dependencies and downloads models from Hugging Face. `make fetch` downloads official texts from ELI. After setup, `make ask` and `make demo` run offline and unset `ANTHROPIC_API_KEY` for the query process.
+- Optional paid generation sends the question and retrieved excerpts to Anthropic. `make faithfulness` generates answers the same way, then sends generated sentences and their cited excerpts to Anthropic for judging. `make judge-check` sends its bundled sentences and excerpts. Supply `ANTHROPIC_API_KEY` through the environment and keep it out of files.
+- Git ignores local query and citation records in `traces/queries.jsonl`, the default index in `.cache/index.sqlite`, and the two paid evaluation reports. Keep traces private and delete them when no longer needed.
+- The pre-commit configuration includes a local gitleaks hook for secret scanning.
+- Generated answers must cite the supplied excerpts. The citation check verifies identifiers only. See [Limits](#limits) for client-use prerequisites.
 
 ## Limits
 
