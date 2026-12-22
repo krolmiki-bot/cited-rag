@@ -98,6 +98,8 @@ def test_demo(sample, capsys, monkeypatch, tmp_path):
     output = capsys.readouterr().out
     assert "[Synthetic act, art. 1, ust. 1]" in output
     assert "Brak podstawy" in output
+    assert "rerank=" not in output
+    assert "Order: reranker" not in output
 
 
 def test_make_ask(sample, tmp_path):
@@ -150,6 +152,8 @@ raise SystemExit(cli.main())
     assert f"Q: {question}\n" in cited.stdout
     assert "[Synthetic act, art. 2, § 1]" in cited.stdout
     assert "Jest podstawa" in cited.stdout
+    assert "Order: reranker score (rerank=), highest first" in cited.stdout
+    assert "; rerank=1.000" in cited.stdout
 
     refused = subprocess.run([*make, "Q=Jaka jest temperatura fotosfery Słońca?"],
                              cwd=tmp_path, env=env, capture_output=True, text=True, check=True)

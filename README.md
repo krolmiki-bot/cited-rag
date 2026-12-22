@@ -11,7 +11,7 @@ Checking a housing question by hand means finding the provision and opening the 
 **Hit@5 was 29/32** on held-out housing questions (`make eval`). The tool refuses when it finds too little evidence. `make demo` shows both cited excerpts and a refusal.
 
 ![Actual demo: Polish question, cited excerpts and official PDF links](docs/img/01-cited-demo.png)
-*First question from `make demo` with all three displayed candidates. “Jest podstawa” means “evidence found”. Lines starting with `score=` show internal ranking values.*
+*First question from `make demo` with all three displayed candidates. “Jest podstawa” means “evidence found”. Lines starting with `score=` show the search score before reranking; `rerank=` is the reranker score that sets the order.*
 
 ## Quickstart
 

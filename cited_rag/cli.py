@@ -78,9 +78,16 @@ def run_question(conn, question, mode, embedder, retrieval_only=False, reranker=
             text = text.replace(citation, f"{citation} ({url})")
     print(f"\nQ: {question}\n{text}")
     if result.supported:
-        for hit in result.hits[:3]:
+        shown = result.hits[:3]
+        reranked = any(hit.cross_score is not None for hit in shown)
+        if reranked:
+            print("  Order: reranker score (rerank=), highest first; score= is the search score before reranking.")
+        for hit in shown:
             print(f"  {hit.citation()} {hit.source_url() or ''}\n  {hit.text[:220]}{'…' if len(hit.text) > 220 else ''}")
-            print(f"  score={hit.score:.4f}; bm25={hit.bm25}; cosine={hit.cosine}")
+            line = f"  score={hit.score:.4f}; bm25={hit.bm25}; cosine={hit.cosine}"
+            if hit.cross_score is not None:
+                line += f"; rerank={hit.cross_score:.3f}"
+            print(line)
     print(f"Trace: {identifier}")
     return result
 
