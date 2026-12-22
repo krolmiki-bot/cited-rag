@@ -81,7 +81,7 @@ To regenerate these screenshots after setup, run `.venv/bin/python scripts/scree
 ## How it works
 
 - **Article/subdivision parser:** keeps legal identifiers across chunks. It excludes recognized inactive provisions, including those marked with footnote numbers, from both FTS5 and vector retrieval and keeps metadata for explicit refusals.
-- **Hybrid retrieval:** BM25 handles exact words and multilingual E5-small handles semantic matches. Reciprocal rank fusion uses ranks to combine the two score scales.
+- **Hybrid retrieval:** BM25 handles exact words and multilingual E5-small handles semantic matches. Reciprocal rank fusion combines ranks, not the two incompatible score scales.
 - **Reranking:** a pinned multilingual
   [mMiniLM cross-encoder](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) (Apache-2.0) compares the first 20 candidates against the question, improving ranking at extra CPU cost.
   `--mode bm25|dense|hybrid` selects retrieval; `--rerank` adds the cross-encoder to hybrid.
@@ -144,10 +144,10 @@ scores does not do: the cited provision is on topic, so the score passes.
 ## Security
 
 - The corpus contains public Polish statutes from ELI. See [Corpus and rights](#corpus-and-rights) for sources and licensing. Keep real personal data out of test fixtures.
-- Setup installs Python dependencies and downloads models from Hugging Face. `make fetch` downloads official texts from ELI. After setup, `make ask` and `make demo` run offline and unset `ANTHROPIC_API_KEY` for the query process.
+- Setup installs Python packages from PyPI and download.pytorch.org and downloads models from Hugging Face. `make fetch` downloads official texts from ELI. After setup, `make ask` and `make demo` run offline and unset `ANTHROPIC_API_KEY` for the query process.
 - Optional paid generation sends the question and retrieved excerpts to Anthropic. `make faithfulness` generates answers the same way, then sends generated sentences and their cited excerpts to Anthropic for judging. `make judge-check` sends its bundled sentences and excerpts. Supply `ANTHROPIC_API_KEY` through the environment and keep it out of files.
 - Git ignores local query and citation records in `traces/queries.jsonl`, the default index in `.cache/index.sqlite`, and the two paid evaluation reports. Keep traces private and delete them when no longer needed.
-- The pre-commit configuration includes a local gitleaks hook for secret scanning.
+- The pre-commit configuration includes a gitleaks hook for secret scanning; it runs after `pre-commit install`. CI runs only the offline tests.
 - Generated answers must cite the supplied excerpts. The citation check verifies identifiers only. See [Limits](#limits) for client-use prerequisites.
 
 ## Limits
