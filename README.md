@@ -122,6 +122,8 @@ Baseline suite: 72 passed (`make test`). Test split: 32 in-scope questions and 8
 | hybrid | 87.50% | 0.7682 |
 | hybrid+rerank | 90.62% | 0.8516 |
 
+The reranker also helps on dev (26 in-scope of 46 questions): Hit@5 76.92% → 88.46%, MRR@10 0.6841 → 0.8205 (`make eval`, `dev_metrics` in `results/ablation.json`; dev was used for calibration). It costs about 0.24–0.31 s per question on CPU, and it can still demote the right article in a single case (see Ask your own question).
+
 | Variant | Correct refusals | False refusals |
 |---|---:|---:|
 | bm25 | 5/8 | 2/32 |
