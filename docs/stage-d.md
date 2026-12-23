@@ -73,3 +73,14 @@ for k,n in((29,32),(5,8),(0,3),(7,30),(0,30),(28,30),(11,30)):p=k/n;d=1+z*z/n;c=
 ```
 These are retrieval results, not legal-answer accuracy.
 
+## Why refusals differ between dev and test
+
+On dev, hybrid+rerank refuses correctly
+18/20 (out of scope 14/15, repealed 4/4, false premise 0/1); on test it is 5/8
+(out of scope 2/2, repealed 3/3, false premises 0/3). Both come from the
+"Correct refusals" rows of `results/ablation.md`, produced by `make eval`. The
+thresholds were fitted on dev (`make calibrate`), so dev is a fit, not validation.
+The two splits also hold different kinds of refusal: dev is 15 of 20 out-of-scope
+questions, test is 3 of 8 false premises. A false premise needs the system to
+understand that the question contradicts the law, which a gate based on matching
+scores does not do: the cited provision is on topic, so the score passes.

@@ -131,7 +131,7 @@ The reranker also helps on dev (26 in-scope of 46 questions): Hit@5 76.92% → 8
 `make eval` reproduces both tables (about 25 s on this laptop, under a minute on a slower desktop CPU). Rankings and decisions repeat across runs. See the [dev and per-kind results](results/ablation.md), [failures](results/failures.md) and [methodology](evals/README.md).
 Hybrid+rerank refused 5 of 8 expected refusals, including 0 of 3 false premises. On a separate set of 30 everyday in-scope questions, 11 were wrongly refused (`make route-funnel`).
 
-Refusals look better on dev (18/20) because the thresholds were fitted there and the question types differ: [why dev and test differ](evals/README.md#why-refusals-differ-between-dev-and-test).
+Refusals look better on dev (18/20) because the thresholds were fitted there and the question types differ: [why dev and test differ](docs/stage-d.md#why-refusals-differ-between-dev-and-test).
 
 - Faithfulness: **not yet measured** — `make faithfulness` (requires API key).
 - Estimated answer + judge cost: **$0.74 USD** per test run (Claude Sonnet 4.6,
