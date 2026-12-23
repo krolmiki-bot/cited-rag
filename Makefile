@@ -79,3 +79,7 @@ route-check:
 .PHONY: route-funnel
 route-funnel:
 	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) -m cited_rag.funnel
+
+.PHONY: rerank-study
+rerank-study:
+	env -u ANTHROPIC_API_KEY HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PY) scripts/rerank_study.py dev

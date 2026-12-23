@@ -4,14 +4,18 @@ For property managers, housing cooperatives and owners' associations that need t
 
 The tool searches three Polish housing acts and returns cited excerpts with links to official texts. It does not provide legal advice. Optional generated answers have yet to be evaluated.
 
+**Po polsku.** Zadajesz pytanie o przepisy z trzech ustaw mieszkaniowych. Dostajesz do trzech fragmentów z linkiem do urzędowego tekstu albo odmowę. To nie jest porada prawna. Właściwy przepis nie zawsze jest pierwszy, a program czasem odmawia, choć odpowiedź jest w ustawie.
+
+Built by AI coding agents to one person's acceptance criteria ([who did what](#who-did-what)) · [Case study, EN/PL](docs/case-study.md)
+
 ## The problem
 
 Checking a housing question by hand means finding the provision and opening the official text to verify it.
 
-**Hit@5 was 29/32** on held-out housing questions (`make eval`). The tool refuses when it finds too little evidence. `make demo` shows both cited excerpts and a refusal.
+**For 29 of 32 held-out housing questions, the right provision was among the first five results** (Hit@5, `make eval`). On a separate set of 30 everyday questions, the tool refused 11 that the acts do answer (`make route-funnel`). It refuses when it finds too little evidence. After setup, `make demo` shows both cited excerpts and a refusal.
 
 ![Actual demo: Polish question, cited excerpts and official PDF links](docs/img/01-cited-demo.png)
-*First question from `make demo` with all three displayed candidates. “Jest podstawa” means “evidence found”. Lines starting with `score=` show the search score before reranking; `rerank=` is the reranker score that sets the order.*
+*First question from `make demo` with all three displayed candidates. The question asks why a housing cooperative exists. “Jest podstawa” means “evidence found”. Read the article, the excerpt and the link; the `score=` and `rerank=` lines are technical diagnostics (`rerank=` sets the order).*
 
 ## Quickstart
 
@@ -22,9 +26,9 @@ git clone https://github.com/krolmiki-bot/cited-rag.git && cd cited-rag
 make quickstart
 ```
 
-Run from the repository root after cloning. The first run installs dependencies, downloads the models and builds the index. It shows cited excerpts and a refusal, then runs a live routing check. The routing check measures the rules that run before retrieval. Use `make eval` for the full retrieval and refusal benchmark.
+Run from the repository root after cloning. During setup, the line `No sentence-transformers model found … Creating a new one with mean pooling` is expected. The first run installs dependencies, downloads the models and builds the index. It shows cited excerpts and a refusal, then runs a live routing check. The routing check measures the rules that run before retrieval. Use `make eval` for the full retrieval and refusal benchmark.
 
-On an Apple M5 Mac with 16 GiB RAM (macOS), `time make quickstart` took 1 min 33 s from a clean clone (2026-12-12; `git clone` from GitHub included: 1 min 44 s, 2026-12-16) and about 4 s on a repeat run. The fresh download caches held about 1.1 GiB of files, including 940 MiB of models. The installed Python environment used another 921 MiB.
+On an Apple M5 Mac with 16 GiB RAM (macOS), `time make quickstart` took 1 min 33 s from a clean clone (2026-12-12; `git clone` from GitHub included: 1 min 44 s, 2026-12-16) and about 4 s on a repeat run. Another clean clone on 2026-12-23 took 2 min 3 s. The fresh download caches held about 1.1 GiB of files, including 940 MiB of models. The installed Python environment used another 921 MiB.
 
 For optional paid generation, run `.venv/bin/python -m cited_rag.cli ask "<question>" --rerank` with `ANTHROPIC_API_KEY` in the shell. `make ask` only retrieves excerpts.
 The estimated answer + judge cost is $0.74 for 34 answers and 102 judge calls (scenario, not measured; `make faithfulness-estimate`), about $0.022 per answer including judging. The default pre-call estimate limit for generation alone is $0.05, not a guaranteed billing cap.
@@ -46,7 +50,9 @@ The first run downloads about 940 MiB of models during setup. `make ask` uses th
 
 The answer is a list of up to three candidate articles, and the right one is not always first: for the example above, art. 15 ust. 1 of the Act on the Ownership of Premises (advance payments for management costs) comes third. On an independent set of 30 everyday questions, 11 were refused even though the answer is in the acts (`make route-funnel`).
 
-## The agent layer
+## Guardrails: when it refuses, what it costs, what it logs
+
+These are fixed rules in code, not autonomous LLM agents; the skills and the reviewer support repository maintenance.
 
 - **Routing:** [route.py](cited_rag/route.py) uses [topic rules](config/routing.json) to refuse selected out-of-scope questions before search or any API call (zero API cost). Measure with `make route-check`: 24/24 dev routing cases correct and 0/69 in-scope cases routed away.
 - **Evidence decision:** [gate.py](cited_rag/gate.py) checks the strength of evidence and explicitly cited inactive provisions; weak evidence leads to refusal.
@@ -55,7 +61,6 @@ The answer is a list of up to three candidate articles, and the right one is not
 - **add-act** ([skill](.agents/skills/add-act/SKILL.md)): add an official act and verify a citation using incremental indexing (`index --corpus`).
 - **refresh-results** ([skill](.agents/skills/refresh-results/SKILL.md)): rerun the benchmark and reconcile README with results without tuning on test.
 - **label-checker** ([agent](.claude/agents/label-checker.md)): audit expected citations against the corpus and report questionable labels without modifying the benchmark.
-- These are deterministic runtime decisions, not autonomous LLM agents; the skills and reviewer support repository maintenance.
 See [stage D details](docs/stage-d.md) for the incremental index, cost assumptions and routing measurements.
 
 ```mermaid
@@ -105,7 +110,7 @@ The samples are small; these are retrieval and refusal results, not legal-answer
 
 Apple Silicon laptop, CPU, Python 3.11; measured 2026-12-02.
 Index: 946 fragments, 813 searchable and 133 inactive (`make index`).
-Baseline suite: 72 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
+Baseline suite: 74 passed (`make test`). Test split: 32 in-scope questions and 8 expected refusals.
 
 | Variant | Hit@5 | MRR@10 |
 |---|---:|---:|
@@ -114,7 +119,7 @@ Baseline suite: 72 passed (`make test`). Test split: 32 in-scope questions and 8
 | hybrid | 87.50% | 0.7682 |
 | hybrid+rerank | 90.62% | 0.8516 |
 
-The reranker also helps on dev (26 in-scope of 46 questions): Hit@5 76.92% → 88.46%, MRR@10 0.6841 → 0.8205 (`make eval`, `dev_metrics` in `results/ablation.json`; dev was used for calibration). It costs about 0.24–0.32 s per question on CPU, and it moves the right article down in 3 measured questions (test q06 2→6, q09 1→4; dev q83 1→2; per-case ranks in `results/ablation.json`).
+The reranker also helps on dev (26 in-scope of 46 questions): Hit@5 76.92% → 88.46%, MRR@10 0.6841 → 0.8205 (`make eval`, `dev_metrics` in `results/ablation.json`; dev was used for calibration). It costs about 0.24–0.32 s per question on CPU, and it moves the right article down in 3 measured questions (test q06 2→6, q09 1→4; dev q83 1→2). Six alternative settings did not pass a rule fixed before the dev run, so the default stays: [study and causes](docs/rerank-study.md).
 
 | Variant | Correct refusals | False refusals |
 |---|---:|---:|
@@ -126,15 +131,7 @@ The reranker also helps on dev (26 in-scope of 46 questions): Hit@5 76.92% → 8
 `make eval` reproduces both tables (about 25 s on this laptop, under a minute on a slower desktop CPU). Rankings and decisions repeat across runs. See the [dev and per-kind results](results/ablation.md), [failures](results/failures.md) and [methodology](evals/README.md).
 Hybrid+rerank refused 5 of 8 expected refusals, including 0 of 3 false premises. On a separate set of 30 everyday in-scope questions, 11 were wrongly refused (`make route-funnel`).
 
-**Why refusals differ between dev and test.** On dev, hybrid+rerank refuses correctly
-18/20 (out of scope 14/15, repealed 4/4, false premise 0/1); on test it is 5/8
-(out of scope 2/2, repealed 3/3, false premises 0/3). Both come from the
-"Correct refusals" rows of `results/ablation.md`, produced by `make eval`. The
-thresholds were fitted on dev (`make calibrate`), so dev is a fit, not validation.
-The two splits also hold different kinds of refusal: dev is 15 of 20 out-of-scope
-questions, test is 3 of 8 false premises. A false premise needs the system to
-understand that the question contradicts the law, which a gate based on matching
-scores does not do: the cited provision is on topic, so the score passes.
+Refusals look better on dev (18/20) because the thresholds were fitted there and the question types differ: [why dev and test differ](evals/README.md#why-refusals-differ-between-dev-and-test).
 
 - Faithfulness: **not yet measured** — `make faithfulness` (requires API key).
 - Estimated answer + judge cost: **$0.74 USD** per test run (Claude Sonnet 4.6,
