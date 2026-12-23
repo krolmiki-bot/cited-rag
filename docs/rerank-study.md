@@ -36,7 +36,7 @@ No variant passes. The two with a higher MRR gain from one question (q80). Addin
 | q06 (test): what happens to a shortfall of fees for a building after year end? | 2 → 6 | A provision on overdue fees deducted from a housing contribution. The right one says "difference between costs and revenue", not "shortfall" | 0.63 |
 | q09 (test): is an oral agreement enough when ordering a flat to be built? | 1 → 4 | Three provisions on the same tenancy right. One also requires a written form, but for a different contract | 0.32 |
 
-The questions share a pattern: they paraphrase the act in everyday words, and the reranker prefers passages that repeat the question's words or topic. The gaps are small, and in q06 all ten scores are low (-3.1 to -4.3), so the evidence gate refuses the question.
+In these three cases the question paraphrases the act, and the reranker put first a passage that shares its words or topic. This is an observation from three cases, not a tested cause: most paraphrased questions were not moved down. The gaps are small, and in q06 all ten scores are low (-3.1 to -4.3), so the evidence gate refuses the question.
 
 **Possible underlying reason, not tested:** the [model card](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) lists 14 training languages, and Polish is not one of them. The authors report good results in other languages. Testing this needs another reranker, and a larger labelled Polish set than 26 dev questions to tell a real gain from chance.
 

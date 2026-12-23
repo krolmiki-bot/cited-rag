@@ -98,6 +98,8 @@ def main():
     args = parser.parse_args()
     if args.split == "test" and not args.variant:
         parser.error("test needs the one variant chosen on dev")
+    if args.split == "test" and args.variant == "C":
+        parser.error("variant C needs its own refusal threshold from dev; it was not chosen, so test does not support it")
     names = [args.variant] if args.variant else list(VARIANTS)
     rows = collect([c for c in load_cases() if c["split"] == args.split], names)
     print(json.dumps(report(rows, args.split), ensure_ascii=False, indent=2))

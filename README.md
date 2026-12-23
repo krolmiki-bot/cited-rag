@@ -12,7 +12,7 @@ Built by AI coding agents to one person's acceptance criteria ([who did what](#w
 
 Checking a housing question by hand means finding the provision and opening the official text to verify it.
 
-**For 29 of 32 held-out housing questions, the right provision was among the first five results** (Hit@5, `make eval`). On a separate set of 30 everyday questions, the tool refused 11 that the acts do answer (`make route-funnel`). It refuses when it finds too little evidence. After setup, `make demo` shows both cited excerpts and a refusal.
+**For 29 of 32 held-out housing questions, the right provision was among the first five results** (Hit@5, `make eval`; the demo and `make ask` display the first three). On a separate set of 30 everyday questions, the tool refused 11 that the acts do answer (`make route-funnel`). It refuses when it finds too little evidence. After setup, `make demo` shows both cited excerpts and a refusal.
 
 ![Actual demo: Polish question, cited excerpts and official PDF links](docs/img/01-cited-demo.png)
 *First question from `make demo` with all three displayed candidates. The question asks why a housing cooperative exists. “Jest podstawa” means “evidence found”. Read the article, the excerpt and the link; the `score=` and `rerank=` lines are technical diagnostics (`rerank=` sets the order).*
@@ -119,7 +119,7 @@ Baseline suite: 74 passed (`make test`). Test split: 32 in-scope questions and 8
 | hybrid | 87.50% | 0.7682 |
 | hybrid+rerank | 90.62% | 0.8516 |
 
-The reranker also helps on dev (26 in-scope of 46 questions): Hit@5 76.92% → 88.46%, MRR@10 0.6841 → 0.8205 (`make eval`, `dev_metrics` in `results/ablation.json`; dev was used for calibration). It costs about 0.24–0.32 s per question on CPU, and it moves the right article down in 3 measured questions (test q06 2→6, q09 1→4; dev q83 1→2). Six alternative settings did not pass a rule fixed before the dev run, so the default stays: [study and causes](docs/rerank-study.md).
+The reranker also helps on dev (26 in-scope of 46 questions): Hit@5 76.92% → 88.46%, MRR@10 0.6841 → 0.8205 (`make eval`, `dev_metrics` in `results/ablation.json`; dev was used for calibration). It costs about 0.24–0.32 s per question on CPU, and it moves the right article down in 3 measured questions (test q06 2→6, q09 1→4; dev q83 1→2). Six alternative settings did not pass a rule fixed before the dev run, so the default stays: [study and the three cases](docs/rerank-study.md).
 
 | Variant | Correct refusals | False refusals |
 |---|---:|---:|
